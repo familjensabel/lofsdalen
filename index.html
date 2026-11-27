@@ -50,12 +50,12 @@ main{padding:16px}
 .chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .stats b{display:block;font:400 28px/1.1 "Lilita One",sans-serif}
-.stats span{font-size:13px;color:var(--mute)}
+.stats span{font-size:15px;color:var(--mute)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
 .list .t{flex:1}
-.list .by{font-size:13px;color:var(--mute);display:block}
+.list .by{font-size:15px;color:var(--mute);display:block}
 .list li.done .t>span:first-child{text-decoration:line-through;color:var(--mute)}
 .tick{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid var(--pine2);background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;padding:0}
 li.done .tick{background:var(--pine2)}
@@ -85,18 +85,18 @@ select.empty{border-color:var(--red);color:var(--red)}
 .mini.on{background:var(--pine2);border-color:var(--pine2);color:#fff}
 select.buy{margin-top:6px;min-height:38px;font-size:15px;padding:4px 10px;max-width:100%}
 .mi{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pine2) 14%,transparent)}
+.pill{font-size:15px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pine2) 14%,transparent)}
 .pill.ok{text-decoration:line-through;color:var(--mute)}
 form.vara{display:flex;gap:6px;flex:1 1 180px}
 form.vara input{flex:1;min-height:38px;padding:4px 10px}
 form.vara .btn{min-height:38px;padding:4px 14px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);margin-left:6px}
+.tag{display:inline-block;font-size:15px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);margin-left:6px}
 .seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .stop{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px 0}
 .dot{width:18px;height:18px;border-radius:50%;border:4px solid var(--red);background:var(--card);margin-top:3px;position:relative}
 .stop:not(:last-child) .dot::after{content:"";position:absolute;left:3px;top:14px;width:4px;height:44px;background:var(--line)}
 .wx{white-space:nowrap;font-weight:800}
-.stop .by{display:block;font-size:13px;color:var(--mute)}
+.stop .by{display:block;font-size:15px;color:var(--mute)}
 .map{position:relative;aspect-ratio:5/6;max-height:500px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
 :root{--mapbg:light-dark(#eef4f1,#10251f);--lake:light-dark(#bcdbe6,#1f4a5a)}
@@ -107,14 +107,14 @@ form.vara .btn{min-height:38px;padding:4px 14px}
 .wxd{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:4px;text-align:center}
 .wxd div{background:color-mix(in srgb,var(--pine2) 8%,transparent);border-radius:10px;padding:8px 2px}
 .wxd b{display:block;font:400 20px/1.2 "Lilita One",sans-serif}
-.wxd .by{font-size:12px}
+.wxd .by{font-size:14px}
 ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:4px 0}
 .party{position:relative;overflow:hidden;border-radius:18px;margin-bottom:14px;padding:22px 18px;background:linear-gradient(160deg,#a3212b,#6e1219);color:#fff;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .party h2{font-size:clamp(30px,8vw,40px);margin:4px 0 8px;color:#fff}
 .party p{margin:0 0 12px;position:relative}
 .party .pk{font-weight:800;color:var(--gold);margin:0}
 .pbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:999px;background:var(--gold);color:#10231d;font:800 16px Nunito,sans-serif;text-decoration:none}
-.pnote{font-size:13px;opacity:.85;margin:12px 0 0!important}
+.pnote{font-size:15px;opacity:.85;margin:12px 0 0!important}
 .pflakes span{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
 @media(prefers-reduced-motion:reduce){.pflakes{display:none}}
 .qm{display:flex;flex-wrap:wrap;gap:6px}
@@ -126,7 +126,7 @@ details.own{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details.own summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .stopm{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:7px;background:var(--gold);color:#10231d;font-weight:800;border:1.5px solid var(--ink)}
 .cm0,.b0{fill:#b3202c;background:#b3202c}.cm1,.b1{fill:#1c5a45;background:#1c5a45}.cm2,.b2{fill:#c98a00;background:#c98a00}
-.badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;margin-right:6px}
+.badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;margin-right:6px}
 .car{padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .car:last-child{border-bottom:0}
 .ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -136,15 +136,15 @@ details.own summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;
 .pin{position:absolute;top:0;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .pin svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
 .flag{position:absolute;right:-22px;top:4px;width:20px;height:20px;color:var(--ink)}.flag svg{width:20px;height:20px}
-.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.note{font-size:15px;color:var(--mute);margin:6px 0 0}
 a.link{color:var(--red);font-weight:800}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--pine);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;color:#cfe3da;text-decoration:none;font:700 11px Nunito,sans-serif;border-radius:12px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;color:#cfe3da;text-decoration:none;font:700 12px Nunito,sans-serif;border-radius:12px}
 nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){.ptab th:nth-child(5),.ptab td:nth-child(5){display:none}}
 table.ptab{width:100%;border-collapse:collapse;font-size:15px}
-.ptab th{font-size:12px;color:var(--mute);font-weight:700;text-align:center;padding:4px 5px}
+.ptab th{font-size:14px;color:var(--mute);font-weight:700;text-align:center;padding:4px 5px}
 .ptab th:nth-child(2),.ptab td:nth-child(2){text-align:left}
 .ptab td{text-align:center;padding:9px 5px;border-top:1px solid var(--line)}
 .ptab td.pl{font:400 20px/1 "Lilita One",sans-serif;color:var(--red);width:26px}
@@ -160,7 +160,7 @@ table.ptab{width:100%;border-collapse:collapse;font-size:15px}
 .party.champ{background:linear-gradient(160deg,#1c5a45,#0c2f27)}
 .party.champ h2{color:var(--gold)}
 .prog{border-left:4px solid var(--gold);padding:6px 0 6px 12px;margin:6px 0}
-.matchnote{font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.matchnote{font-size:15px;margin:6px 0 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
 .scene .tw{animation:tw 1.8s ease-in-out infinite}
 @keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:.7}100%{transform:translate(6px,-22px) scale(1.8);opacity:0}}
@@ -168,6 +168,7 @@ table.ptab{width:100%;border-collapse:collapse;font-size:15px}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 1px #f2c14e)}50%{filter:drop-shadow(0 0 4px #f2c14e)}}
 .scene .glow{animation:glow 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.scene .tw,.scene .smk,.scene .glow{animation:none}}
+main.ts1{zoom:1.15}main.ts2{zoom:1.3}
 nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
 .set{display:grid;gap:10px}
 .set label{display:grid;gap:4px;font-weight:700;font-size:14px}
@@ -403,6 +404,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
           <label>Hemresa<input type="date" id="sRet"></label>
           <label>Tid vi lämnar stugan<input type="time" id="sRetT"></label>
           <div><b style="font-size:14px">De sex vuxna</b><div class="names" id="sNames" style="margin-top:4px"></div></div>
+          <div><b style="font-size:15px">Textstorlek i appen</b><p class="note" style="margin:2px 0 6px">Gäller bara den här telefonen.</p><div class="seg" id="tsSeg"></div></div>
           <button class="btn alt" id="reset" type="button">Återställ exempeldata</button>
           <p class="note" id="resetMsg"></p>
         </div></div>
@@ -745,7 +747,11 @@ function pidro(){
   $('pHall').innerHTML=S.pidroHall.length?S.pidroHall.slice().sort((a,b)=>b.y-a.y).map(h=>`<li><span class="t"><span><b>🏆 ${h.y}: ${esc(h.t)}</b></span><span class="by">${esc(h.r)}</span></span><button class="x" data-del="pidroHall:${h.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li class="note">Hyllan är tom. Årets mästare blir de första som får stå här.</li>';
 }
 
+const TSKEY='sabel-lofsdalen-text';const TS=['Normal','Stor','Extra stor'];
+let tsz=0;try{tsz=+localStorage.getItem(TSKEY)||0}catch(e){}
+const applyTs=()=>{const m=document.querySelector('main');m.classList.remove('ts1','ts2');if(tsz)m.classList.add('ts'+tsz)};
 function inst(){
+  seg('tsSeg',TS,TS[tsz],'ts');
   $('sDep').value=S.dep;$('sRet').value=S.ret;$('sDepT').value=S.depT||'';$('sRetT').value=S.retT||'';
   $('sNames').innerHTML=S.names.map((n,i)=>`<input data-name="${i}" value="${esc(n)}" aria-label="Namn ${i+1}">`).join('');
 }
@@ -774,6 +780,7 @@ document.addEventListener('click',e=>{
   else if(d.st){stopTyp=d.st;seg('stopTyp',STYP,stopTyp,'st')}
   else if(d.pf){packF=d.pf;$('packMsg').textContent='';packa()}
   else if(d.fj){fjF=d.fj;fjallet()}
+  else if(d.ts){tsz=TS.indexOf(d.ts);try{localStorage.setItem(TSKEY,tsz)}catch(e){}applyTs();inst()}
   else if(d.sign){const i=$(d.sign);const v=parseInt(i.value,10);if(isNaN(v)){$('pMsg').textContent='Skriv poängen först och tryck sedan på ± för att göra den till minus.'}else{i.value=-v}}
   else if(d.pnext){const[a,b]=d.pnext.split('|');pidro();$('pA').value=a;$('pB').value=b;$('pSA').value='';$('pSB').value='';$('pForm').scrollIntoView({block:'center'})}
   else if(d.pedit){const m=S.pidro.find(x=>x.id===d.pedit);if(m){pEdit=m.id;pidro();$('pA').value=m.a;$('pB').value=m.b;$('pSA').value=m.pa;$('pSB').value=m.pb;$('pNote').value=m.note||'';$('pMsg').textContent='Ändra och tryck Spara resultat.';$('pForm').scrollIntoView({block:'center'})}}
@@ -831,6 +838,7 @@ $('reset').addEventListener('click',()=>{S=fresh();S.who=ME;save();P=freshP();sa
 const sc=$('scene');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 for(let i=0;i<26;i++){const f=document.createElement('span');f.className='flake';const z=2+rnd()*4;f.style.cssText=`left:${rnd()*100}%;width:${z}px;height:${z}px;animation-duration:${6+rnd()*8}s;animation-delay:${-rnd()*12}s`;sc.appendChild(f)}
 
+applyTs();
 window.addEventListener('hashchange',show);
 $('nav').addEventListener('click',e=>{const l=e.target.closest('a');if(l&&l.getAttribute('href')===location.hash)setTimeout(show,0)});show();
 }
