@@ -169,6 +169,15 @@ table.ptab{width:100%;border-collapse:collapse;font-size:15px}
 .scene .glow{animation:glow 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.scene .tw,.scene .smk,.scene .glow{animation:none}}
 main.ts1{zoom:1.15}main.ts2{zoom:1.3}
+#gate{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#0f3b2e,#0a261e);display:flex;align-items:center;justify-content:center;padding:24px}
+#gate[hidden]{display:none!important}
+.gbox{max-width:360px;width:100%;text-align:center;color:#fff}
+.gbox h2{font:400 34px/1.1 "Lilita One",sans-serif;margin:10px 0 14px;color:#fff}
+.gbox p{color:#d6e7e0;margin:0 0 14px}
+.gbox form{display:grid;gap:10px}
+.gbox input{min-height:52px;border-radius:12px;border:0;padding:8px 14px;font:700 20px Nunito,sans-serif;text-align:center}
+.gbox .btn{min-height:52px;font-size:18px}
+#gateMsg{color:var(--gold);font-weight:800;min-height:1.5em}
 nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
 .set{display:grid;gap:10px}
 .set label{display:grid;gap:4px;font-weight:700;font-size:14px}
@@ -177,8 +186,21 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
 .gear svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 @media(max-width:380px){.meal{grid-template-columns:minmax(0,1fr)}.meal .ml{grid-row:auto}.mi{grid-column:1}.brand h1{font-size:29px}}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lofsdalen">
 </head>
 <body>
+<div id="gate" hidden><div class="gbox">
+  <svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><g stroke-linecap="round"><path d="M10 42 L36 8 q3 -4 6 -2" stroke="#b3202c" stroke-width="5" fill="none"/><path d="M38 42 L12 8 q-3 -4 -6 -2" stroke="#ffffff" stroke-width="5" fill="none"/><path d="M14 33 h8 M26 33 h8" stroke="#f2c14e" stroke-width="3"/></g><path d="M24 2 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z" fill="#f2c14e"/></svg>
+  <h2>Jul i Lofsdalen</h2>
+  <div id="gateCode"><p>Skriv familjekoden. Den behövs bara första gången i den här telefonen.</p>
+  <form id="gateF"><input id="gateIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Familjekod" aria-label="Familjekod"><button class="btn">Öppna appen</button></form></div>
+  <p id="gateMsg"></p></div></div>
 <div class="app">
   <header class="scene" id="scene">
     <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -236,7 +258,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
       <div class="card"><h2>På programmet</h2><div id="progHem"></div></div>
       <div class="card"><h2>Maten idag</h2><div id="nextMeal"></div></div>
       <div class="card"><h2>Jul-Pidro</h2><div id="pidroHem"></div></div>
-      <p class="note">Prototyp med exempeldata. Ändringar sparas bara i den här mobilen tills vi kopplar in kalkylarket.</p>
+      <p class="note" id="syncNote">Prototyp med exempeldata. Ändringar sparas bara i den här mobilen tills vi kopplar in kalkylarket.</p>
     </section>
 
     <section class="view" id="v-mat">
@@ -271,7 +293,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
     </section>
 
     <section class="view" id="v-resan">
-      <div class="card"><h2>Var är bilarna? <span class="tag">exempel</span></h2>
+      <div class="card"><h2>Var är bilarna? <span class="tag" id="mapTag">exempel</span></h2>
         <div class="seg" id="dirSeg" style="margin:0 0 10px"></div>
         <div class="map" id="mapBox"><svg id="map" role="img" aria-label="Karta med vägen till Lofsdalen och var bilarna är"></svg></div>
         <div class="seg" id="routeSeg" style="margin:10px 0 4px"></div>
@@ -279,7 +301,8 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
         <p class="note" style="margin:0 0 4px">Heldragen linje i bilens färg: vägen bilen faktiskt har kört. Prickad linje: valt vägval. I den riktiga appen visas en riktig karta som man kan zooma i.</p>
         <div id="cars"></div>
         <form class="add" id="carForm"><input id="carIn" placeholder="Kommentar (valfritt), t.ex. tankar" autocomplete="off"><button class="btn alt">Här är vi</button></form>
-        <p class="note">Det räcker att en i varje bil rapporterar. Prova knappen: i prototypen flyttas din bil en bit fram längs vägen den kör. I den riktiga appen hämtar den bilens GPS-position, och med "Följ med"-läget skickas positionen automatiskt så länge appen är öppen.</p>
+        <p class="note" id="carMsg" style="margin:6px 0 0;font-weight:700"></p>
+        <p class="note" id="carHelp">Det räcker att en i varje bil rapporterar. Prova knappen: i prototypen flyttas din bil en bit fram längs vägen den kör. I den riktiga appen hämtar den bilens GPS-position, och med "Följ med"-läget skickas positionen automatiskt så länge appen är öppen.</p>
       </div>
       <div class="card"><h2>Meddelanden mellan bilarna</h2>
         <p class="note" style="margin:0 0 8px">Ett tryck räcker, så att den som sitter bredvid föraren snabbt kan säga hur det går. Familjechatten i Messenger finns kvar för allt annat.</p>
@@ -421,21 +444,75 @@ const TABS=[['hem','Hem'],['mat','Mat'],['handla','Handla'],['packa','Packa'],['
 const KEY='sabel-lofsdalen-v19';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const fresh=()=>({who:'Stefan',names:['Stefan','Gun-Maj','Jimmy','Sophie','Johanna','Victor'],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',
- meals:{'2026-12-19':{d:'Pizza när vi kommer fram',c:['Alla']},'2026-12-20':{d:'Renskav med lingon',c:['Johanna','Victor']},'2026-12-21':{d:'Tacos',c:['Jimmy','Sophie']},'2026-12-23':{d:'Raggmunk och fläsk',c:['Stefan','Sophie']},'2026-12-24':{d:'Julbord',c:['Alla']},'2026-12-25':{d:'Rester från julbordet',c:[]}},
- bf:{'2026-12-20':{d:'Gröt och smörgåsar',c:['Gun-Maj']},'2026-12-21':{d:'Ägg och bacon',c:['Victor','Jimmy','Johanna']},'2026-12-22':{d:'',c:[]},'2026-12-24':{d:'Risgrynsgröt och skinkmacka',c:['Stefan','Gun-Maj']},'2026-12-26':{d:'Enkel frukost innan hemresa',c:['Alla']}},
- shop:[{id:uid(),t:'Julskinka',c:'Jul',by:'Gun-Maj',buy:'Stefan & Gun-Maj',f:'meals:2026-12-24',x:true},{id:uid(),t:'Glögg',c:'Dryck',by:'Stefan',buy:'Stefan & Gun-Maj',f:'',x:false},{id:uid(),t:'Tortillabröd',c:'Mat',by:'Sophie',buy:'Jimmy & Sophie',f:'meals:2026-12-21',x:false},{id:uid(),t:'Färs, 1,5 kg',c:'Mat',by:'Sophie',buy:'Jimmy & Sophie',f:'meals:2026-12-21',x:false},{id:uid(),t:'Renskav',c:'Mat',by:'Johanna',buy:'Johanna & Victor',f:'meals:2026-12-20',x:false},{id:uid(),t:'Lingonsylt',c:'Mat',by:'Victor',buy:'',f:'meals:2026-12-20',x:false},{id:uid(),t:'Pepparkakor',c:'Jul',by:'Jimmy',buy:'',f:'',x:false},{id:uid(),t:'Havregryn till gröten',c:'Mat',by:'Gun-Maj',buy:'Stefan & Gun-Maj',f:'bf:*',x:false},{id:uid(),t:'Mjölk, 10 liter',c:'Mat',by:'Sophie',buy:'',f:'bf:*',x:false},{id:uid(),t:'Kaffe',c:'Mat',by:'Stefan',buy:'Stefan & Gun-Maj',f:'bas',x:false},{id:uid(),t:'Smör och ost',c:'Mat',by:'Johanna',buy:'Johanna & Victor',f:'bas',x:false},{id:uid(),t:'Potatis',c:'Mat',by:'Jimmy',buy:'Jimmy & Sophie',f:'meals:*',x:false}],
- pack:[{id:uid(),g:1,t:'Pulkor och stjärtlappar',w:'Jimmy',x:false},{id:uid(),g:1,t:'Spel till kvällarna',w:'Victor',x:true},{id:uid(),g:1,t:'Skidvalla och sickel',w:'Stefan',x:false},{id:uid(),g:1,t:'Julgransbelysning',w:'Gun-Maj',x:false},{id:uid(),g:1,t:'Julgransfot',w:'',x:false},{id:uid(),g:1,t:'Bluetooth-högtalare',w:'Johanna',x:false}],
- cars:[{n:'Bil 1',m:['Stefan','Gun-Maj'],k:[],from:'Bålsta',t:'Hudiksvall, väntar på de andra',at:'10:40',by:'Gun-Maj',trH:[[62.117,13.28],[62.15,13.88],[62.034,14.36]],hem:{t:'Sveg, tankar',at:'11:20',by:'Stefan'},tr:[[59.567,17.53],[59.75,17.60],[59.86,17.64],[60.25,17.40],[60.67,17.14],[60.90,17.02],[61.07,16.97],[61.30,17.06],[61.64,17.08],[61.73,17.10]]},
-  {n:'Bil 2',m:['Jimmy','Sophie'],k:['barnen'],from:'Stockholm',t:'Söder om Söderhamn',at:'10:20',by:'Sophie',trH:[[62.117,13.28]],hem:{t:'Packar fortfarande bilen',at:'10:40',by:'Jimmy'},tr:[[59.33,18.06],[59.86,17.64],[60.67,17.14],[61.20,17.00]]},
-  {n:'Bil 3',m:['Johanna','Victor'],k:[],from:'Stockholm',t:'Tankpaus i Tönnebro',at:'10:05',by:'Victor',trH:[[62.117,13.28],[62.15,13.88]],hem:{t:'På väg mot Sveg',at:'10:55',by:'Johanna'},tr:[[59.33,18.06],[59.60,17.85],[59.86,17.64],[60.25,17.40],[60.67,17.14],[61.05,17.17]]}],route:'hudik',msgs:[{dir:'upp',car:2,txt:'Vi tankar',at:'10:05',by:'Victor'},{dir:'upp',car:1,txt:'Vi är ca 20 min efter',at:'10:20',by:'Sophie'},{dir:'upp',car:0,txt:'Framme i Hudiksvall, vi väntar',at:'10:40',by:'Gun-Maj'}],stops:[{id:uid(),dir:'upp',typ:'Paus',namn:'Rasta Hagsta',ort:'Hagsta',la:60.9038,lo:17.0174,tid:'09:45',note:'Vikingaskeppet, barnen får springa av sig',by:'Sophie',pid:'ChIJEfer-4nTYEYR_kxNhpLCTZ8'},{id:uid(),dir:'upp',typ:'Lunch',namn:'Kårböle Restaurang',ort:'Kårböle',la:61.9873,lo:15.2983,tid:'11:55',note:'',by:'Gun-Maj',pid:'ChIJNfpX45riZUYRi1GRxsStifs'}],
- kids:[{id:uid(),t:'Overaller',w:'Sophie',x:true},{id:uid(),t:'Extra vantar och mössor',w:'Sophie',x:false},{id:uid(),t:'Gosedjur',w:'Jimmy',x:false},{id:uid(),t:'Nattlampa',w:'Jimmy',x:false}],
- checks:[{who:'Sophie',p:'I liftkön',at:'10:05'},{who:'Victor',p:'I längdspåret',at:'09:50'}],
- pidro:[{id:uid(),a:'Stefan & Gun-Maj',b:'Jimmy & Sophie',pa:62,pb:41,note:'Exempel',by:'Stefan',d:'2026-12-20'},{id:uid(),a:'Johanna & Victor',b:'Stefan & Gun-Maj',pa:62,pb:-8,note:'Exempel, Stefan och Gun-Maj på minus',by:'Victor',d:'2026-12-21'}],pidroHall:[],
- tips:[{id:uid(),t:'Boka bowling i god tid, det blir fullt på kvällarna',by:'Gun-Maj'},{id:uid(),t:'Kolla om julbordet på Hovärken behöver bokas',by:'Stefan'}]});
-let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
-if(!Array.isArray(S.pidro))S.pidro=fresh().pidro;if(!Array.isArray(S.pidroHall))S.pidroHall=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fresh=()=>({});
+// KALKYLARKET: adressen till skriptet. Tom = prototyp med exempeldata som bara sparas i telefonen.
+const API='https://script.google.com/macros/s/AKfycbwbUAovzMfKt--VKE3K2--ETXPkHlMvCkDMwaC4iB_qb89aqJ-O8OaoJD3XitjdQ9Dz/exec';
+const SYNC=!!API;
+const emptyS=()=>({who:'',names:[],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',route:'hudik',meals:{},bf:{},shop:[],pack:[],kids:[],cars:[],stops:[],msgs:[],checks:[],tips:[],pidro:[],pidroHall:[]});
+const CKEY='sabel-lofsdalen-moln',QKEY='sabel-lofsdalen-ko',KODKEY='sabel-lofsdalen-kod';
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S;
+if(SYNC){S=Object.assign(emptyS(),lsGet(CKEY,{}))}
+else{S=lsGet(KEY,null)||fresh();if(!Array.isArray(S.pidro))S.pidro=fresh().pidro;if(!Array.isArray(S.pidroHall))S.pidroHall=[]}
+const CFGK=['names','dep','ret','depT','retT','route'],MAPS=['meals','bf'];
+const ARR={shop:-1,pack:-1,kids:-1,tips:-1,checks:-1,stops:1,msgs:1,pidro:1,pidroHall:1};
+let SNAP=new Map(lsGet(CKEY+'-snap',[])),Q=lsGet(QKEY,{}),SINCE=lsGet(CKEY+'-since',0),KOD=lsGet(KODKEY,''),loaded=SYNC&&S.names.length>0,lastOk=0,online=true;
+function ser(){const m=new Map();
+  CFGK.forEach(k=>m.set('cfg|'+k,JSON.stringify(S[k])));
+  MAPS.forEach(c=>Object.keys(S[c]||{}).forEach(k=>m.set(c+'|'+k,JSON.stringify(S[c][k]))));
+  Object.keys(ARR).forEach(c=>(S[c]||[]).forEach(it=>{if(!it._t)it._t=Date.now();const id=c==='checks'?it.who:it.id;if(id!=null)m.set(c+'|'+id,JSON.stringify(it))}));
+  (S.cars||[]).forEach((c,i)=>m.set('cars|'+i,JSON.stringify(c)));
+  return m}
+function applyRow(c,i,v){
+  if(c==='cfg'){if(v!==null)S[i]=v;return}
+  if(MAPS.includes(c)){S[c]??={};if(v===null)delete S[c][i];else S[c][i]=v;return}
+  if(c==='cars'){if(v!==null)S.cars[+i]=v;return}
+  if(c in ARR){const key=c==='checks'?'who':'id';const a=S[c]||(S[c]=[]);const j=a.findIndex(x=>String(x[key])===i);
+    if(v===null){if(j>=0)a.splice(j,1)}else if(j>=0)a[j]=v;else a.push(v);
+    a.sort((x,y)=>ARR[c]*((x._t||0)-(y._t||0)))}}
+const cache=()=>{const c=Object.assign({},S);delete c.who;lsSet(CKEY,c);lsSet(CKEY+'-snap',[...SNAP]);lsSet(QKEY,Q);lsSet(CKEY+'-since',SINCE)};
+const save=()=>{
+  if(!SYNC){lsSet(KEY,S);return}
+  const m=ser();
+  m.forEach((j,k)=>{if(SNAP.get(k)!==j){SNAP.set(k,j);const p=k.indexOf('|');Q[k]={col:k.slice(0,p),id:k.slice(p+1),json:j}}});
+  [...SNAP.keys()].forEach(k=>{if(!m.has(k)){SNAP.delete(k);const p=k.indexOf('|');Q[k]={col:k.slice(0,p),id:k.slice(p+1),del:1}}});
+  cache();syncNote();flushSoon()};
+async function api(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},body,{code:KOD}))});
+  return r.json()}
+let flushing=false,ft=0;
+const flushSoon=()=>{clearTimeout(ft);ft=setTimeout(flush,400)};
+async function flush(){
+  if(!SYNC||flushing||!KOD||!Object.keys(Q).length)return;flushing=true;const sent=Object.assign({},Q);let again=false;
+  try{const r=await api({action:'put',ops:Object.values(sent),who:ME||''});
+    if(r.ok){Object.keys(sent).forEach(k=>{if(Q[k]===sent[k])delete Q[k]});online=true;lastOk=Date.now();cache();again=Object.keys(Q).length>0}
+    else if(r.fel==='kod')gate('code','Familjekoden har ändrats. Skriv den nya koden.')}
+  catch(e){online=false}
+  flushing=false;syncNote();if(again)flushSoon()}
+let pendingRender=false;
+function refresh(){const a=document.activeElement;if(a&&a.closest&&a.closest('main')&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){pendingRender=true;return}pendingRender=false;rerender()}
+document.addEventListener('focusout',()=>{if(pendingRender)setTimeout(refresh,50)});
+async function pull(full){
+  if(!SYNC||!KOD)return false;let r;
+  try{r=await api({action:'get',since:full?0:Math.max(0,SINCE-5000)})}catch(e){online=false;syncNote();return false}
+  if(!r.ok){if(r.fel==='kod')gate('code',KOD?'Fel familjekod. Försök igen.':'');return false}
+  let ch=full;
+  if(full){S=emptyS();SNAP=new Map()}
+  r.rader.forEach(x=>{const k=x.c+'|'+x.i;if(Q[k])return;const j=x.d?null:x.j;if(!full&&SNAP.get(k)===(j==null?undefined:j))return;
+    try{applyRow(x.c,x.i,j==null?null:JSON.parse(j))}catch(e){return}
+    if(j==null)SNAP.delete(k);else SNAP.set(k,j);ch=true});
+  Object.entries(Q).forEach(([k,o])=>{if(full){applyRow(o.col,o.id,o.del?null:JSON.parse(o.json));if(o.del)SNAP.delete(k);else SNAP.set(k,o.json)}});
+  S.who=ME;SINCE=r.nu;online=true;lastOk=Date.now();const first=!loaded;loaded=true;cache();syncNote();
+  if(first){gate(false);show()}else if(ch)refresh();
+  flush();return true}
+function syncNote(){const el=document.getElementById('syncNote');if(!el||!SYNC)return;const n=Object.keys(Q).length;
+  const t=lastOk?new Date(lastOk).toTimeString().slice(0,5):'';
+  el.textContent=online&&!n?(t?`Synkat med familjen kl ${t}.`:'Ansluter till familjens kalkylark…'):(online?`Skickar ${n} ändring${n===1?'':'ar'}…`:`Ingen kontakt med kalkylarket just nu. ${n?`${n} ändring${n===1?'':'ar'} skickas`:'Ändringar skickas'} när du har täckning igen.`);
+  el.style.color=online?'':'var(--red)'}
+function gate(mode,msg){const g=document.getElementById('gate');if(!g)return;if(!mode){g.hidden=true;return}
+  g.hidden=false;document.getElementById('gateCode').hidden=mode!=='code';document.getElementById('gateMsg').textContent=msg||'';
+  if(mode==='code')setTimeout(()=>document.getElementById('gateIn').focus(),50)}
 const PKEY='sabel-lofsdalen-privat';const freshP=()=>[{id:uid(),t:'Skidkläder',x:true},{id:uid(),t:'Pjäxor',x:false},{id:uid(),t:'Laddare till mobilen',x:false}];
 let P;try{P=JSON.parse(localStorage.getItem(PKEY));if(!Array.isArray(P))P=freshP()}catch(e){P=freshP()}
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
@@ -565,7 +642,7 @@ const ROUTES={
 const SILJAN=[60.88,14.82];
 const km=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const near=(rt,q)=>{let bi=0,bd=1e9;rt.forEach((v,i)=>{const d=km(v,q);if(d<bd){bd=d;bi=i}});return bi};
-const TR=c=>stopDir==='upp'?c.tr:(c.trH??=[[62.117,13.28]]);
+const TR=c=>{if(stopDir==='upp'){if(!c.tr?.length)c.tr=[c.from==='Bålsta'?[59.567,17.53]:[59.33,18.06]];return c.tr}if(!c.trH?.length)c.trH=[[62.117,13.28]];return c.trH};
 const INFO=c=>stopDir==='upp'?c:(c.hem??={});
 const onRoute=q=>Object.values(ROUTES).map(x=>x.p).sort((a,b)=>km(a[near(a,q)],q)-km(b[near(b,q)],q))[0];
 const milKvar=c=>{const tr=TR(c);const q=tr[tr.length-1];let rt=onRoute(q);let extra=0,endI=rt.length-1;
@@ -594,7 +671,7 @@ function drawMap(){
 }
 if(window.ResizeObserver){const mapRO=new ResizeObserver(drawMap);mapRO.observe($('mapBox'))}else window.addEventListener('resize',drawMap);
 const QM=['Allt bra här!','Vi tar paus','Vi tankar','Vi är ca 20 min efter','Kör före, vi kommer','Vänta på oss','Framme!'];
-const sendMsg=t=>{const ci=S.cars.findIndex(c=>c.m.includes(S.who));(S.msgs??=[]).push({dir:stopDir,car:ci<0?0:ci,txt:t,at:now(),by:S.who});save();resan()};
+const sendMsg=t=>{const ci=S.cars.findIndex(c=>c.m.includes(S.who));(S.msgs??=[]).push({id:uid(),dir:stopDir,car:ci<0?0:ci,txt:t,at:now(),by:S.who});save();resan()};
 const STYP=['Fika','Lunch','Paus','Tanka'];let stopTyp='Fika',stopDir='upp';
 // h = ungefärliga timmar från Stockholm (upp) och från Lofsdalen (hem)
 // t = {vägval:[timmar från Stockholm upp, timmar från Lofsdalen hem]} – egna ungefärliga uppskattningar
@@ -820,7 +897,13 @@ onAdd('packForm',()=>{const v=$('packIn').value.trim();if(!v)return;if(packF==='
 $('packSugg').textContent='Lägg till förslag för en fjällvecka';
 $('packSugg').addEventListener('click',()=>{if(packF==='Barnen'){const h=new Set(S.kids.map(i=>i.t.toLowerCase()));const add=KSUGG.filter(t=>!h.has(t.toLowerCase()));add.forEach(t=>S.kids.push({id:uid(),t,w:'',x:false}));save();packa();$('packMsg').textContent=add.length?`${add.length} förslag lades till. Ta bort det ni inte behöver.`:'Alla förslag finns redan.';return}
   const have=new Set(myPriv().map(i=>i.t.toLowerCase()));const add=SUGG.filter(t=>!have.has(t.toLowerCase()));add.forEach(t=>myPriv().push({id:uid(),t,x:false}));saveP();packa();$('packMsg').textContent=add.length?`${add.length} förslag lades till. Ta bort det du inte behöver.`:'Du har redan alla förslag på din lista.'});
+const nearestName=q=>{let best=null,bd=1e9;Object.values(ROUTES).forEach(r=>r.p.forEach(p=>{if(p[2]){const d=km(q,p);if(d<bd){bd=d;best=p[2]}}}));return best?(bd<8?'Vid '+best:'Nära '+best):'På väg'};
 onAdd('carForm',()=>{const v=$('carIn').value.trim();const c=S.cars.find(c=>c.m.includes(S.who));if(!c)return;
+  if(SYNC&&navigator.geolocation){const msg=$('carMsg');msg.style.color='';msg.textContent='Hämtar din position…';
+    navigator.geolocation.getCurrentPosition(pos=>{const q=[+pos.coords.latitude.toFixed(4),+pos.coords.longitude.toFixed(4)];TR(c).push(q);
+      Object.assign(INFO(c),{t:v||nearestName(q),at:now(),by:S.who});$('carIn').value='';msg.textContent='Positionen är skickad till familjen.';save();resan()},
+      err=>{msg.style.color='var(--red)';msg.textContent=err.code===1?'Appen fick inte använda din position. Tillåt plats för den här sidan i webbläsarens inställningar och försök igen.':'Kunde inte hitta din position just nu. Försök igen om en stund.'},
+      {enableHighAccuracy:true,timeout:20000,maximumAge:60000});return}
   const tr=TR(c);const q=tr[tr.length-1];let rt=tr.length<2?ROUTES[S.route].p:onRoute(q);if(stopDir==='hem')rt=rt.slice().reverse();let i=near(rt,q);if(km(q,rt[i])<5||(i<rt.length-1&&km(q,rt[i+1])<km(rt[i],rt[i+1])))i++;const nx=rt[Math.min(i,rt.length-1)];tr.push([nx[0],nx[1]]);
   Object.assign(INFO(c),{t:v||(nx[2]?'Vid '+nx[2]:'På väg'),at:now(),by:S.who});$('carIn').value='';save();resan()});
 onAdd('msgForm',()=>{const v=$('msgIn').value.trim();if(!v)return;$('msgIn').value='';sendMsg(v)});
@@ -839,9 +922,22 @@ const sc=$('scene');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/214748
 for(let i=0;i<26;i++){const f=document.createElement('span');f.className='flake';const z=2+rnd()*4;f.style.cssText=`left:${rnd()*100}%;width:${z}px;height:${z}px;animation-duration:${6+rnd()*8}s;animation-delay:${-rnd()*12}s`;sc.appendChild(f)}
 
 applyTs();
+if(SYNC){
+  $('reset').hidden=true;$('mapTag').hidden=true;
+  $('carHelp').textContent='Det räcker att en i varje bil rapporterar. Knappen skickar telefonens GPS-position. Första gången frågar telefonen om appen får använda platsen – svara Tillåt.';
+  $('gateF').addEventListener('submit',async e=>{e.preventDefault();const v=$('gateIn').value.trim();if(!v)return;
+    $('gateMsg').textContent='Kontrollerar koden…';KOD=v;const ok=await pull(true);
+    if(ok){lsSet(KODKEY,KOD)}else if(!online){$('gateMsg').textContent='Kunde inte nå kalkylarket. Kontrollera att du har internet.'}});
+  if(!KOD)gate('code');else if(!loaded)gate('load','Hämtar familjens planering…');
+  if(KOD)pull(true).then(ok=>{if(!ok&&!loaded&&!online)gate('load','Kunde inte nå kalkylarket. Kontrollera att du har internet och öppna appen igen.')});
+  setInterval(()=>{if(document.visibilityState==='visible'){pull(false);flush()}},20000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull(false);flush()}});
+  syncNote();
+}
 window.addEventListener('hashchange',show);
 $('nav').addEventListener('click',e=>{const l=e.target.closest('a');if(l&&l.getAttribute('href')===location.hash)setTimeout(show,0)});show();
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
