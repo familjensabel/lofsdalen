@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lofsdalen">
+<title>Sabels Lofsdalenjul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday family planning, warm and playful, never cluttered
+   IDEA   a fjällstuga's wooden trail sign: falu-red cabin, pine green, snow, gold star
+   PICTURE header scene: fjäll, pines, a red stuga with lit windows, falling snow, crossed skis "sablar" emblem
+   COLOUR pine green ground for header and nav, snow white body, falu red accent, gold for highlights; night = same at dusk
+   TYPE   Lilita One (sign lettering) + Nunito
+   LAYOUT one phone column (max 560px), scene band on top, content cards, fixed bottom tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f7,#0b1d18);--card:light-dark(#ffffff,#132c25);--ink:light-dark(#10231d,#eef5f1);--mute:light-dark(#53665f,#a9bdb5);
+--line:light-dark(#dbe4e0,#24423a);--pine:#0f3b2e;--pine2:#1c5a45;--red:light-dark(#b3202c,#e2525b);--gold:#f2c14e;--snow:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.scene{position:relative;height:210px;background:var(--pine);overflow:hidden;color:#fff}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.brand{position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top,0px));right:16px;display:flex;align-items:center;gap:10px}
+.brand svg{width:46px;height:46px;flex:none}
+.brand h1{font-size:34px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.brand p{margin:0;font-weight:800;font-size:14px;color:var(--gold)}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(20px,230px)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
+main{padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:24px;margin-bottom:10px}
+.card h3{font-size:19px;margin:4px 0 8px}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:-44px;position:relative;z-index:2;margin-bottom:14px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.count b{display:block;font:400 clamp(34px,10vw,44px)/1 "Lilita One",sans-serif;color:var(--red)}
+.count span{font-size:14px;color:var(--mute);font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+.chip.on{background:var(--pine2);border-color:var(--pine2);color:#fff}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font:400 28px/1.1 "Lilita One",sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .t{flex:1}
+.list .by{font-size:13px;color:var(--mute);display:block}
+.list li.done .t>span:first-child{text-decoration:line-through;color:var(--mute)}
+.tick{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid var(--pine2);background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;padding:0}
+li.done .tick{background:var(--pine2)}
+.x{background:none;border:0;color:var(--mute);font-size:22px;width:44px;height:44px;cursor:pointer;flex:none}
+form.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+input,select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+form.add input{flex:1 1 180px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
+.btn.alt{background:var(--pine2)}
+.day{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.date{font:400 22px/1 "Lilita One",sans-serif;color:var(--red);white-space:nowrap}
+.date{margin-bottom:8px}.date small{display:inline;font:700 14px Nunito,sans-serif;color:var(--mute);margin-left:8px}
+.meal{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 8px;align-items:center;margin-bottom:10px}
+.meal:last-child{margin-bottom:0}
+.meal.gen{grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}.meal.gen:last-child{border-bottom:0}.meal.gen .ml{grid-row:auto;padding-top:0}.meal.gen .mi{grid-column:1}
+.meal .ml{font-weight:800;font-size:15px}
+.meal select,.meal input{width:100%}
+select.empty{border-color:var(--red);color:var(--red)}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em;gap:10px;align-items:center;padding:6px 0;font-weight:700}
+.bt{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bt span{display:block;height:100%;background:var(--red);border-radius:6px}
+.bar b{text-align:right}
+.crew{display:flex;flex-wrap:wrap;gap:5px;padding:4px;border-radius:12px;border:1.5px solid transparent}
+.crew.empty{border-color:var(--red)}
+.mini{min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
+.mini.on{background:var(--pine2);border-color:var(--pine2);color:#fff}
+select.buy{margin-top:6px;min-height:38px;font-size:15px;padding:4px 10px;max-width:100%}
+.mi{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pine2) 14%,transparent)}
+.pill.ok{text-decoration:line-through;color:var(--mute)}
+form.vara{display:flex;gap:6px;flex:1 1 180px}
+form.vara input{flex:1;min-height:38px;padding:4px 10px}
+form.vara .btn{min-height:38px;padding:4px 14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);margin-left:6px}
+.seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.stop{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px 0}
+.dot{width:18px;height:18px;border-radius:50%;border:4px solid var(--red);background:var(--card);margin-top:3px;position:relative}
+.stop:not(:last-child) .dot::after{content:"";position:absolute;left:3px;top:14px;width:4px;height:44px;background:var(--line)}
+.wx{white-space:nowrap;font-weight:800}
+.stop .by{display:block;font-size:13px;color:var(--mute)}
+.map{position:relative;aspect-ratio:5/6;max-height:500px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+:root{--mapbg:light-dark(#eef4f1,#10251f);--lake:light-dark(#bcdbe6,#1f4a5a)}
+.tn{font:800 14px Nunito,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--mapbg);stroke-width:4px}
+.lk{font:italic 600 13px Nunito,sans-serif;fill:light-dark(#3d7a90,#8fc3d6)}
+.cn{font:800 13px Nunito,sans-serif;fill:#fff}
+.sn{font:800 12px Nunito,sans-serif;fill:#10231d}
+.wxd{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:4px;text-align:center}
+.wxd div{background:color-mix(in srgb,var(--pine2) 8%,transparent);border-radius:10px;padding:8px 2px}
+.wxd b{display:block;font:400 20px/1.2 "Lilita One",sans-serif}
+.wxd .by{font-size:12px}
+ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:4px 0}
+.party{position:relative;overflow:hidden;border-radius:18px;margin-bottom:14px;padding:22px 18px;background:linear-gradient(160deg,#a3212b,#6e1219);color:#fff;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.party h2{font-size:clamp(30px,8vw,40px);margin:4px 0 8px;color:#fff}
+.party p{margin:0 0 12px;position:relative}
+.party .pk{font-weight:800;color:var(--gold);margin:0}
+.pbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:999px;background:var(--gold);color:#10231d;font:800 16px Nunito,sans-serif;text-decoration:none}
+.pnote{font-size:13px;opacity:.85;margin:12px 0 0!important}
+.pflakes span{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@media(prefers-reduced-motion:reduce){.pflakes{display:none}}
+.qm{display:flex;flex-wrap:wrap;gap:6px}
+.sgh{font-size:17px;margin:12px 0 4px}
+.sg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.sgt{flex:1 1 230px;min-width:0}.sgt .by{display:block}
+.sga{display:flex;gap:10px;align-items:center;flex:none}
+details.own{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.own summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.stopm{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:7px;background:var(--gold);color:#10231d;font-weight:800;border:1.5px solid var(--ink)}
+.cm0,.b0{fill:#b3202c;background:#b3202c}.cm1,.b1{fill:#1c5a45;background:#1c5a45}.cm2,.b2{fill:#c98a00;background:#c98a00}
+.badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;margin-right:6px}
+.car{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.car:last-child{border-bottom:0}
+.ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kvar{margin-left:auto;font-weight:800;color:var(--red);white-space:nowrap}
+.track{position:relative;height:30px;margin:8px 22px 6px 0;background:repeating-linear-gradient(90deg,var(--line) 0 12px,transparent 12px 20px) center/100% 4px no-repeat}
+.fill{position:absolute;left:0;top:13px;height:4px;background:var(--pine2);border-radius:2px}
+.pin{position:absolute;top:0;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.pin svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.flag{position:absolute;right:-22px;top:4px;width:20px;height:20px;color:var(--ink)}.flag svg{width:20px;height:20px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+a.link{color:var(--red);font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--pine);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;color:#cfe3da;text-decoration:none;font:700 11px Nunito,sans-serif;border-radius:12px}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){.ptab th:nth-child(5),.ptab td:nth-child(5){display:none}}
+table.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th{font-size:12px;color:var(--mute);font-weight:700;text-align:center;padding:4px 5px}
+.ptab th:nth-child(2),.ptab td:nth-child(2){text-align:left}
+.ptab td{text-align:center;padding:9px 5px;border-top:1px solid var(--line)}
+.ptab td.pl{font:400 20px/1 "Lilita One",sans-serif;color:var(--red);width:26px}
+.ptab td.tp{font:400 20px/1 "Lilita One",sans-serif}
+.ptab tr.lead td{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.pform{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:1fr auto 92px;gap:8px;align-items:center}
+.prow select,.prow input,.pform>input{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);color:var(--ink);font:600 16px Nunito,sans-serif;width:100%;box-sizing:border-box}
+.prow .sign{min-width:44px;padding:0}
+.h2h{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.h2h:last-child{border-bottom:0}.h2h b{font:400 22px/1 "Lilita One",sans-serif;color:var(--red);text-align:center}
+.h2h span:last-child{text-align:right}
+.party.champ{background:linear-gradient(160deg,#1c5a45,#0c2f27)}
+.party.champ h2{color:var(--gold)}
+.prog{border-left:4px solid var(--gold);padding:6px 0 6px 12px;margin:6px 0}
+.matchnote{font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.scene .tw{animation:tw 1.8s ease-in-out infinite}
+@keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:.7}100%{transform:translate(6px,-22px) scale(1.8);opacity:0}}
+.scene .smk{animation:smk 4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 1px #f2c14e)}50%{filter:drop-shadow(0 0 4px #f2c14e)}}
+.scene .glow{animation:glow 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.scene .tw,.scene .smk,.scene .glow{animation:none}}
+nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
+.set{display:grid;gap:10px}
+.set label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gear{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:0;color:#fff;display:grid;place-items:center;text-decoration:none}
+.gear svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+@media(max-width:380px){.meal{grid-template-columns:minmax(0,1fr)}.meal .ml{grid-row:auto}.mi{grid-column:1}.brand h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="scene" id="scene">
+    <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2f27"/><stop offset="1" stop-color="#2d6b58"/></linearGradient>
+        <g id="pine"><path d="M0 0 L-9 16 h5 L-12 30 h7 L-15 44 h30 L5 30 h7 L4 16 h5 Z" fill="#0b3226"/><path d="M0 0 L-9 16 h5 L-12 30 h7 L-15 44 h15 Z" fill="#124536"/><rect x="-2" y="44" width="4" height="6" fill="#3a2a1d"/></g>
+      </defs>
+      <rect width="400" height="210" fill="url(#sky)"/><g transform="translate(322 62)"><circle r="10" fill="#fff6d8" opacity=".9"/><circle cx="5" cy="-3" r="9" fill="#1d5444" opacity=".95"/></g>
+      <path d="M0 150 L60 92 L105 128 L170 70 L235 130 L290 88 L350 125 L400 100 V210 H0Z" fill="#5c8f80" opacity=".55"/>
+      <path d="M150 88 L170 70 L190 88 L180 84 L170 92 L160 84Z M272 104 L290 88 L306 102 L296 99 L290 106 L282 99Z" fill="#fff" opacity=".8"/>
+      <path d="M0 175 L80 120 L140 160 L215 112 L300 168 L360 135 L400 155 V210 H0Z" fill="#e9f2ef"/>
+      <path d="M0 175 L80 120 L140 160 L215 112 L215 210 H0Z" fill="#ffffff"/>
+      <path d="M0 195 Q200 170 400 192 V210 H0Z" fill="#fff"/>
+      <g transform="translate(286 150)">
+        <path d="M-4 22 L32 0 L68 22Z" fill="#fff"/><path d="M-1 22 L32 2 L32 22Z" fill="#f0f5f3"/>
+        <rect x="4" y="22" width="56" height="30" fill="#a3212b"/><rect x="32" y="22" width="28" height="30" fill="#8b1a23"/>
+        <rect x="12" y="30" width="11" height="10" fill="#f2c14e"/><rect x="40" y="30" width="11" height="10" fill="#f2c14e"/>
+        <path d="M12 35h11M17.5 30v10M40 35h11M45.5 30v10" stroke="#fff" stroke-width="1.5"/>
+        <rect x="48" y="4" width="6" height="12" fill="#5a4636"/>
+        <path d="M45.5 31.5 l1.1 2.3 2.5.3 -1.8 1.7 .5 2.5 -2.3-1.2 -2.3 1.2 .5-2.5 -1.8-1.7 2.5-.3z" fill="#fff6c8"/><path d="M13.5 39 L17.5 35 L21.5 39Z" fill="#3a2a1d"/><g fill="#fff6c8"><circle cx="14.5" cy="37" r=".9"/><circle cx="16" cy="35.5" r=".9"/><circle cx="17.5" cy="34" r=".9"/><circle cx="19" cy="35.5" r=".9"/><circle cx="20.5" cy="37" r=".9"/></g><circle cx="32" cy="12" r="3.6" fill="none" stroke="#1d6b45" stroke-width="2"/><circle cx="32" cy="15.6" r="1" fill="#e2323f"/><path d="M-4 23.5 L32 1.5 L68 23.5" stroke="#2b2b2b" stroke-width=".6" fill="none" opacity=".5"/><circle class="tw" cx="-4.0" cy="23.5" r="1.7" fill="#ff4d5a" style="animation-delay:0.00s"/><circle class="tw" cx="0.5" cy="20.8" r="1.7" fill="#f2c14e" style="animation-delay:0.37s"/><circle class="tw" cx="5.0" cy="18.0" r="1.7" fill="#5fd38d" style="animation-delay:0.74s"/><circle class="tw" cx="9.5" cy="15.2" r="1.7" fill="#ffffff" style="animation-delay:1.11s"/><circle class="tw" cx="14.0" cy="12.5" r="1.7" fill="#6cc7ff" style="animation-delay:1.48s"/><circle class="tw" cx="18.5" cy="9.8" r="1.7" fill="#ff4d5a" style="animation-delay:1.85s"/><circle class="tw" cx="23.0" cy="7.0" r="1.7" fill="#f2c14e" style="animation-delay:0.22s"/><circle class="tw" cx="27.5" cy="4.2" r="1.7" fill="#5fd38d" style="animation-delay:0.59s"/><circle class="tw" cx="32.0" cy="1.5" r="1.7" fill="#ffffff" style="animation-delay:0.96s"/><circle class="tw" cx="36.5" cy="4.2" r="1.7" fill="#6cc7ff" style="animation-delay:1.33s"/><circle class="tw" cx="41.0" cy="7.0" r="1.7" fill="#ff4d5a" style="animation-delay:1.70s"/><circle class="tw" cx="45.5" cy="9.8" r="1.7" fill="#f2c14e" style="animation-delay:0.07s"/><circle class="tw" cx="50.0" cy="12.5" r="1.7" fill="#5fd38d" style="animation-delay:0.44s"/><circle class="tw" cx="54.5" cy="15.2" r="1.7" fill="#ffffff" style="animation-delay:0.81s"/><circle class="tw" cx="59.0" cy="18.0" r="1.7" fill="#6cc7ff" style="animation-delay:1.18s"/><circle class="tw" cx="63.5" cy="20.8" r="1.7" fill="#ff4d5a" style="animation-delay:1.55s"/><circle class="tw" cx="68.0" cy="23.5" r="1.7" fill="#f2c14e" style="animation-delay:1.92s"/><g fill="#fff" opacity=".55"><circle class="smk" cx="51" cy="-2" r="2.5"/><circle class="smk" cx="51" cy="-2" r="3" style="animation-delay:1.3s"/><circle class="smk" cx="51" cy="-2" r="2.2" style="animation-delay:2.6s"/></g>
+      </g>
+      <use href="#pine" x="250" y="150"/><g transform="translate(250 150)"><circle class="tw" cx="-5" cy="13" r="1.8" fill="#e2323f" style="animation-delay:0.00s"/><circle class="tw" cx="4" cy="20" r="1.8" fill="#f2c14e" style="animation-delay:0.29s"/><circle class="tw" cx="-8" cy="27" r="1.8" fill="#6cc7ff" style="animation-delay:0.58s"/><circle class="tw" cx="7" cy="32" r="1.8" fill="#e2323f" style="animation-delay:0.87s"/><circle class="tw" cx="-3" cy="37" r="1.8" fill="#f2c14e" style="animation-delay:1.16s"/><circle class="tw" cx="10" cy="41" r="1.8" fill="#ffffff" style="animation-delay:1.45s"/><circle class="tw" cx="-11" cy="41" r="1.8" fill="#e2323f" style="animation-delay:1.74s"/><path d="M0 -6 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#f2c14e" class="glow"/></g><use href="#pine" x="370" y="146" transform="scale(1)"/>
+      <use href="#pine" x="30" y="160"/><use href="#pine" x="58" y="168"/><use href="#pine" x="120" y="164"/><use href="#pine" x="390" y="160"/>
+    </svg>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g stroke-linecap="round">
+          <path d="M10 42 L36 8 q3 -4 6 -2" stroke="#b3202c" stroke-width="5" fill="none"/>
+          <path d="M38 42 L12 8 q-3 -4 -6 -2" stroke="#ffffff" stroke-width="5" fill="none"/>
+          <path d="M14 33 h8 M26 33 h8" stroke="#f2c14e" stroke-width="3"/>
+        </g>
+        <path d="M24 2 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z" fill="#f2c14e"/>
+      </svg>
+      <div><p>Familjen Sabel</p><h1>Jul i Lofsdalen</h1></div>
+    </div>
+    <a class="gear" href="#installningar" aria-label="Inställningar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
+  </header>
+
+  <main>
+    <section class="view" id="v-hem">
+      <div class="count"><div><b id="cDep">–</b><span id="cDepL">dagar till avresa</span></div><div><b id="cJul">–</b><span>dagar till julafton</span></div></div>
+      <div class="party" id="party" hidden>
+        <div class="pflakes" aria-hidden="true"></div>
+        <p class="pk" id="partyDay"></p>
+        <h2>Idag drar vi till fjällen!</h2>
+        <p>Dags att starta resan</p>
+        <a class="pbtn" href="https://open.spotify.com/track/4IxxFoYgZJ7tGoklB6UCOr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Klicka här</a>
+        <p class="pnote" id="partyNote"></p>
+      </div>
+      <div class="card"><h2>Resan</h2><p style="margin:0" id="tripInfo"></p>
+        <button type="button" class="chip" id="partyPrev" style="margin-top:10px">Förhandsvisa avresedagen</button></div>
+      <div class="card"><h2 id="whoH">Vem är du?</h2><div id="who"></div><p class="note" id="myCar">Det du lägger till märks med ditt namn.</p></div>
+      <div class="card"><h2>Läget just nu</h2><div class="stats" id="stats"></div></div>
+      <div class="card"><h2>Ditt nästa kökspass</h2><div id="myTurn"></div></div>
+      <div class="card"><h2>På programmet</h2><div id="progHem"></div></div>
+      <div class="card"><h2>Maten idag</h2><div id="nextMeal"></div></div>
+      <div class="card"><h2>Jul-Pidro</h2><div id="pidroHem"></div></div>
+      <p class="note">Prototyp med exempeldata. Ändringar sparas bara i den här mobilen tills vi kopplar in kalkylarket.</p>
+    </section>
+
+    <section class="view" id="v-mat">
+      <div class="card"><h2>Vem gör vad?</h2>
+        <p class="note" style="margin:0 0 8px">Antal kökspass per person. Gemensamma måltider räknas inte.</p>
+        <div id="fair"></div>
+        <button class="btn alt" id="autoFair" type="button" style="margin-top:10px">Fördela tomma pass rättvist</button>
+        <p class="note" id="autoMsg"></p>
+      </div>
+      <div class="card"><h2>Varor till flera måltider</h2><p class="note" style="margin:0 0 6px">Till exempel gröt till varje frukost, eller kaffe och smör som går åt hela veckan.</p><div id="gen"></div></div>
+      <div class="card"><h2>Frukost och middag</h2><p class="note" style="margin:0 0 6px">Kökspasset omfattar matlagning, dukning och disk. Välj vem som ansvarar och skriv vad som serveras. Det sparas direkt.</p><div id="days"></div></div>
+    </section>
+
+    <section class="view" id="v-handla">
+      <div class="card"><h2>Vem köper vad?</h2><p class="note" style="margin:0 0 8px">Varor kvar att köpa per familj. Varor utan köpare syns i rött i listan.</p><div id="buyFair"></div></div>
+      <div class="card"><h2>Inköpslista</h2>
+        <div class="seg" id="shopSeg"></div>
+        <ul class="list" id="shop"></ul>
+        <form class="add" id="shopForm"><input id="shopIn" placeholder="Lägg till vara, t.ex. glögg" autocomplete="off"><select id="shopCat" aria-label="Kategori"><option>Mat</option><option>Dryck</option><option>Jul</option><option>Övrigt</option></select><select id="shopBuy" aria-label="Köps av"></select><select id="shopFor" aria-label="Till kökspass"></select><button class="btn">Lägg till</button></form>
+      </div>
+    </section>
+
+    <section class="view" id="v-packa">
+      <div class="card"><h2>Packa</h2>
+        <div class="seg" id="packSeg"></div>
+        <p class="note" id="packHelp" style="margin:0 0 6px"></p>
+        <div id="packBody"></div>
+        <form class="add" id="packForm"><input id="packIn" placeholder="Lägg till sak" autocomplete="off"><select id="packWho" aria-label="Tas med av"></select><button class="btn">Lägg till</button></form>
+        <button class="btn alt" id="packSugg" type="button" style="margin-top:10px">Lägg till förslag för en fjällvecka</button>
+        <p class="note" id="packMsg"></p>
+      </div>
+    </section>
+
+    <section class="view" id="v-resan">
+      <div class="card"><h2>Var är bilarna? <span class="tag">exempel</span></h2>
+        <div class="seg" id="dirSeg" style="margin:0 0 10px"></div>
+        <div class="map" id="mapBox"><svg id="map" role="img" aria-label="Karta med vägen till Lofsdalen och var bilarna är"></svg></div>
+        <div class="seg" id="routeSeg" style="margin:10px 0 4px"></div>
+        <p class="note" style="margin:0 0 4px" id="routeNote"></p>
+        <p class="note" style="margin:0 0 4px">Heldragen linje i bilens färg: vägen bilen faktiskt har kört. Prickad linje: valt vägval. I den riktiga appen visas en riktig karta som man kan zooma i.</p>
+        <div id="cars"></div>
+        <form class="add" id="carForm"><input id="carIn" placeholder="Kommentar (valfritt), t.ex. tankar" autocomplete="off"><button class="btn alt">Här är vi</button></form>
+        <p class="note">Det räcker att en i varje bil rapporterar. Prova knappen: i prototypen flyttas din bil en bit fram längs vägen den kör. I den riktiga appen hämtar den bilens GPS-position, och med "Följ med"-läget skickas positionen automatiskt så länge appen är öppen.</p>
+      </div>
+      <div class="card"><h2>Meddelanden mellan bilarna</h2>
+        <p class="note" style="margin:0 0 8px">Ett tryck räcker, så att den som sitter bredvid föraren snabbt kan säga hur det går. Familjechatten i Messenger finns kvar för allt annat.</p>
+        <div class="qm" id="qmBtns"></div>
+        <form class="add" id="msgForm"><input id="msgIn" placeholder="Eget meddelande" autocomplete="off"><button class="btn alt">Skicka</button></form>
+        <ul class="list" id="msgs"></ul>
+      </div>
+      <div class="card"><h2>Stopp på vägen</h2>
+        <p class="note" style="margin:0 0 8px" id="dirNote"></p>
+        <ul class="list" id="stops"></ul>
+        <h3 style="margin-top:16px">Förslag längs vägen</h3>
+        <p class="note" style="margin:0 0 6px" id="suggNote"></p>
+        <div id="sugg"></div>
+        <details class="own"><summary>Lägg till eget stopp</summary>
+        <form class="add" id="stopForm">
+          <div class="seg" id="stopTyp" style="flex:1 1 100%;margin:0"></div>
+          <input id="stopNamn" placeholder="Ställe, t.ex. Mackens café" autocomplete="off">
+          <select id="stopOrt" aria-label="Ort"></select>
+          <input id="stopTid" type="time" aria-label="Ungefär när" value="10:00" style="flex:0 0 120px">
+          <input id="stopNote" placeholder="Kommentar (valfritt)" autocomplete="off">
+          <button class="btn">Lägg till stopp</button>
+        </form></details>
+      </div>
+      <div class="card"><h2>Väder på vägen <span class="tag">exempel</span></h2>
+        <p class="note" style="margin:0 0 8px">Punkter som alla tänkbara vägar passerar. Vägvalet görs på resdagen utifrån väder, väglag och Google Maps.</p>
+        <div id="route"></div>
+        <p><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Lofsdalen" target="_blank" rel="noopener">Vägbeskrivning i Google Maps</a> · <a class="link" href="https://www.trafikverket.se/trafikinformation/" target="_blank" rel="noopener">Trafikinfo</a></p>
+      </div>
+    </section>
+
+    <section class="view" id="v-fjallet">
+      <div class="seg" id="fjSeg" style="margin:0 0 12px"></div>
+
+      <div class="fj" data-fj="Idag">
+        <div class="card"><h2>Väder i Lofsdalen <span class="tag">exempel</span></h2>
+          <div class="wxd" id="wxDays"></div>
+          <p class="note">I den riktiga appen hämtas prognosen automatiskt varje gång appen öppnas (SMHI eller Open-Meteo, gratis).</p></div>
+        <div class="card"><h2>Skidinfo just nu</h2>
+          <p class="note" style="margin:0 0 6px">Knapparna öppnar källorna som uppdateras varje dag under säsongen.</p>
+          <ul class="list" id="skiLinks"></ul>
+          <h3 style="margin-top:12px">Bra att veta från förra säsongen</h3>
+          <ul class="list" id="skiFacts"></ul>
+          <p class="note">Tider och dagar för julen 2026 är inte publicerade än. Uppdateras när de kommer ut.</p></div>
+      </div>
+
+      <div class="fj" data-fj="Händelser">
+        <div class="card"><h2>Händelser i jul</h2>
+          <p class="note" style="margin:0 0 8px" id="evNote"></p>
+          <h3>Familjens program</h3>
+          <ul class="list" id="evProg"></ul>
+          <h3 style="margin-top:12px">Bekräftat för julen 2026</h3>
+          <ul class="list" id="evNew"></ul>
+          <h3 style="margin-top:12px">Så brukar det se ut <span class="tag">tidigare år</span></h3>
+          <p class="note" style="margin:0 0 4px">Exempel från tidigare jular, så att ni vet vad ni kan hålla utkik efter. Inte bekräftat för i år.</p>
+          <ul class="list" id="evOld"></ul>
+          <p><a class="link" href="https://www.lofsdalen.com/sv" target="_blank" rel="noopener">Lofsdalens webbplats</a></p></div>
+        <div class="card"><h2>Familjens tips</h2><ul class="list" id="tips"></ul>
+          <form class="add" id="tipForm"><input id="tipIn" placeholder="Tipsa familjen, t.ex. fackeltåg kl 16" autocomplete="off"><button class="btn">Lägg till</button></form></div>
+      </div>
+
+      <div class="fj" data-fj="Mat">
+        <div class="card"><h2>Restauranger och kaféer</h2>
+          <p class="note" style="margin:0 0 6px">Från Lofsdalens egen lista. Flera öppnar först när skidsäsongen startar i december, så kolla öppettiderna för julveckan.</p>
+          <ul class="list" id="restList"></ul></div>
+      </div>
+
+      <div class="fj" data-fj="Aktiviteter">
+        <div class="card"><h2>Aktiviteter i Lofsdalen</h2>
+          <ul class="list" id="actList"></ul>
+          <p class="note">Jag hittade inget badhus i Lofsdalen.</p></div>
+      </div>
+
+      <div class="fj" data-fj="Var är alla">
+        <div class="card"><h2>Var är alla?</h2>
+          <p style="margin:0 0 10px">För att se var alla är i backen eller i spåret, hela tiden och med telefonen i fickan, använder ni <b>platsdelning i Google Maps</b>. Den följer med i bakgrunden, och då behöver ingen trycka på något.</p>
+          <a class="btn alt" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.google.com/maps" target="_blank" rel="noopener">Öppna Google Maps</a>
+          <details class="own"><summary>Så sätter ni på platsdelning (en gång)</summary>
+            <ol class="steps"><li>Öppna Google Maps och tryck på din profilbild uppe till höger.</li><li>Välj <b>Platsdelning</b> och sedan <b>Dela plats</b>.</li><li>Välj <b>Tills du stänger av detta</b>, eller till exempel 12 timmar under en skiddag.</li><li>Välj familjemedlemmarna och tryck <b>Dela</b>.</li><li>Telefonen frågar om Google Maps får använda platsen <b>alltid</b>. Svara ja, annars fungerar det inte i fickan.</li></ol>
+            <p class="note"><b>På iPhone:</b> installera Google Maps från App Store och logga in med din Gmail. Gå sedan till Inställningar → Integritet och säkerhet → Platstjänster → Google Maps och välj <b>Alltid</b> och <b>Exakt position</b>. Slå också på Uppdatera i bakgrunden för Google Maps.</p>
+            <p class="note"><b>På Android:</b> Google Maps finns redan. Ge appen platsåtkomst <b>Tillåt alltid</b>.</p>
+            <p class="note">Apples Hitta fungerar bara mellan iPhones, så Google Maps är det som funkar för hela familjen.</p></details>
+        </div>
+        <div class="card"><h2>Mötesplats: Här är jag</h2>
+          <p class="note" style="margin:0 0 8px">För korta besked när ni vill samlas, till exempel "Vi sitter i Skybaren". I den riktiga appen sätter knappen också ut din position på kartan.</p>
+          <div class="seg" id="placeSeg"></div>
+          <ul class="list" id="checks"></ul></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-pidro">
+      <div class="party champ" id="champ" hidden>
+        <div class="pflakes" id="champFlakes" aria-hidden="true"></div>
+        <p class="pk">Jul-Pidro-mästare 2026</p>
+        <h2 id="champName"></h2>
+        <p id="champTxt"></p>
+        <button type="button" class="pbtn" id="champCrown">Ställ dem på mästarhyllan</button>
+        <p class="pnote" id="champNote"></p>
+      </div>
+      <div class="card"><h2>Jul-Pidro-mästerskapet 2026</h2>
+        <p class="note" style="margin:0 0 8px">Vi spelar så många matcher vi hinner. En vinst ger 2 tabellpoäng. Står två lag lika avgör poängskillnaden (summan av spelpoängen).</p>
+        <table class="ptab" id="ptab"></table>
+        <button type="button" class="chip" id="champPrev" style="margin-top:12px">Förhandsvisa mästarkortet</button></div>
+      <div class="card"><h2>Nästa match</h2><div id="pNext"></div></div>
+      <div class="card"><h2 id="pFormH">Lägg in matchresultat</h2>
+        <form class="pform" id="pForm">
+          <div class="prow"><select id="pA" aria-label="Lag 1"></select><button type="button" class="chip sign" data-sign="pSA" aria-label="Byt till minus eller plus">±</button><input id="pSA" type="number" placeholder="Poäng" aria-label="Poäng lag 1"></div>
+          <div class="prow"><select id="pB" aria-label="Lag 2"></select><button type="button" class="chip sign" data-sign="pSB" aria-label="Byt till minus eller plus">±</button><input id="pSB" type="number" placeholder="Poäng" aria-label="Poäng lag 2"></div>
+          <input id="pNote" placeholder="Kommentar (valfritt), t.ex. Pidro på sista given!" autocomplete="off">
+          <div class="who"><button class="btn">Spara resultat</button><button type="button" class="chip" id="pCancel" hidden>Avbryt ändringen</button></div>
+          <p class="note" id="pMsg" style="margin:0">Hamnade ett lag på minus? Skriv poängen och tryck på ± bredvid.</p>
+        </form></div>
+      <div class="card"><h2>Matcherna</h2><ul class="list" id="pList"></ul></div>
+      <div class="card"><h2>Inbördes möten</h2><div id="pH2H"></div></div>
+      <div class="card"><h2>Mästarhyllan</h2><ul class="list" id="pHall"></ul></div>
+    </section>
+
+    <section class="view" id="v-installningar">
+      <div class="card"><h2>Inställningar</h2>
+        <div class="set">
+          <label>Avresa<input type="date" id="sDep"></label>
+          <label>Avresetid (lämna tomt om den inte är bestämd)<input type="time" id="sDepT"></label>
+          <label>Hemresa<input type="date" id="sRet"></label>
+          <label>Tid vi lämnar stugan<input type="time" id="sRetT"></label>
+          <div><b style="font-size:14px">De sex vuxna</b><div class="names" id="sNames" style="margin-top:4px"></div></div>
+          <button class="btn alt" id="reset" type="button">Återställ exempeldata</button>
+          <p class="note" id="resetMsg"></p>
+        </div></div>
+    </section>
+  </main>
+</div>
+
+<nav><div id="nav"></div></nav>
+
+<script>
+{
+const ICON={hem:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',mat:'<path d="M5 3v8a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',handla:'<path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',packa:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/>',resan:'<path d="M5 17h14l-1.5-6h-11zM7 11l2-5h6l2 5"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/>',fjallet:'<path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M8 10l1-2 2 3"/>',pidro:'<rect x="3" y="5" width="12" height="16" rx="2"/><path d="M9 3h10a2 2 0 012 2v12"/><path d="M9 9.5l2.2 3.5L9 16.5 6.8 13z"/>'};
+const TABS=[['hem','Hem'],['mat','Mat'],['handla','Handla'],['packa','Packa'],['resan','Resan'],['fjallet','Fjället'],['pidro','Pidro']];
+const KEY='sabel-lofsdalen-v19';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const fresh=()=>({who:'Stefan',names:['Stefan','Gun-Maj','Jimmy','Sophie','Johanna','Victor'],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',
+ meals:{'2026-12-19':{d:'Pizza när vi kommer fram',c:['Alla']},'2026-12-20':{d:'Renskav med lingon',c:['Johanna','Victor']},'2026-12-21':{d:'Tacos',c:['Jimmy','Sophie']},'2026-12-23':{d:'Raggmunk och fläsk',c:['Stefan','Sophie']},'2026-12-24':{d:'Julbord',c:['Alla']},'2026-12-25':{d:'Rester från julbordet',c:[]}},
+ bf:{'2026-12-20':{d:'Gröt och smörgåsar',c:['Gun-Maj']},'2026-12-21':{d:'Ägg och bacon',c:['Victor','Jimmy','Johanna']},'2026-12-22':{d:'',c:[]},'2026-12-24':{d:'Risgrynsgröt och skinkmacka',c:['Stefan','Gun-Maj']},'2026-12-26':{d:'Enkel frukost innan hemresa',c:['Alla']}},
+ shop:[{id:uid(),t:'Julskinka',c:'Jul',by:'Gun-Maj',buy:'Stefan & Gun-Maj',f:'meals:2026-12-24',x:true},{id:uid(),t:'Glögg',c:'Dryck',by:'Stefan',buy:'Stefan & Gun-Maj',f:'',x:false},{id:uid(),t:'Tortillabröd',c:'Mat',by:'Sophie',buy:'Jimmy & Sophie',f:'meals:2026-12-21',x:false},{id:uid(),t:'Färs, 1,5 kg',c:'Mat',by:'Sophie',buy:'Jimmy & Sophie',f:'meals:2026-12-21',x:false},{id:uid(),t:'Renskav',c:'Mat',by:'Johanna',buy:'Johanna & Victor',f:'meals:2026-12-20',x:false},{id:uid(),t:'Lingonsylt',c:'Mat',by:'Victor',buy:'',f:'meals:2026-12-20',x:false},{id:uid(),t:'Pepparkakor',c:'Jul',by:'Jimmy',buy:'',f:'',x:false},{id:uid(),t:'Havregryn till gröten',c:'Mat',by:'Gun-Maj',buy:'Stefan & Gun-Maj',f:'bf:*',x:false},{id:uid(),t:'Mjölk, 10 liter',c:'Mat',by:'Sophie',buy:'',f:'bf:*',x:false},{id:uid(),t:'Kaffe',c:'Mat',by:'Stefan',buy:'Stefan & Gun-Maj',f:'bas',x:false},{id:uid(),t:'Smör och ost',c:'Mat',by:'Johanna',buy:'Johanna & Victor',f:'bas',x:false},{id:uid(),t:'Potatis',c:'Mat',by:'Jimmy',buy:'Jimmy & Sophie',f:'meals:*',x:false}],
+ pack:[{id:uid(),g:1,t:'Pulkor och stjärtlappar',w:'Jimmy',x:false},{id:uid(),g:1,t:'Spel till kvällarna',w:'Victor',x:true},{id:uid(),g:1,t:'Skidvalla och sickel',w:'Stefan',x:false},{id:uid(),g:1,t:'Julgransbelysning',w:'Gun-Maj',x:false},{id:uid(),g:1,t:'Julgransfot',w:'',x:false},{id:uid(),g:1,t:'Bluetooth-högtalare',w:'Johanna',x:false}],
+ cars:[{n:'Bil 1',m:['Stefan','Gun-Maj'],k:[],from:'Bålsta',t:'Hudiksvall, väntar på de andra',at:'10:40',by:'Gun-Maj',trH:[[62.117,13.28],[62.15,13.88],[62.034,14.36]],hem:{t:'Sveg, tankar',at:'11:20',by:'Stefan'},tr:[[59.567,17.53],[59.75,17.60],[59.86,17.64],[60.25,17.40],[60.67,17.14],[60.90,17.02],[61.07,16.97],[61.30,17.06],[61.64,17.08],[61.73,17.10]]},
+  {n:'Bil 2',m:['Jimmy','Sophie'],k:['barnen'],from:'Stockholm',t:'Söder om Söderhamn',at:'10:20',by:'Sophie',trH:[[62.117,13.28]],hem:{t:'Packar fortfarande bilen',at:'10:40',by:'Jimmy'},tr:[[59.33,18.06],[59.86,17.64],[60.67,17.14],[61.20,17.00]]},
+  {n:'Bil 3',m:['Johanna','Victor'],k:[],from:'Stockholm',t:'Tankpaus i Tönnebro',at:'10:05',by:'Victor',trH:[[62.117,13.28],[62.15,13.88]],hem:{t:'På väg mot Sveg',at:'10:55',by:'Johanna'},tr:[[59.33,18.06],[59.60,17.85],[59.86,17.64],[60.25,17.40],[60.67,17.14],[61.05,17.17]]}],route:'hudik',msgs:[{dir:'upp',car:2,txt:'Vi tankar',at:'10:05',by:'Victor'},{dir:'upp',car:1,txt:'Vi är ca 20 min efter',at:'10:20',by:'Sophie'},{dir:'upp',car:0,txt:'Framme i Hudiksvall, vi väntar',at:'10:40',by:'Gun-Maj'}],stops:[{id:uid(),dir:'upp',typ:'Paus',namn:'Rasta Hagsta',ort:'Hagsta',la:60.9038,lo:17.0174,tid:'09:45',note:'Vikingaskeppet, barnen får springa av sig',by:'Sophie',pid:'ChIJEfer-4nTYEYR_kxNhpLCTZ8'},{id:uid(),dir:'upp',typ:'Lunch',namn:'Kårböle Restaurang',ort:'Kårböle',la:61.9873,lo:15.2983,tid:'11:55',note:'',by:'Gun-Maj',pid:'ChIJNfpX45riZUYRi1GRxsStifs'}],
+ kids:[{id:uid(),t:'Overaller',w:'Sophie',x:true},{id:uid(),t:'Extra vantar och mössor',w:'Sophie',x:false},{id:uid(),t:'Gosedjur',w:'Jimmy',x:false},{id:uid(),t:'Nattlampa',w:'Jimmy',x:false}],
+ checks:[{who:'Sophie',p:'I liftkön',at:'10:05'},{who:'Victor',p:'I längdspåret',at:'09:50'}],
+ pidro:[{id:uid(),a:'Stefan & Gun-Maj',b:'Jimmy & Sophie',pa:62,pb:41,note:'Exempel',by:'Stefan',d:'2026-12-20'},{id:uid(),a:'Johanna & Victor',b:'Stefan & Gun-Maj',pa:62,pb:-8,note:'Exempel, Stefan och Gun-Maj på minus',by:'Victor',d:'2026-12-21'}],pidroHall:[],
+ tips:[{id:uid(),t:'Boka bowling i god tid, det blir fullt på kvällarna',by:'Gun-Maj'},{id:uid(),t:'Kolla om julbordet på Hovärken behöver bokas',by:'Stefan'}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!Array.isArray(S.pidro))S.pidro=fresh().pidro;if(!Array.isArray(S.pidroHall))S.pidroHall=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const PKEY='sabel-lofsdalen-privat';const freshP=()=>[{id:uid(),t:'Skidkläder',x:true},{id:uid(),t:'Pjäxor',x:false},{id:uid(),t:'Laddare till mobilen',x:false}];
+let P;try{P=JSON.parse(localStorage.getItem(PKEY));if(!Array.isArray(P))P=freshP()}catch(e){P=freshP()}
+const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
+const myPriv=()=>P;
+const WKEY='sabel-lofsdalen-jag';let ME='';try{ME=localStorage.getItem(WKEY)||''}catch(e){}
+const setMe=n=>{ME=n;S.who=n;try{localStorage.setItem(WKEY,n)}catch(e){}};
+S.who=ME;let switching=false;
+const $=id=>document.getElementById(id);
+const now=()=>new Date().toTimeString().slice(0,5);
+const DAYN=['sön','mån','tis','ons','tor','fre','lör'];
+const days=()=>{const out=[];let d=new Date(S.dep+'T12:00');const e=new Date(S.ret+'T12:00');while(d<e&&out.length<21){out.push(d.toISOString().slice(0,10));d=new Date(d.getTime()+864e5)}return out};
+const fmt=k=>{const d=new Date(k+'T12:00');return{n:d.getDate()+' '+['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'][d.getMonth()],w:DAYN[d.getDay()]}};
+const people=()=>['Alla',...S.names];
+const fam=()=>S.cars.map(c=>c.m.join(' & '));
+const resp=()=>['Alla',...fam(),...S.names];
+const famOf=x=>S.cars.find(c=>c.m.join(' & ')===x||c.m.includes(x));
+const slots=()=>{const out=[];const ds=days();const all=[...ds,S.ret];all.forEach(k=>{if(k!==S.dep)out.push(['bf',k]);if(ds.includes(k))out.push(['meals',k])});return out};
+const isMine=c=>Array.isArray(c)?c.includes(S.who):(c&&c!=='Alla'&&(c===S.who||famOf(c)?.m.includes(S.who)));
+const crew=m=>Array.isArray(m?.c)?m.c:[];
+const crewTxt=m=>{const c=crew(m);return c.length?c.join(', '):'ingen ännu'};
+const load=n=>slots().filter(([l,k])=>crew(S[l][k]).includes(n)).length;
+const GEN=[['bf:*','Alla frukostar'],['meals:*','Alla middagar'],['bas','Basvaror för hela veckan']];
+const slotName=f=>{if(!f)return'';const g=GEN.find(x=>x[0]===f);if(g)return g[1];const[l,k]=f.split(':');const m=S[l]?.[k];const d=fmt(k);return `${l==='bf'?'Frukost':'Middag'} ${d.w} ${d.n}${m?.d?' – '+m.d:''}`};
+const famKey=c=>c&&c!=='Alla'?famOf(c)?.m.join(' & '):null;
+const buyOpts=c=>`<option value="">Köps av?</option>${resp().map(p=>`<option${p===c?' selected':''}>${esc(p)}</option>`).join('')}`;
+const SUGG=['Skidkläder','Underställ','Mössa, vantar och halsduk','Skidglasögon','Hjälm','Pjäxor','Inneskor','Badkläder till bastun','Julkläder','Laddare till mobilen','Toalettartiklar','Solkräm för fjället','Julklappar'];
+const carOf=n=>S.cars.find(c=>c.m.includes(n));
+const KSUGG=['Overaller','Underställ','Extra vantar och mössor','Hjälmar','Pjäxor eller vinterkängor','Inneskor','Gosedjur','Nattlampa','Favoritböcker','Pyjamas','Blöjor','Barnens mediciner','Julklappar till barnen','Spel och pyssel till bilen'];
+const kidCar=()=>S.cars.find(c=>c.k.length);
+const isParent=()=>!!kidCar()?.m.includes(S.who);
+let shopF='Kvar',packF='Gemensamt';
+
+$('nav').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</a>`).join('');
+
+let partyPreview=false;
+function party(){
+  const t=new Date();const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const on=k===S.dep||partyPreview;$('party').hidden=!on;const pd=new Date(S.dep+'T12:00');$('partyDay').textContent=['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'][pd.getDay()]+' '+pd.getDate()+' december';
+  $('partyNote').textContent=partyPreview&&k!==S.dep?'Förhandsvisning. Kortet visas automatiskt på Hem på avresedagen.':'Låten öppnas i Spotify. I den riktiga appen spelas den direkt i appen.';
+  $('partyPrev').textContent=partyPreview?'Dölj förhandsvisningen':'Förhandsvisa avresedagen';
+  const fl=document.querySelector('.pflakes');if(on&&!fl.childElementCount){let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<22;i++){const f=document.createElement('span');const z=3+rn()*6;f.style.cssText=`left:${rn()*100}%;width:${z}px;height:${z}px;animation-duration:${5+rn()*6}s;animation-delay:${-rn()*8}s`;fl.appendChild(f)}}
+}
+function hem(){
+  party();
+  const today=new Date();today.setHours(12,0,0,0);
+  const dd=Math.round((new Date(S.dep+'T12:00')-today)/864e5);
+  const jd=Math.round((new Date(today.getFullYear()+'-12-24T12:00')-today)/864e5);
+  $('cDep').textContent=dd>0?dd:(dd===0?'Idag!':'På plats');$('cDepL').textContent=dd>0?'dagar till avresa':'';
+  $('cJul').textContent=jd>=0?jd:'–';
+  const f1=fmt(S.dep),f2=fmt(S.ret),tt=t=>t?'kl '+esc(t):'tid ej bestämd';
+  const st=S.stops.filter(x=>(x.dir||'upp')==='upp').sort((a,b)=>a.tid.localeCompare(b.tid));
+  $('tripInfo').innerHTML=`<b>Upp:</b> ${f1.w} ${f1.n}, ${tt(S.depT)}<br><b>Hem:</b> ${f2.w} ${f2.n}, ${tt(S.retT)}${st.length?`<br><span class="note">${st.length} stopp planerade på vägen upp, första: ${esc(st[0].typ.toLowerCase())} ${st[0].namn?'på '+esc(st[0].namn)+' i':'i'} ${esc(st[0].ort)} ca kl ${esc(st[0].tid)}. <a class="link" href="#resan">Se alla</a></span>`:''}`;
+  if(ME&&!switching){$('whoH').textContent='Du är '+ME;$('who').innerHTML=`<button class="chip" data-switch="ask">Byt person</button>`}
+  else if(switching==='ask'){$('whoH').textContent='Byta person?';$('who').innerHTML=`<p style="margin:0 0 10px">Den här telefonen är ${esc(ME)}s. Byt bara om någon annan ska använda den. Din privata packlista följer med telefonen och syns för den som byter.</p><div class="who"><button class="btn" data-switch="yes">Ja, byt person</button><button class="chip" data-switch="no">Avbryt</button></div>`}
+  else{$('whoH').textContent='Vem är du?';$('who').innerHTML=`<p class="note" style="margin:0 0 8px">Välj ditt namn. Valet sparas i den här telefonen.</p><div class="who">${S.names.map(n=>`<button class="chip" data-who="${esc(n)}">${esc(n)}</button>`).join('')}</div>`}
+  const mc=S.cars.find(c=>c.m.includes(S.who));$('myCar').hidden=!ME||!!switching;$('myCar').textContent=mc?`Du åker i ${mc.n} med ${[...mc.m,...mc.k].filter(x=>x!==S.who).join(', ')}. Det du lägger till märks med ditt namn.`:'Det du lägger till märks med ditt namn.';
+  const left=S.shop.filter(i=>!i.x).length,myP=[...S.pack.filter(i=>i.g&&i.w===S.who),...myPriv()],packed=myP.length?Math.round(100*myP.filter(i=>i.x).length/myP.length):0,sl=slots(),planned=sl.filter(([l,k])=>crew(S[l][k]).length).length;
+  $('stats').innerHTML=`<div><b>${S.shop.filter(i=>!i.x&&isMine(i.buy)).length}/${left}</b><span>du köper / kvar</span></div><div><b>${packed}%</b><span>du har packat</span></div><div><b>${planned}/${sl.length}</b><span>kökspass fördelade</span></div>`;
+  const tk=today.toISOString().slice(0,10);const k=(tk>=S.dep&&tk<=S.ret)?tk:S.dep;const f=fmt(k);
+  const line=(lbl,m)=>`<li><span class="t"><span><b>${lbl}:</b> ${m?.d?esc(m.d):'inte bestämt'}</span><span class="by">Ansvar: ${esc(crewTxt(m))}</span></span></li>`;
+  $('nextMeal').innerHTML=`<p class="note" style="margin:0">${f.w} ${f.n}</p><ul class="list">${k!==S.dep?line('Frukost',S.bf[k]):''}${k!==S.ret?line('Middag',S.meals[k]):''}</ul>`;
+  const tkey=todayKey();const up=PROG.filter(e=>e.d>=tkey).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+  $('progHem').innerHTML=up.length?up.slice(0,2).map(e=>{const f=fmt(e.d);return `<div class="prog"><b>${e.d===tkey?'Idag':f.w+' '+f.n}: ${esc(e.what)}</b><br><span class="note">kl ${esc(e.t.replace(':','.'))}–${esc(e.slut.replace('ca ',''))}. ${esc(e.info)}</span></div>`}).join(''):'<p class="note" style="margin:0">Inget mer på programmet.</p>';
+  const L=leadInfo();$('pidroHem').innerHTML=L?`<p style="margin:0">${L.tie?`Delad ledning: <b>${esc(L.T[0].n)}</b> och <b>${esc(L.T[1].n)}</b>`:`<b>${esc(L.top.n)}</b> leder med ${L.top.tp} poäng`} efter ${S.pidro.length} ${S.pidro.length===1?'match':'matcher'}. <a class="link" href="#pidro">Se tabellen</a></p>`:'<p class="note" style="margin:0">Inga matcher spelade än. <a class="link" href="#pidro">Till mästerskapet</a></p>';
+  const mine=sl.filter(([l,k2])=>k2>=tk&&isMine(S[l][k2]?.c));
+  $('myTurn').innerHTML=mine.length?`<h3>${mine[0][0]==='bf'?'Frukost':'Middag'} ${fmt(mine[0][1]).w} ${fmt(mine[0][1]).n}</h3><p class="note" style="margin:0">${esc(S[mine[0][0]][mine[0][1]].d||'Vad det blir är inte bestämt än')} · du har ${mine.length} pass totalt</p>`:'<p class="note" style="margin:0">Du har inga kökspass än. <a class="link" href="#mat">Ta ett pass</a></p>';
+}
+function mat(){
+  const opt=c=>`<option value="">Vem ansvarar?</option>${resp().map(p=>`<option${p===c?' selected':''}>${esc(p)}</option>`).join('')}`;
+  const row=(l,k,lbl)=>{const m=S[l][k]||{};const c=crew(m);const its=S.shop.filter(i=>i.f===l+':'+k);return `<div class="meal"><span class="ml">${lbl}</span><div class="crew${c.length?'':' empty'}">${['Alla',...S.names].map(n=>`<button type="button" class="mini${c.includes(n)?' on':''}" data-pick="${l}|${k}|${esc(n)}">${esc(n)}</button>`).join('')}</div><input data-what="${l}:${k}" value="${esc(m.d)}" placeholder="Vad serveras?"><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}</span>`).join('')}<form class="vara" data-vara="${l}:${k}"><input placeholder="Lägg till vara" aria-label="Lägg till vara" autocomplete="off"><button class="btn alt">+</button></form></div></div>`};
+  const ds=days();
+  $('days').innerHTML=[...ds,S.ret].map(k=>{const f=fmt(k);return `<div class="day"><div class="date">${f.n}<small>${f.w}${k.endsWith('12-24')?' · julafton':''}${k===S.dep?' · avresa':''}${k===S.ret?' · hemresa':''}</small></div><div>${k!==S.dep?row('bf',k,'Frukost'):''}${ds.includes(k)?row('meals',k,'Middag'):''}${PROG.filter(e=>e.d===k).map(e=>`<p class="matchnote">⚽ <b>${esc(e.what)}</b> kl ${esc(e.t.replace(':','.'))}–${esc(e.slut.replace('ca ',''))}. ${esc(e.meal)}</p>`).join('')}</div></div>`}).join('');
+  $('gen').innerHTML=GEN.map(([v,n])=>{const its=S.shop.filter(i=>i.f===v);return `<div class="meal gen"><span class="ml">${n}</span><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}</span>`).join('')}<form class="vara" data-vara="${v}"><input placeholder="Lägg till vara" aria-label="Lägg till vara till ${n}" autocomplete="off"><button class="btn alt">+</button></form></div></div>`}).join('');
+  const cnt=S.names.map(n=>[n,load(n)]);
+  const mx=Math.max(1,...cnt.map(x=>x[1]));
+  $('fair').innerHTML=cnt.map(([F,n])=>`<div class="bar"><span>${esc(F)}</span><span class="bt"><span style="width:${100*n/mx}%"></span></span><b>${n}</b></div>`).join('');
+}
+
+function seg(id,opts,cur,attr){$(id).innerHTML=opts.map(o=>`<button type="button" class="chip${o===cur?' on':''}" data-${attr}="${esc(o)}">${esc(o)}</button>`).join('')}
+function handla(){
+  seg('shopSeg',['Kvar','Mitt att köpa','Köpt','Alla'],shopF,'sf');
+  $('shopBuy').innerHTML=buyOpts('');
+  $('shopFor').innerHTML='<option value="">Till måltid (valfritt)</option>'+GEN.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+slots().map(([l,k])=>`<option value="${l}:${k}">${esc(slotName(l+':'+k))}</option>`).join('');
+  const it=S.shop.filter(i=>shopF==='Alla'||(shopF==='Kvar'&&!i.x)||(shopF==='Köpt'&&i.x)||(shopF==='Mitt att köpa'&&!i.x&&isMine(i.buy)));
+  $('shop').innerHTML=it.length?it.map(i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="shop:${i.id}" aria-label="Bocka av">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}</span><span class="by">${esc(i.c)} · lagt till av ${esc(i.by)}${i.f?' · '+esc(slotName(i.f)):''}</span><select class="buy${i.buy?'':' empty'}" data-buy="${i.id}" aria-label="Köps av">${buyOpts(i.buy)}</select></span><button class="x" data-del="shop:${i.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li><span class="t note">Inget här. Snyggt jobbat!</span></li>';
+  const left=S.shop.filter(i=>!i.x);
+  const cnt=fam().map(F=>[F,left.filter(i=>famKey(i.buy)===F).length]);const none=left.filter(i=>!i.buy).length;const mx=Math.max(1,none,...cnt.map(x=>x[1]));
+  $('buyFair').innerHTML=cnt.map(([F,n])=>`<div class="bar"><span>${esc(F)}</span><span class="bt"><span style="width:${100*n/mx}%"></span></span><b>${n}</b></div>`).join('')+(none?`<div class="bar" style="color:var(--red)"><span>Ingen köpare än</span><span class="bt"><span style="width:${100*none/mx}%"></span></span><b>${none}</b></div>`:'');
+}
+
+function packa(){
+  if(packF==='Barnen'&&!isParent())packF='Gemensamt';
+  seg('packSeg',['Gemensamt','Mitt eget',...(isParent()?['Barnen']:[]),'Per bil'],packF,'pf');
+  const li=i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="pack:${i.id}" aria-label="Packat">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}</span>${i.g?`<select class="buy${i.w?'':' empty'}" data-pw="${i.id}" aria-label="Tas med av"><option value="">Vem tar med?</option>${S.names.map(n=>`<option${n===i.w?' selected':''}>${esc(n)}</option>`).join('')}</select>${i.w?`<span class="by">Åker i ${esc(carOf(i.w)?.n||'')}</span>`:''}`:''}</span><button class="x" data-del="pack:${i.id}" aria-label="Ta bort">×</button></li>`;
+  const f=$('packForm'),sg=$('packSugg');
+  if(packF==='Gemensamt'){
+    $('packHelp').textContent='Saker som hela familjen har nytta av i stugan. Välj vem som tar med. Saker utan någon är röda.';
+    const it=S.pack.filter(i=>i.g);$('packBody').innerHTML=`<ul class="list">${it.map(li).join('')||'<li class="note">Inget än.</li>'}</ul>`;
+    f.hidden=false;sg.hidden=true;$('packWho').hidden=false;$('packIn').placeholder='T.ex. julgransfot';
+    $('packWho').innerHTML='<option value="">Vem tar med?</option>'+S.names.map(n=>`<option>${esc(n)}</option>`).join('');
+  }else if(packF==='Mitt eget'){
+    const gem=S.pack.filter(i=>i.g&&i.w===S.who);const pr=myPriv();const all=[...gem,...pr];
+    $('packHelp').textContent=`Allt du ska packa, ${S.who}. ${all.length?`Klart: ${all.filter(i=>i.x).length} av ${all.length}.`:''}`;
+    const pli=i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="priv:${i.id}" aria-label="Packat">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}</span></span><button class="x" data-del="priv:${i.id}" aria-label="Ta bort">×</button></li>`;
+    $('packBody').innerHTML=`<h3>Gemensamt som du tar med</h3><p class="note" style="margin:0">Syns för alla. Ändras under Gemensamt.</p><ul class="list">${gem.map(i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="pack:${i.id}" aria-label="Packat">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}</span></span></li>`).join('')||'<li class="note">Du har inte tagit på dig några gemensamma saker.</li>'}</ul>
+      <h3 style="margin-top:14px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> Privat</h3><p class="note" style="margin:0">Finns bara i den här telefonen och syns inte för någon annan, oavsett vilket namn de väljer.</p><ul class="list">${pr.map(pli).join('')||'<li class="note">Tom. Lägg till själv eller ta förslagen nedan.</li>'}</ul>`;
+    f.hidden=false;sg.hidden=false;$('packWho').hidden=true;$('packIn').placeholder='Lägg till privat sak';
+  }else if(packF==='Barnen'){
+    const kc=kidCar();const it=S.kids;
+    $('packHelp').textContent=`${kc.k.join(' och ')}s saker. Visas bara för ${kc.m.join(' och ')} i appen. ${it.length?`Klart: ${it.filter(i=>i.x).length} av ${it.length}.`:''}`;
+    $('packBody').innerHTML=`<ul class="list">${it.map(i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="kids:${i.id}" aria-label="Packat">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}</span><select class="buy${i.w?'':' empty'}" data-kw="${i.id}" aria-label="Vem packar"><option value="">Vem packar?</option>${kc.m.map(n=>`<option${n===i.w?' selected':''}>${esc(n)}</option>`).join('')}</select></span><button class="x" data-del="kids:${i.id}" aria-label="Ta bort">×</button></li>`).join('')||'<li class="note">Tom. Lägg till själv eller ta förslagen nedan.</li>'}</ul>`;
+    f.hidden=false;sg.hidden=false;$('packWho').hidden=false;$('packIn').placeholder='T.ex. overaller';
+    $('packWho').innerHTML='<option value="">Vem packar?</option>'+kc.m.map(n=>`<option>${esc(n)}</option>`).join('');
+  }else{
+    $('packHelp').textContent='De gemensamma sakerna som ska in i varje bil.';
+    $('packBody').innerHTML=S.cars.map(c=>{const gem=S.pack.filter(i=>i.g&&c.m.includes(i.w));
+      return `<div class="car"><div class="ch"><b>${esc(c.n)}</b><span class="by" style="margin-left:6px">${esc([...c.m,...c.k].join(', '))}</span>${c.m.includes(S.who)?'<span class="tag">din bil</span>':''}</div>
+      <ul class="list">${gem.map(i=>`<li class="${i.x?'done':''}"><span class="t"><span>${esc(i.t)}</span><span class="by">${esc(i.w)}</span></span></li>`).join('')||'<li class="note">Inga gemensamma saker.</li>'}</ul></div>`}).join('');
+    f.hidden=true;sg.hidden=true;
+  }
+}
+
+const ROUTES={
+ hudik:{n:'Via Hudiksvall',d:'Google Maps förstaval: E4 via Uppsala, Gävle och Söderhamn till Hudiksvall, sedan väg 84 via Delsbo, Ljusdal och Kårböle till Sveg.',p:[[59.33,18.06,'Stockholm','b'],[59.60,17.85],[59.86,17.64,'Uppsala','l'],[60.25,17.40],[60.67,17.14,'Gävle','r'],[60.90,17.02],[61.07,16.97,'Tönnebro','r'],[61.30,17.06,'Söderhamn','r'],[61.64,17.08],[61.73,17.10,'Hudiksvall','r'],[61.80,16.55],[61.83,16.09,'Ljusdal','b'],[61.80,15.85],[61.98,15.31,'Kårböle','b'],[62.034,14.36,'Sveg','b'],[62.15,13.88],[62.117,13.28,'Lofsdalen','b']],pre:[[59.567,17.53,'Bålsta','l'],[59.75,17.60],[59.86,17.64]]},
+ edsbyn:{n:'Via Edsbyn',d:'Google Maps alternativ: E4 till Tönnebro, sedan via Bollnäs och Edsbyn mot Sveg.',p:[[59.33,18.06,'Stockholm','b'],[59.60,17.85],[59.86,17.64,'Uppsala','l'],[60.25,17.40],[60.67,17.14,'Gävle','r'],[60.90,17.02],[61.07,16.97,'Tönnebro','r'],[61.35,16.39,'Bollnäs','r'],[61.377,15.82,'Edsbyn','b'],[61.55,15.35],[61.80,14.85],[62.034,14.36,'Sveg','b'],[62.15,13.88],[62.117,13.28,'Lofsdalen','b']],pre:[[59.567,17.53,'Bålsta','l'],[59.75,17.60],[59.86,17.64]]},
+ mora:{n:'Via Mora',d:'Visas inte av Google Maps, men finns kvar som reserv: Enköping, riksväg 70 via Borlänge, Leksand och Rättvik till Mora, sedan E45 till Sveg.',p:[[59.33,18.06,'Stockholm','b'],[59.40,17.83],[59.567,17.53,'Bålsta','l'],[59.636,17.08],[59.92,16.60,'Sala','r'],[60.14,16.17,'Avesta','r'],[60.485,15.437,'Borlänge','r'],[60.73,14.99,'Leksand','l'],[60.886,15.116,'Rättvik','r'],[61.007,14.543,'Mora','l'],[61.12,14.62],[61.6,14.45],[62.034,14.36,'Sveg','r'],[62.15,13.88],[62.117,13.28,'Lofsdalen','b']]}};
+const SILJAN=[60.88,14.82];
+const km=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const near=(rt,q)=>{let bi=0,bd=1e9;rt.forEach((v,i)=>{const d=km(v,q);if(d<bd){bd=d;bi=i}});return bi};
+const TR=c=>stopDir==='upp'?c.tr:(c.trH??=[[62.117,13.28]]);
+const INFO=c=>stopDir==='upp'?c:(c.hem??={});
+const onRoute=q=>Object.values(ROUTES).map(x=>x.p).sort((a,b)=>km(a[near(a,q)],q)-km(b[near(b,q)],q))[0];
+const milKvar=c=>{const tr=TR(c);const q=tr[tr.length-1];let rt=onRoute(q);let extra=0,endI=rt.length-1;
+  if(stopDir==='hem'){rt=rt.slice().reverse();endI=rt.length-1;if(c.from==='Bålsta'){const b=rt.findIndex(v=>v[2]==='Bålsta');if(b>=0)endI=b;else{const u=rt.findIndex(v=>v[2]==='Uppsala');if(u>=0){endI=u;extra=km(rt[u],[59.567,17.53])}}}}
+  let i=near(rt,q);if(i<endI&&km(q,rt[i+1])<km(rt[i],rt[i+1]))i++;if(i>endI)return 0;let d=km(q,rt[i]);for(let j=i;j<endI;j++)d+=km(rt[j],rt[j+1]);return Math.max(0,Math.round((d+extra)*1.15/10))};
+function drawMap(){
+  const sv=$('map');if(!sv)return;const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+  const la0=59.22,la1=62.27,lo0=13.1,lo1=18.3,kx=Math.cos(61*Math.PI/180);
+  const m=26,sc=Math.min((W-2*m)/((lo1-lo0)*kx),(H-2*m)/(la1-la0));
+  const ox=(W-(lo1-lo0)*kx*sc)/2,oy=(H-(la1-la0)*sc)/2;
+  const xy=(la,lo)=>[ox+(lo-lo0)*kx*sc,oy+(la1-la)*sc];
+  const R=ROUTES[S.route];const line=a=>a.map(q=>xy(q[0],q[1]).join(',')).join(' ');
+  const [sx,sy]=xy(SILJAN[0],SILJAN[1]);
+  let h=`<rect width="${W}" height="${H}" fill="var(--mapbg)"/>`;
+  if(S.route==='mora')h+=`<ellipse cx="${sx}" cy="${sy}" rx="${sc*.22}" ry="${sc*.12}" fill="var(--lake)" transform="rotate(-25 ${sx} ${sy})"/>`;
+  const dash=`fill="none" stroke="var(--pine2)" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" opacity=".75"`;
+  h+=`<polyline points="${line(R.p)}" ${dash}/>`;if(R.pre)h+=`<polyline points="${line(R.pre)}" ${dash}/>`;
+  const COL=['#b3202c','#1c5a45','#c98a00'];
+  S.cars.forEach((c,i)=>{const tr=TR(c);if(tr.length>1)h+=`<polyline points="${line(tr)}" fill="none" stroke="${COL[i]}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`});
+  [...(R.pre||[]),...R.p].forEach(q=>{if(!q[2])return;const[x,y]=xy(q[0],q[1]);const end=stopDir==='upp'?q[2]==='Lofsdalen':(q[2]==='Stockholm'||q[2]==='Bålsta');
+    h+=end?`<path d="M${x} ${y}v-22" stroke="var(--ink)" stroke-width="2"/><path d="M${x+1} ${y-22}h14l-4 5 4 5h-14z" fill="var(--red)"/>`:`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+    const a=q[3];const tx=a==='l'?x-16:x+16,ty=a==='b'?y+19:y+5;h+=`<text x="${a==='b'?x:tx}" y="${ty}" text-anchor="${a==='l'?'end':a==='b'?'middle':'start'}" class="tn">${q[2]}</text>`});
+  const ort=ORTER();sortedStops().forEach((x,i)=>{const q=x.la!=null?[x.la,x.lo]:ort.find(o=>o[2]===x.ort);if(!q)return;const[px,py]=xy(q[0],q[1]);const sx2=px-(i%2?-1:1)*0, sy2=py-17;h+=`<g transform="translate(${px} ${py-16})"><rect x="-9" y="-9" width="18" height="18" rx="5" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5"/><text y="4.5" text-anchor="middle" class="sn">${LET(i)}</text></g>`});
+  S.cars.forEach((c,i)=>{const tr=TR(c);const q=tr[tr.length-1];const[x,y]=xy(q[0],q[1]);h+=`<g transform="translate(${x} ${y})"><circle r="12" fill="${COL[i]}" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="cn">${i+1}</text></g>`});
+  sv.innerHTML=h;
+}
+if(window.ResizeObserver){const mapRO=new ResizeObserver(drawMap);mapRO.observe($('mapBox'))}else window.addEventListener('resize',drawMap);
+const QM=['Allt bra här!','Vi tar paus','Vi tankar','Vi är ca 20 min efter','Kör före, vi kommer','Vänta på oss','Framme!'];
+const sendMsg=t=>{const ci=S.cars.findIndex(c=>c.m.includes(S.who));(S.msgs??=[]).push({dir:stopDir,car:ci<0?0:ci,txt:t,at:now(),by:S.who});save();resan()};
+const STYP=['Fika','Lunch','Paus','Tanka'];let stopTyp='Fika',stopDir='upp';
+// h = ungefärliga timmar från Stockholm (upp) och från Lofsdalen (hem)
+// t = {vägval:[timmar från Stockholm upp, timmar från Lofsdalen hem]} – egna ungefärliga uppskattningar
+const SUGG_STOPS=[
+ ['Almas Café','Borlänge',60.4867,15.4353,'Fika','10–15','ChIJ-f_3qmJ_Z0YR-RyVaCRaEAI','',{mora:[2.3,3.9]}],
+ ['Café Corner','Borlänge',60.4885,15.4239,'Fika & lunch','09–20','ChIJZ0Q9JDF_Z0YRzoiFRs7cNSc','Våfflor och crêpes',{mora:[2.3,3.9]}],
+ ['Konditori Siljan','Leksand',60.7326,14.9958,'Fika & lunch','09–17','ChIJ3brhLg6RZ0YRTDQY6p3XmmA','',{mora:[2.8,3.4]}],
+ ['Siljans Konditori','Rättvik',60.886,15.1164,'Fika','09–17','ChIJBw63dai9Z0YRbV2usXgpVeI','Gammalt konditori från 1913',{mora:[3.0,3.2]}],
+ ['Diner 45 Rättvik','Rättvik',60.8861,15.1154,'Lunch','07–22','ChIJay-gXrW9Z0YR41gvauN3TwY','50-talsdiner vid riksvägen',{mora:[3.0,3.2]}],
+ ['Mora Kaffestuga','Mora',61.0058,14.5393,'Fika & lunch','09–16','ChIJZbxeQoHcZ0YRikOa_hWZtOA','',{mora:[3.4,2.8]}],
+ ['Café Zorn','Mora',61.0071,14.5391,'Fika & lunch','10–17','ChIJTcCsDIHcZ0YR2LuYeKJMli8','',{mora:[3.4,2.8]}],
+ ['Orsa Kaffestuga','Orsa',61.1179,14.6171,'Fika','10–16','ChIJq6qq6mbQZ0YRhm30fG4J2Vo','Timmerstuga',{mora:[3.6,2.6]}],
+ ['Restaurang Dalahästen','Avesta',60.1519,16.2013,'Fika & lunch','07.15–18','ChIJT9PLhlP7XUYRM9qOt7KW85Y','Den stora dalahästen',{mora:[1.8,4.5]}],
+ ['Måns Ols Utvärdshus','Sala',59.9282,16.5675,'Fika & lunch','10–22','ChIJtXgQ_K4SXkYRbWxo0EBPHLE','Vid riksväg 70',{mora:[1.3,5.0]}],
+ ['Gävlebro','Gävle',60.649,17.1195,'Fika & lunch','08–20','ChIJk3gfidDFYEYRQZStmM3I9vQ','På bron över E4',{hudik:[1.9,4.8],edsbyn:[1.9,4.5]}],
+ ['Rasta Hagsta','Hagsta',60.9038,17.0174,'Fika & lunch','07–21','ChIJEfer-4nTYEYR_kxNhpLCTZ8','Byggd som ett vikingaskepp',{hudik:[2.2,4.5],edsbyn:[2.2,4.2]}],
+ ['Rasta Tönnebro','Tönnebro',61.0729,16.9674,'Fika & lunch','07–22','ChIJ6cBgte7UZkYRa3pILB1uX6A','Vid E4, lekplats och utsikt över sjön',{hudik:[2.4,4.3],edsbyn:[2.4,4.0]}],
+ ['Podolls Diner & Gas','Iggesund',61.6531,17.0827,'Fika & lunch','07–19','ChIJKT74ozSlZkYRrF5kOSeLu54','60-talsdiner',{hudik:[2.9,3.7]}],
+ ['Värdshuset Glada Hudik','Hudiksvall',61.7426,17.078,'Fika & lunch','08–21.30','ChIJ6T1aQJ6nZkYRMD2k1Ie5cP8','Nära E4, husmanskost',{hudik:[3.0,3.6]}],
+ ['Café Carlsson','Hudiksvall',61.7493,17.118,'Fika','09–14','ChIJA96dEjqnZkYRukrmPuO4VM8','',{hudik:[3.0,3.6]}],
+ ['Stintans Café','Delsbo',61.8004,16.553,'Fika & lunch','11–16','ChIJi0l4PQCdZkYR_CswzA5RKko','Lekrum för barnen',{hudik:[3.4,3.2]}],
+ ['Hedvigs restaurang & bageri','Delsbo',61.8019,16.5536,'Fika & lunch','08–16','ChIJc-2X_1ydZkYRJEt7PsaV6Hs','',{hudik:[3.4,3.2]}],
+ ['MatStället','Ljusdal',61.8277,16.0955,'Lunch','11–16','ChIJXyt6Kld-ZkYRfopFdpXB3KI','',{hudik:[3.8,2.8]}],
+ ['Kårböle Restaurang','Kårböle',61.9873,15.2983,'Lunch','11–19','ChIJNfpX45riZUYRi1GRxsStifs','Vid väg 84, husmanskost',{hudik:[4.4,2.1]}],
+ ['Nya Konditoriet','Bollnäs',61.3489,16.3946,'Fika','09–15','ChIJAQAAQPrrZkYRZj1ZkTe_c5U','',{edsbyn:[3.0,3.3]}],
+ ['Krokanen Café','Bollnäs',61.3491,16.3931,'Fika','09–16','ChIJVVVVFVTpZkYRA_2b4CvIJ_4','',{edsbyn:[3.0,3.3]}],
+ ['Sommars Konditori','Edsbyn',61.3831,15.8218,'Fika','08–15','ChIJV1Y74F1YZkYRRYNP2L1ywUI','',{edsbyn:[3.4,2.9]}],
+ ['1921 Restaurang & Pizzeria','Edsbyn',61.3769,15.8161,'Lunch','11–22','ChIJ263bxEJYZkYRq2o-7NW79bM','',{edsbyn:[3.4,2.9]}],
+ ['Café Cineast','Sveg',62.0336,14.3587,'Fika & lunch','08–16','ChIJxcOaZfW0aEYRdo71Vj8BROI','Filmtema i hela huset',{mora:[5.0,1.2],hudik:[5.2,1.2],edsbyn:[5.0,1.2]}],
+ ['Svegskrogen','Sveg',62.0372,14.3626,'Lunch','11–21','ChIJ93KFkPW0aEYR5VcdhGcoM-8','',{mora:[5.0,1.2],hudik:[5.2,1.2],edsbyn:[5.0,1.2]}]
+].map(a=>({namn:a[0],ort:a[1],la:a[2],lo:a[3],typ:a[4],lor:a[5],pid:a[6],info:a[7],t:a[8]}));
+const HRS=x=>{const t=x.t[S.route];return t?t[stopDir==='upp'?0:1]:null};
+const mapsUrl=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.namn+' '+x.ort)+(x.pid?'&query_place_id='+x.pid:'');
+const startTid=()=>stopDir==='upp'?(S.depT||'07:30'):(S.retT||'10:00');
+const addH=(t,h)=>{const[a,b]=t.split(':').map(Number);const m=Math.round((a*60+b+h*60)/15)*15;return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const dirStops=()=>S.stops.filter(x=>(x.dir||'upp')===stopDir);
+const STOP_ORT=[['Bålsta',59.567,17.53],['Stockholm',59.33,18.06]];
+const ORTER=()=>{const o=[];Object.values(ROUTES).forEach(R=>[...(R.pre||[]),...R.p].forEach(q=>{if(q[2]&&q[2]!=='Lofsdalen'&&!o.some(x=>x[2]===q[2]))o.push(q)}));return o};
+const sortedStops=()=>dirStops().slice().sort((a,b)=>a.tid.localeCompare(b.tid));
+const LET=i=>String.fromCharCode(65+i);
+function resan(){
+  const ss=sortedStops();
+  seg('dirSeg',['Uppresan 19 dec','Hemresan 26 dec'],stopDir==='upp'?'Uppresan 19 dec':'Hemresan 26 dec','sd');
+  $('map').setAttribute('aria-label',stopDir==='upp'?'Karta med vägen till Lofsdalen och var bilarna är':'Karta med vägen hem från Lofsdalen och var bilarna är');
+  $('qmBtns').innerHTML=QM.map(t=>`<button type="button" class="chip" data-qm="${esc(t)}">${esc(t)}</button>`).join('');
+  const ms=(S.msgs||[]).filter(m=>(m.dir||'upp')===stopDir).slice(-8).reverse();
+  $('msgs').innerHTML=ms.length?ms.map(m=>`<li><span class="badge b${m.car}">${m.car+1}</span><span class="t"><span>${esc(m.txt)}</span><span class="by">${esc(S.cars[m.car]?.n||'')} · ${esc(m.by)} · kl ${esc(m.at)}</span></span></li>`).join(''):'<li class="note">Inga meddelanden än.</li>';
+  $('dirNote').textContent=stopDir==='upp'?'Från Stockholm och Bålsta till Lofsdalen. Tanken är ett stopp efter ca 2–3 timmar och ett till ca 2 timmar senare.':'Från Lofsdalen och hem, samma upplägg men åt andra hållet. Obs: 26 december är annandag jul, så många ställen kan ha stängt eller andra tider.';
+  $('stops').innerHTML=ss.length?ss.map((x,i)=>`<li><span class="stopm">${LET(i)}</span><span class="t"><span><b>${esc(x.typ)}</b> · ${esc(x.namn?x.namn+', ':'')}${esc(x.ort)} · ca kl ${esc(x.tid)}</span><span class="by">${x.note?esc(x.note)+' · ':''}${esc(x.by)}${x.pid||x.namn?` · <a class="link" href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Karta</a>`:''}</span></span><button class="x" data-del="stops:${x.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li class="note">Inga stopp än. Välj bland förslagen nedan eller lägg till ett eget.</li>';
+  const rt=S.route;
+  const cand=SUGG_STOPS.filter(x=>HRS(x)!=null);
+  const g1=cand.filter(x=>HRS(x)>=2&&HRS(x)<=3.5).sort((a,b)=>HRS(a)-HRS(b)),g2=cand.filter(x=>HRS(x)>3.5&&HRS(x)<=5.5).sort((a,b)=>HRS(a)-HRS(b));
+  $('suggNote').textContent=`Längs vägvalet ${ROUTES[rt].n}. Byt vägval ovanför kartan för att se förslagen för den andra vägen. Tiderna räknas från avfärd kl ${startTid()} och är ungefärliga. Öppettiderna är vanliga lördagstider enligt Google – kolla dem några dagar innan.`;
+  const card=x=>{const have=dirStops().some(y=>y.namn===x.namn);return `<div class="sg"><div class="sgt"><b>${esc(x.namn)}</b> · ${esc(x.ort)}<span class="by">${esc(x.typ)} · lördag ${esc(x.lor)} · ca ${String(HRS(x)).replace('.',',')} h, ca kl ${addH(startTid(),HRS(x))}${x.info?' · '+esc(x.info):''}</span></div><div class="sga"><a class="link" href="${esc(mapsUrl(x))}" target="_blank" rel="noopener">Karta</a>${have?'<span class="tag">tillagt</span>':`<button type="button" class="chip" data-addsugg="${esc(x.namn)}">Lägg till</button>`}</div></div>`};
+  $('sugg').innerHTML=`<h3 class="sgh">Första stoppet, efter ca 2–3 timmar</h3>${g1.map(card).join('')||'<p class="note">Inga förslag.</p>'}<h3 class="sgh">Andra stoppet, ca 2 timmar senare</h3>${g2.map(card).join('')||'<p class="note">Inga förslag.</p>'}`;
+  seg('stopTyp',STYP,stopTyp,'st');
+  const cur=$('stopOrt').value;$('stopOrt').innerHTML=ORTER().map(q=>`<option${q[2]===cur?' selected':''}>${q[2]}</option>`).join('');$('stopTid').value=addH(startTid(),2.5);
+  seg('routeSeg',Object.values(ROUTES).map(x=>x.n),ROUTES[S.route].n,'rt');$('routeNote').textContent=ROUTES[S.route].d+' Den som vet vilken väg det blir väljer här, och då ändras det för alla.';
+  setTimeout(drawMap,0);
+  const R=[['Stockholm och Bålsta','Start','−1°, mulet'],['Gävle–Hudiksvall','Längs E4','−3°, lätt snö'],['Ljusdal och Edsbyn','Hälsingland','−8°, klart'],['Sveg','Sista större orten','−13°, klart'],['Lofsdalen','Framme','−10°, snöbyar']];
+  $('route').innerHTML=R.map(r=>`<div class="stop"><span class="dot"></span><div><b>${r[0]}</b><span class="by">${r[1]}</span></div><span class="wx">${r[2]}</span></div>`).join('');
+
+  $('cars').innerHTML=S.cars.map(c=>`<div class="car"><div class="ch"><span class="badge b${S.cars.indexOf(c)}">${S.cars.indexOf(c)+1}</span><b>${esc(c.n)}</b>${c.m.includes(S.who)?'<span class="tag">din bil</span>':''}<span class="kvar">ca ${milKvar(c)} mil kvar</span></div>
+    <div class="by">${esc([...c.m,...c.k].join(', '))} · ${stopDir==='upp'?'från '+esc(c.from):'hem till '+esc(c.from)}</div>
+    <div class="by">${(()=>{const n=INFO(c);return n.t?`${esc(n.t)} · kl ${esc(n.at)} (${esc(n.by)})`:'Inte rapporterat än'})()}</div></div>`).join('');
+}
+// HÄNDELSER JUL 2026 – uppdateras av den schemalagda bevakningen. Bara bekräftade händelser för 2026, med källa.
+const EV_CHECKED='27 november 2026';
+const EVENTS=[];
+// SLUT HÄNDELSER
+let fjF='Idag';
+const FJT=['Idag','Händelser','Mat','Aktiviteter','Var är alla'];
+const SKILINKS=[['Öppna liftar och nedfarter','Lofsdalens status- och webbkamerasida','https://www.lofsdalen.com/en/piste-weather-webcams'],['Snödjup','Snörapporten, mäts vid Lången Express','https://www.snorapporten.se/anlaggningar/29'],['Längdspår och skoterleder idag','Lofsdalsspår, dagens status','https://www.lofsdalsspar.se/dagens-status/'],['När spåren senast preparerades','Karta på längdspår.se','https://xn--lngdspr-5wao.se/'],['Pistkarta','Lofsdalens backar och liftar','https://www.lofsdalen.com/en/piste-map']];
+const SKIFACTS=[['Liftar på julafton','Kl 09–14'],['Kvällsskidåkning','Tisdagar under jul- och nyårsveckan, kl 09–20 nonstop i Lången, Toppen och Loffebacken'],['Vanliga öppettider','Kl 09–16 i Lången Express, Toppen Express, Loffeliften och Snölandet'],['Fakta','9 liftar, 25 nedfarter, 122 km längdspår, 150 km skoterleder']];
+const EVOLD=[['Julbord på Restaurang Hovärken','Julafton i två sittningar, kl 14 och kl 18. Förbokas.'],['Träffa tomten i Snölandet','Julafton förmiddag'],['Fackeltåg i skidbacken','Dagarna före jul, ca kl 16'],['Loffes skattjakt och skidåkning med Loffe','För barnen i Snölandet, förbokas'],['Loffecupen och Pricka din tid','Juldagen och annandagen'],['Marschallvandring upp till Hjärtat','Juldagen kl 15–17'],['Loffes afterski inomhus','I Snöleken, förbokas']];
+const RESTS=[['Restaurang Hovärken','Vid Lången Express. Lunch, fika, middag, afterski. Julbord på julafton.','0680-553 20','https://mpxgruppen.com/restauranghovarken/'],['Aktivitetshuset','Pizza, burgare och à la carte, med lekland och bowling i samma hus.','0680-553 19','https://mpxgruppen.com/aktivitetshuset'],['Restaurang Trapper','Klassiker mitt i byn. À la carte och pizza, alla dagar 11–22.','0680-71 12 31','https://trappersaloon.com'],['Lofsdalens Fjällhotell','Alpinspirerad mat med mycket vegetariskt. Julbord före jul och på julafton.','0680-72 17 57','https://lofsdalensfjallhotell.se/meny'],['Skoterköket','Lokala råvaror och fin utsikt, nära backen.','',''],['Tomodachi Sushi','Sushi på plats eller take away.','0680-100 02','https://sushilofsdalen.se'],['Lofsdalen Skybar','Högst upp på Hovärken. Lättare luncher, minst 12 år, inträde 50 kr.','',''],['Café Ski In / Värmestugan','Mitt i backen. Våfflor, korv, burgare och gulaschsoppa. Plats för egen matsäck.','0680-553 13','http://www.cafevarmestugan.se/'],['Våffelstugan','Våfflor på 820 m ö h i väglöst land. Dit åker man bandvagn, skidor eller skoter.','','https://vaffelstugan.se'],['Lofs Bageriet','Hantverksbageri i byn med bröd, bakverk och lättare lunch.','073-943 48 28',''],['Café Gamla Skolan','Mitt i byn med terrass mot Lofssjön. Öppettider på Instagram.','0680-73 09 97','']];
+const ACTS=[['Skoteruthyrning och guidade turer','Skoterhuset, Lofsdalsvägen 5. Även familjetur på två timmar.','0680-410 10','https://skoterhuset.se/skoteruthyrning-och-prislista/'],['Skoteruthyrning (JEMA)','Vid Lofsdalens lägergård.','','https://jemalofsdalen.se'],['Skoterleder','150 km. Ledavgift köps på nätet och hämtas i gästcentret.','','https://www.lofsdalen.com/en/snowmobile'],['Bandvagn till Våffelstugan','Karins Sportbod, bandvagnen startar vid turistinformationen.','0680-410 12','https://www.karinssportbod.se'],['Hundspann','Tur med hundspann i fjällen.','','https://lofsdalen.com/en/dog-sledding'],['Bowling','Sex banor i Aktivitetshuset, även för små barn med ramp. Boka i god tid.','0680-553 19',''],['Lekland','Bollhav, hoppborg och rutschkanor i Aktivitetshuset.','',''],['Padel','Lofsdalen Padel.','','https://www.lofsdalen.com/en/padel'],['Skidskola','Lofsdalens skidskola, även för barn.','','https://www.lofsdalen.com/sv/skidskola'],['Skiduthyrning och skidlockers','Hyr på plats eller boka i förväg.','','https://www.lofsdalen.com/sv/skiduthyrning'],['Snöskor och fatbike','Guidade turer och uthyrning.','','https://www.lofsdalen.com/en/experience-different-activities-your-ski-holiday'],['Catskiing (offpist)','Bandvagn upp på Hovärken med guide. Förra säsongen från 22 december.','','https://www.lofsdalen.com/de/first-mountain-catskiing'],['ICA Nära Lofsdalen','Mataffär mitt i byn.','','']];
+const telA=t=>t?` · <a class="link" href="tel:${t.replace(/[^0-9+]/g,'')}">${esc(t)}</a>`:'';
+const webA=u=>u?` · <a class="link" href="${esc(u)}" target="_blank" rel="noopener">Webb</a>`:'';
+function fjallet(){
+  seg('fjSeg',FJT,fjF,'fj');
+  document.querySelectorAll('.fj').forEach(el=>el.hidden=el.dataset.fj!==fjF);
+  const W=[['lör 19','−8°','Molnigt'],['sön 20','−11°','Klart'],['mån 21','−14°','Klart'],['tis 22','−9°','Lätt snö'],['ons 23','−6°','Snö'],['tor 24','−10°','Halvklart'],['fre 25','−12°','Klart']];
+  $('wxDays').innerHTML=W.map(w=>`<div><span class="by">${w[0]}</span><b>${w[1]}</b><span class="by">${w[2]}</span></div>`).join('');
+  $('skiLinks').innerHTML=SKILINKS.map(l=>`<li><span class="t"><span><a class="link" href="${l[2]}" target="_blank" rel="noopener">${l[0]}</a></span><span class="by">${l[1]}</span></span></li>`).join('');
+  $('skiFacts').innerHTML=SKIFACTS.map(f=>`<li><span class="t"><span><b>${f[0]}</b></span><span class="by">${f[1]}</span></span></li>`).join('');
+  $('evNote').textContent=`Senast kollat: ${EV_CHECKED}. Listan fylls på allt eftersom Lofsdalen publicerar programmet för julen.`;
+  $('evNew').innerHTML=EVENTS.length?EVENTS.map(e=>`<li><span class="t"><span><b>${esc(e.t)}</b></span><span class="by">${esc(e.when)}${e.u?` · <a class="link" href="${esc(e.u)}" target="_blank" rel="noopener">Mer info</a>`:''}</span></span></li>`).join(''):'<li class="note">Inget publicerat för julen 2026 än. Skidsäsongen väntas starta 12 december.</li>';
+  $('evProg').innerHTML=PROG.map(progLi).join('');
+  $('evOld').innerHTML=EVOLD.map(e=>`<li><span class="t"><span>${e[0]}</span><span class="by">${e[1]}</span></span></li>`).join('');
+  $('restList').innerHTML=RESTS.map(r=>`<li><span class="t"><span><b>${r[0]}</b></span><span class="by">${r[1]}${telA(r[2])}${webA(r[3])}</span></span></li>`).join('');
+  $('actList').innerHTML=ACTS.map(r=>`<li><span class="t"><span><b>${r[0]}</b></span><span class="by">${r[1]}${telA(r[2])}${webA(r[3])}</span></span></li>`).join('');
+  seg('placeSeg',['I stugan','I liftkön','På toppen','I längdspåret','I Snölandet','På Hovärken','I Skybaren','I Aktivitetshuset'],'','pl');
+  $('checks').innerHTML=S.checks.map(c=>`<li><span class="t"><span><b>${esc(c.who)}</b> är ${esc(c.p.charAt(0).toLowerCase()+c.p.slice(1))}</span><span class="by">kl ${esc(c.at)}</span></span></li>`).join('');
+  $('tips').innerHTML=S.tips.map(i=>`<li><span class="t"><span>${esc(i.t)}</span><span class="by">${esc(i.by)}</span></span><button class="x" data-del="tips:${i.id}" aria-label="Ta bort">×</button></li>`).join('')||'<li class="note">Inga tips än.</li>';
+}
+
+
+// FAMILJENS PROGRAM – fasta saker familjen ska göra (inte Lofsdalens händelser)
+const PROG=[{d:'2026-12-20',t:'17:30',slut:'ca 19.30',what:'Arsenal–Manchester United',info:'Premier League på Emirates Stadium. Den här matchen ska vi se!',meal:'Planera middagen till efter matchen, eller något enkelt att äta framför tv:n.'}];
+const todayKey=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const progLi=e=>{const f=fmt(e.d);return `<li><span class="t"><span><b>${esc(e.what)}</b></span><span class="by">${f.w} ${f.n} kl ${esc(e.t.replace(':','.'))}–${esc(e.slut.replace('ca ',''))} · ${esc(e.info)}</span></span></li>`};
+
+// JUL-PIDRO
+let pEdit=null,champPreview=false;
+const teams=()=>fam();
+const pTable=()=>{const T=teams().map(n=>({n,sp:0,v:0,f:0,pf:0,pa:0}));const g=n=>T.find(x=>x.n===n);
+  S.pidro.forEach(m=>{const A=g(m.a),B=g(m.b);if(!A||!B)return;A.sp++;B.sp++;A.pf+=m.pa;A.pa+=m.pb;B.pf+=m.pb;B.pa+=m.pa;if(m.pa>m.pb){A.v++;B.f++}else if(m.pb>m.pa){B.v++;A.f++}});
+  T.forEach(x=>{x.tp=2*x.v;x.diff=x.pf-x.pa});
+  return T.sort((a,b)=>b.tp-a.tp||b.diff-a.diff||b.v-a.v)};
+const leadInfo=()=>{const T=pTable();if(!S.pidro.length)return null;const tie=T[1]&&T[0].tp===T[1].tp&&T[0].diff===T[1].diff;return{T,top:T[0],tie}};
+const sgn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const scP=n=>n<0?'(−'+Math.abs(n)+')':String(n);
+const vinst=n=>n===1?'1 vinst':n+' vinster';
+const byDate=()=>S.pidro.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+function pNext(){
+  const T=teams();if(T.length<3)return '';
+  const meet=(x,y)=>S.pidro.filter(m=>(m.a===x&&m.b===y)||(m.a===y&&m.b===x)).length;
+  const last=S.pidro[S.pidro.length-1];
+  let a,b,why;
+  if(!last){[a,b]=[T[0],T[1]];why='Första matchen. Vilket par som helst kan börja.'}
+  else{const rest=T.find(t=>t!==last.a&&t!==last.b);const others=T.filter(t=>t!==rest);
+    const cnt=t=>S.pidro.filter(m=>m.a===t||m.b===t).length;
+    others.sort((x,y)=>cnt(x)-cnt(y)||meet(rest,x)-meet(rest,y));a=rest;b=others[0];
+    why=`${a} har vilat senaste matchen. ${b} har spelat ${cnt(b)===cnt(others[1])?'lika många matcher som':'färre matcher än'} ${others[1]}.`}
+  return `<h3 style="margin:0 0 4px">${esc(a)} mot ${esc(b)}</h3><p class="note" style="margin:0 0 8px">${esc(why)}</p><button type="button" class="chip" data-pnext="${esc(a)}|${esc(b)}">Fyll i de här lagen</button>`;
+}
+function champ(){
+  const L=leadInfo();const k=todayKey();const end=new Date(S.ret+'T12:00');end.setDate(end.getDate()-1);
+  const last=end.toISOString().slice(0,10);const on=!!L&&(k>=last||champPreview);
+  $('champ').hidden=!on;$('champPrev').textContent=champPreview?'Dölj förhandsvisningen':'Förhandsvisa mästarkortet';
+  if(!on)return;
+  if(L.tie){$('champName').textContent='Det står lika!';$('champTxt').textContent=`${L.T[0].n} och ${L.T[1].n} har lika många poäng och samma poängskillnad. Spela en avgörande match!`;$('champCrown').hidden=true}
+  else{$('champName').textContent=L.top.n;$('champTxt').textContent=`${vinst(L.top.v)} av ${L.top.sp} matcher och ${sgn(L.top.diff)} i poängskillnad. Grattis!`;
+    const done=S.pidroHall.some(h=>h.y===2026);$('champCrown').hidden=done}
+  $('champNote').textContent=champPreview&&k<last?'Förhandsvisning med ställningen just nu. Kortet visas automatiskt sista kvällen i Lofsdalen.':(S.pidroHall.some(h=>h.y===2026)?'Mästarna står på hyllan.':'');
+  const fl=$('champFlakes');if(!fl.childElementCount){let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<22;i++){const f=document.createElement('span');const z=3+rn()*6;f.style.cssText=`left:${rn()*100}%;width:${z}px;height:${z}px;animation-duration:${5+rn()*6}s;animation-delay:${-rn()*8}s`;fl.appendChild(f)}}
+}
+function pidro(){
+  champ();
+  const T=pTable();const lead=S.pidro.length?T[0].n:'';
+  $('ptab').innerHTML=`<tr><th></th><th>Lag</th><th>Sp</th><th>V</th><th>F</th><th>+/−</th><th>Poäng</th></tr>`+T.map((x,i)=>`<tr class="${x.n===lead?'lead':''}"><td class="pl">${i+1}</td><td><b>${esc(x.n)}</b>${x.n===lead?' ⭐':''}${x.n.split(' & ').includes(S.who)?' <span class="tag">ditt lag</span>':''}</td><td>${x.sp}</td><td>${x.v}</td><td>${x.f}</td><td>${sgn(x.diff)}</td><td class="tp">${x.tp}</td></tr>`).join('');
+  $('pNext').innerHTML=pNext();
+  const opts=(sel,ph)=>`<option value="">${ph}</option>`+teams().map(t=>`<option${t===sel?' selected':''}>${esc(t)}</option>`).join('');
+  const a=$('pA').value,b=$('pB').value;$('pA').innerHTML=opts(a,'Lag 1');$('pB').innerHTML=opts(b,'Lag 2');
+  $('pFormH').textContent=pEdit?'Ändra matchresultat':'Lägg in matchresultat';$('pCancel').hidden=!pEdit;
+  $('pList').innerHTML=S.pidro.length?byDate().map(m=>{const f=fmt(m.d);const w=m.pa>m.pb?m.a:m.pb>m.pa?m.b:'';return `<li><span class="t"><span><b${m.a===w?'':' style="font-weight:600"'}>${esc(m.a)}</b> ${scP(m.pa)}–${scP(m.pb)} <b${m.b===w?'':' style="font-weight:600"'}>${esc(m.b)}</b></span><span class="by">${f.w} ${f.n} · inlagt av ${esc(m.by)}${m.note?' · '+esc(m.note):''}</span></span><button type="button" class="chip" style="min-height:36px;padding:4px 10px" data-pedit="${m.id}">Ändra</button><button class="x" data-del="pidro:${m.id}" aria-label="Ta bort">×</button></li>`}).join(''):'<li class="note">Inga matcher spelade än. Lägg in den första ovanför.</li>';
+  const P=teams();const pairs=[[P[0],P[1]],[P[0],P[2]],[P[1],P[2]]];
+  $('pH2H').innerHTML=pairs.map(([x,y])=>{let wx=0,wy=0;S.pidro.forEach(m=>{if(m.a===x&&m.b===y){m.pa>m.pb?wx++:m.pb>m.pa&&wy++}else if(m.a===y&&m.b===x){m.pa>m.pb?wy++:m.pb>m.pa&&wx++}});return `<div class="h2h"><span>${esc(x)}</span><b>${wx}–${wy}</b><span>${esc(y)}</span></div>`}).join('');
+  $('pHall').innerHTML=S.pidroHall.length?S.pidroHall.slice().sort((a,b)=>b.y-a.y).map(h=>`<li><span class="t"><span><b>🏆 ${h.y}: ${esc(h.t)}</b></span><span class="by">${esc(h.r)}</span></span><button class="x" data-del="pidroHall:${h.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li class="note">Hyllan är tom. Årets mästare blir de första som får stå här.</li>';
+}
+
+function inst(){
+  $('sDep').value=S.dep;$('sRet').value=S.ret;$('sDepT').value=S.depT||'';$('sRetT').value=S.retT||'';
+  $('sNames').innerHTML=S.names.map((n,i)=>`<input data-name="${i}" value="${esc(n)}" aria-label="Namn ${i+1}">`).join('');
+}
+const R={hem,mat,handla,packa,resan,fjallet,pidro,installningar:inst};
+function show(){
+  let k=location.hash.slice(1);if(!R[k])k='hem';let blocked=false;if(!ME&&k!=='installningar'&&k!=='hem'){k='hem';blocked=true;try{history.replaceState(null,'','#hem')}catch(e){}}
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+  R[k]();window.scrollTo(0,0);
+  if(blocked){const n=$('who').querySelector('.note');if(n){n.textContent='Välj ditt namn först, sedan öppnas de andra flikarna.';n.style.color='var(--red)';n.style.fontWeight='800'}$('who').closest('.card').scrollIntoView({block:'center'})}
+}
+const rerender=()=>{let k=location.hash.slice(1);(R[k]||hem)()};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pick){const[l,k,n]=d.pick.split('|');const m=(S[l][k]??={});let c=crew(m).slice();
+    if(n==='Alla')c=c.includes('Alla')?[]:['Alla'];else{c=c.filter(x=>x!=='Alla');c=c.includes(n)?c.filter(x=>x!==n):[...c,n]}
+    m.c=c;save();mat()}
+  else if(d.who){setMe(d.who);switching=false;hem()}
+  else if(d.switch){switching=d.switch==='ask'?'ask':d.switch==='yes'?'pick':false;hem()}
+  else if(d.sf){shopF=d.sf;handla()}
+  else if(d.rt){S.route=Object.keys(ROUTES).find(k=>ROUTES[k].n===d.rt);save();resan()}
+  else if(d.qm){sendMsg(d.qm)}
+  else if(d.sd){stopDir=d.sd.startsWith('Upp')?'upp':'hem';resan()}
+  else if(d.addsugg){const x=SUGG_STOPS.find(y=>y.namn===d.addsugg);if(x){S.stops.push({id:uid(),dir:stopDir,typ:x.typ.startsWith('Fika &')?(HRS(x)<=3.5?'Fika':'Lunch'):x.typ,namn:x.namn,ort:x.ort,la:x.la,lo:x.lo,tid:addH(startTid(),HRS(x)),note:'',by:S.who,pid:x.pid});save();resan()}}
+  else if(d.st){stopTyp=d.st;seg('stopTyp',STYP,stopTyp,'st')}
+  else if(d.pf){packF=d.pf;$('packMsg').textContent='';packa()}
+  else if(d.fj){fjF=d.fj;fjallet()}
+  else if(d.sign){const i=$(d.sign);const v=parseInt(i.value,10);if(isNaN(v)){$('pMsg').textContent='Skriv poängen först och tryck sedan på ± för att göra den till minus.'}else{i.value=-v}}
+  else if(d.pnext){const[a,b]=d.pnext.split('|');pidro();$('pA').value=a;$('pB').value=b;$('pSA').value='';$('pSB').value='';$('pForm').scrollIntoView({block:'center'})}
+  else if(d.pedit){const m=S.pidro.find(x=>x.id===d.pedit);if(m){pEdit=m.id;pidro();$('pA').value=m.a;$('pB').value=m.b;$('pSA').value=m.pa;$('pSB').value=m.pb;$('pNote').value=m.note||'';$('pMsg').textContent='Ändra och tryck Spara resultat.';$('pForm').scrollIntoView({block:'center'})}}
+  else if(d.pl){S.checks=[{who:S.who,p:d.pl,at:now()},...S.checks.filter(c=>c.who!==S.who)];save();fjallet()}
+  else if(d.tog&&d.tog.startsWith('priv:')){const i=myPriv().find(x=>x.id===d.tog.slice(5));if(i){i.x=!i.x;saveP();packa()}}
+  else if(d.del&&d.del.startsWith('priv:')){P=P.filter(x=>x.id!==d.del.slice(5));saveP();packa()}
+  else if(d.tog){const[l,id]=d.tog.split(':');const i=S[l].find(x=>x.id===id);if(i){i.x=!i.x;save();rerender()}}
+  else if(d.del){const[l,id]=d.del.split(':');S[l]=S[l].filter(x=>x.id!==id);save();rerender()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.kw){const i=S.kids.find(x=>x.id===d.kw);if(i){i.w=t.value;save();packa()}}
+  else if(d.pw){const i=S.pack.find(x=>x.id===d.pw);if(i){i.w=t.value;save();packa()}}
+  else if(d.buy){const i=S.shop.find(x=>x.id===d.buy);if(i){i.buy=t.value;save();handla()}}
+  else if(d.what){const[l,k]=d.what.split(':');(S[l][k]??={}).d=t.value.trim();save()}
+  else if(d.resp){const[l,k]=d.resp.split(':');(S[l][k]??={}).c=t.value;save();mat()}
+  else if(d.name!==undefined){const old=S.names[d.name];const v=t.value.trim()||old;S.names[d.name]=v;if(S.who===old)S.who=v;if(ME===old)setMe(v);S.cars.forEach(c=>c.m=c.m.map(x=>x===old?v:x));['meals','bf'].forEach(l=>Object.values(S[l]).forEach(m=>{if(Array.isArray(m.c))m.c=m.c.map(x=>x===old?v:x)}));save()}
+  else if(t.id==='sDep'&&t.value){S.dep=t.value;if(S.ret<S.dep)S.ret=S.dep;save();inst()}
+  else if(t.id==='sRet'&&t.value&&t.value>=S.dep){S.ret=t.value;save()}
+  else if(t.id==='sDepT'){S.depT=t.value;save()}
+  else if(t.id==='sRetT'){S.retT=t.value;save()}
+});
+const onAdd=(form,fn)=>$(form).addEventListener('submit',e=>{e.preventDefault();fn()});
+onAdd('pForm',()=>{const a=$('pA').value,b=$('pB').value,sa=$('pSA').value.trim(),sb=$('pSB').value.trim(),msg=$('pMsg');msg.style.color='var(--red)';
+  if(!a||!b){msg.textContent='Välj båda lagen.';return}if(a===b){msg.textContent='Ett lag kan inte spela mot sig självt. Välj två olika lag.';return}
+  const pa=parseInt(sa,10),pb=parseInt(sb,10);if(isNaN(pa)||isNaN(pb)){msg.textContent='Skriv in poängen för båda lagen.';return}
+  if(pa===pb){msg.textContent='Det står lika. Skriv in slutställningen när någon har vunnit.';return}
+  const note=$('pNote').value.trim();
+  if(pEdit){const m=S.pidro.find(x=>x.id===pEdit);if(m)Object.assign(m,{a,b,pa,pb,note})}else S.pidro.push({id:uid(),a,b,pa,pb,note,by:S.who,d:todayKey()});
+  const w=pa>pb?a:b;pEdit=null;save();$('pSA').value='';$('pSB').value='';$('pNote').value='';$('pA').value='';$('pB').value='';pidro();msg.style.color='';msg.textContent=`Sparat! Grattis ${w}.`});
+$('pCancel').addEventListener('click',()=>{pEdit=null;$('pSA').value='';$('pSB').value='';$('pNote').value='';$('pMsg').textContent='';pidro()});
+$('champPrev').addEventListener('click',()=>{champPreview=!champPreview;pidro();if(champPreview)window.scrollTo(0,0)});
+$('champCrown').addEventListener('click',()=>{const L=leadInfo();if(!L||L.tie||S.pidroHall.some(h=>h.y===2026))return;S.pidroHall.push({id:uid(),y:2026,t:L.top.n,r:`${vinst(L.top.v)} av ${L.top.sp} matcher, ${sgn(L.top.diff)} i poängskillnad`});save();pidro()});
+
+onAdd('shopForm',()=>{const v=$('shopIn').value.trim();if(!v)return;S.shop.unshift({id:uid(),t:v,c:$('shopCat').value,by:S.who,buy:$('shopBuy').value,f:$('shopFor').value,x:false});$('shopIn').value='';if(shopF==='Köpt')shopF='Kvar';save();handla()});
+onAdd('packForm',()=>{const v=$('packIn').value.trim();if(!v)return;if(packF==='Gemensamt'){S.pack.unshift({id:uid(),g:1,t:v,w:$('packWho').value,x:false});save()}else if(packF==='Barnen'){S.kids.unshift({id:uid(),t:v,w:$('packWho').value,x:false});save()}else{myPriv().unshift({id:uid(),t:v,x:false});saveP()}$('packIn').value='';packa()});
+$('packSugg').textContent='Lägg till förslag för en fjällvecka';
+$('packSugg').addEventListener('click',()=>{if(packF==='Barnen'){const h=new Set(S.kids.map(i=>i.t.toLowerCase()));const add=KSUGG.filter(t=>!h.has(t.toLowerCase()));add.forEach(t=>S.kids.push({id:uid(),t,w:'',x:false}));save();packa();$('packMsg').textContent=add.length?`${add.length} förslag lades till. Ta bort det ni inte behöver.`:'Alla förslag finns redan.';return}
+  const have=new Set(myPriv().map(i=>i.t.toLowerCase()));const add=SUGG.filter(t=>!have.has(t.toLowerCase()));add.forEach(t=>myPriv().push({id:uid(),t,x:false}));saveP();packa();$('packMsg').textContent=add.length?`${add.length} förslag lades till. Ta bort det du inte behöver.`:'Du har redan alla förslag på din lista.'});
+onAdd('carForm',()=>{const v=$('carIn').value.trim();const c=S.cars.find(c=>c.m.includes(S.who));if(!c)return;
+  const tr=TR(c);const q=tr[tr.length-1];let rt=tr.length<2?ROUTES[S.route].p:onRoute(q);if(stopDir==='hem')rt=rt.slice().reverse();let i=near(rt,q);if(km(q,rt[i])<5||(i<rt.length-1&&km(q,rt[i+1])<km(rt[i],rt[i+1])))i++;const nx=rt[Math.min(i,rt.length-1)];tr.push([nx[0],nx[1]]);
+  Object.assign(INFO(c),{t:v||(nx[2]?'Vid '+nx[2]:'På väg'),at:now(),by:S.who});$('carIn').value='';save();resan()});
+onAdd('msgForm',()=>{const v=$('msgIn').value.trim();if(!v)return;$('msgIn').value='';sendMsg(v)});
+onAdd('stopForm',()=>{const o=ORTER().find(q=>q[2]===$('stopOrt').value);S.stops.push({id:uid(),dir:stopDir,typ:stopTyp,namn:$('stopNamn').value.trim(),ort:$('stopOrt').value,la:o?.[0],lo:o?.[1],tid:$('stopTid').value||'12:00',note:$('stopNote').value.trim(),by:S.who});$('stopNote').value='';$('stopNamn').value='';save();resan()});
+onAdd('tipForm',()=>{const v=$('tipIn').value.trim();if(!v)return;S.tips.unshift({id:uid(),t:v,by:S.who});$('tipIn').value='';save();fjallet()});
+document.addEventListener('submit',e=>{const f=e.target.closest('form.vara');if(!f)return;e.preventDefault();const inp=f.querySelector('input');const v=inp.value.trim();if(!v)return;const fv=f.dataset.vara;const isGen=GEN.some(g=>g[0]===fv);const[l,k]=fv.split(':');const c=isGen?[]:crew(S[l][k]).filter(x=>x!=='Alla');const fm=c.length&&S.cars.find(cr=>c.every(x=>cr.m.includes(x)));
+  const buy=c.length===1?c[0]:(fm&&c.length===fm.m.length?fm.m.join(' & '):'');
+  S.shop.unshift({id:uid(),t:v,c:'Mat',by:S.who,buy,f:fv,x:false});save();mat();});
+$('autoFair').addEventListener('click',()=>{let done=0;
+  slots().forEach(([l,k])=>{if(crew(S[l][k]).length)return;const pick=S.names.slice().sort((a,b)=>load(a)-load(b)).slice(0,2);(S[l][k]??={}).c=pick;done++});
+  save();mat();$('autoMsg').textContent=done?`${done} tomma pass fick två personer var, de som hade minst. Ändra fritt om någon vill byta.`:'Alla pass har redan någon som ansvarar.'});
+$('partyPrev').addEventListener('click',()=>{partyPreview=!partyPreview;party();if(partyPreview)$('party').scrollIntoView({block:'start'})});
+$('reset').addEventListener('click',()=>{S=fresh();S.who=ME;save();P=freshP();saveP();inst();$('resetMsg').textContent='Exempeldatan är återställd.'});
+
+const sc=$('scene');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<26;i++){const f=document.createElement('span');f.className='flake';const z=2+rnd()*4;f.style.cssText=`left:${rnd()*100}%;width:${z}px;height:${z}px;animation-duration:${6+rnd()*8}s;animation-delay:${-rnd()*12}s`;sc.appendChild(f)}
+
+window.addEventListener('hashchange',show);
+$('nav').addEventListener('click',e=>{const l=e.target.closest('a');if(l&&l.getAttribute('href')===location.hash)setTimeout(show,0)});show();
+}
+</script>
+</body>
+</html>
