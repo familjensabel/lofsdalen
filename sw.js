@@ -1,8 +1,8 @@
 // Gör att appen kan öppnas även utan täckning (visar senast hämtade version).
-const CACHE = 'lofsdalen-v1';
+const CACHE = 'lofsdalen-v2';
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.json', 'icon-192.png', 'icon-512.png'])).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/lofsdalen/', '/lofsdalen/manifest.json', '/lofsdalen/icon-192.png', '/lofsdalen/icon-512.png'])).catch(() => {}));
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
@@ -13,6 +13,6 @@ self.addEventListener('fetch', e => {
       const kopia = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, kopia)).catch(() => {});
       return r;
-    }).catch(() => caches.match(e.request).then(r => r || caches.match('./')))
+    }).catch(() => caches.match(e.request).then(r => r || caches.match('/lofsdalen/')))
   );
 });
