@@ -107,7 +107,7 @@ form.vara .btn{min-height:38px;padding:4px 14px}
 .wxd{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:4px;text-align:center}
 .wxd div{background:color-mix(in srgb,var(--pine2) 8%,transparent);border-radius:10px;padding:8px 2px}
 .wxd b{display:block;font:400 20px/1.2 "Lilita One",sans-serif}
-.wxd .by{font-size:14px}
+.wxd .by{font-size:14px;display:block}
 ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:4px 0}
 .party{position:relative;overflow:hidden;border-radius:18px;margin-bottom:14px;padding:22px 18px;background:linear-gradient(160deg,#a3212b,#6e1219);color:#fff;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .party h2{font-size:clamp(30px,8vw,40px);margin:4px 0 8px;color:#fff}
@@ -327,8 +327,8 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
           <button class="btn">Lägg till stopp</button>
         </form></details>
       </div>
-      <div class="card"><h2>Väder på vägen <span class="tag">exempel</span></h2>
-        <p class="note" style="margin:0 0 8px">Punkter som alla tänkbara vägar passerar. Vägvalet görs på resdagen utifrån väder, väglag och Google Maps.</p>
+      <div class="card"><h2>Väder på vägen <span class="tag" id="wxRTag" hidden>exempel</span></h2>
+        <p class="note" style="margin:0 0 8px" id="wxRNote">Punkter som alla tänkbara vägar passerar. Vägvalet görs på resdagen utifrån väder, väglag och Google Maps.</p>
         <div id="route"></div>
         <p><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=Lofsdalen" target="_blank" rel="noopener">Vägbeskrivning i Google Maps</a> · <a class="link" href="https://www.trafikverket.se/trafikinformation/" target="_blank" rel="noopener">Trafikinfo</a></p>
       </div>
@@ -338,9 +338,10 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
       <div class="seg" id="fjSeg" style="margin:0 0 12px"></div>
 
       <div class="fj" data-fj="Idag">
-        <div class="card"><h2>Väder i Lofsdalen <span class="tag">exempel</span></h2>
+        <div class="card"><h2>Väder i Lofsdalen <span class="tag" id="wxFTag" hidden>exempel</span></h2>
+          <p class="note" style="margin:0 0 8px" id="wxFHead"></p>
           <div class="wxd" id="wxDays"></div>
-          <p class="note">I den riktiga appen hämtas prognosen automatiskt varje gång appen öppnas (SMHI eller Open-Meteo, gratis).</p></div>
+          <p class="note" id="wxFNote"></p></div>
         <div class="card"><h2>Skidinfo just nu</h2>
           <p class="note" style="margin:0 0 6px">Knapparna öppnar källorna som uppdateras varje dag under säsongen.</p>
           <ul class="list" id="skiLinks"></ul>
@@ -732,8 +733,7 @@ function resan(){
   const cur=$('stopOrt').value;$('stopOrt').innerHTML=ORTER().map(q=>`<option${q[2]===cur?' selected':''}>${q[2]}</option>`).join('');$('stopTid').value=addH(startTid(),2.5);
   seg('routeSeg',Object.values(ROUTES).map(x=>x.n),ROUTES[S.route].n,'rt');$('routeNote').textContent=ROUTES[S.route].d+' Den som vet vilken väg det blir väljer här, och då ändras det för alla.';
   setTimeout(drawMap,0);
-  const R=[['Stockholm och Bålsta','Start','−1°, mulet'],['Gävle–Hudiksvall','Längs E4','−3°, lätt snö'],['Ljusdal och Edsbyn','Hälsingland','−8°, klart'],['Sveg','Sista större orten','−13°, klart'],['Lofsdalen','Framme','−10°, snöbyar']];
-  $('route').innerHTML=R.map(r=>`<div class="stop"><span class="dot"></span><div><b>${r[0]}</b><span class="by">${r[1]}</span></div><span class="wx">${r[2]}</span></div>`).join('');
+  wxRoute();wxLoad();
 
   $('cars').innerHTML=S.cars.map(c=>`<div class="car"><div class="ch"><span class="badge b${S.cars.indexOf(c)}">${S.cars.indexOf(c)+1}</span><b>${esc(c.n)}</b>${c.m.includes(S.who)?'<span class="tag">din bil</span>':''}<span class="kvar">ca ${milKvar(c)} mil kvar</span></div>
     <div class="by">${esc([...c.m,...c.k].join(', '))} · ${stopDir==='upp'?'från '+esc(c.from):'hem till '+esc(c.from)}</div>
@@ -752,11 +752,50 @@ const RESTS=[['Restaurang Hovärken','Vid Lången Express. Lunch, fika, middag, 
 const ACTS=[['Skoteruthyrning och guidade turer','Skoterhuset, Lofsdalsvägen 5. Även familjetur på två timmar.','0680-410 10','https://skoterhuset.se/skoteruthyrning-och-prislista/'],['Skoteruthyrning (JEMA)','Vid Lofsdalens lägergård.','','https://jemalofsdalen.se'],['Skoterleder','150 km. Ledavgift köps på nätet och hämtas i gästcentret.','','https://www.lofsdalen.com/en/snowmobile'],['Bandvagn till Våffelstugan','Karins Sportbod, bandvagnen startar vid turistinformationen.','0680-410 12','https://www.karinssportbod.se'],['Hundspann','Tur med hundspann i fjällen.','','https://lofsdalen.com/en/dog-sledding'],['Bowling','Sex banor i Aktivitetshuset, även för små barn med ramp. Boka i god tid.','0680-553 19',''],['Lekland','Bollhav, hoppborg och rutschkanor i Aktivitetshuset.','',''],['Padel','Lofsdalen Padel.','','https://www.lofsdalen.com/en/padel'],['Skidskola','Lofsdalens skidskola, även för barn.','','https://www.lofsdalen.com/sv/skidskola'],['Skiduthyrning och skidlockers','Hyr på plats eller boka i förväg.','','https://www.lofsdalen.com/sv/skiduthyrning'],['Snöskor och fatbike','Guidade turer och uthyrning.','','https://www.lofsdalen.com/en/experience-different-activities-your-ski-holiday'],['Catskiing (offpist)','Bandvagn upp på Hovärken med guide. Förra säsongen från 22 december.','','https://www.lofsdalen.com/de/first-mountain-catskiing'],['ICA Nära Lofsdalen','Mataffär mitt i byn.','','']];
 const telA=t=>t?` · <a class="link" href="tel:${t.replace(/[^0-9+]/g,'')}">${esc(t)}</a>`:'';
 const webA=u=>u?` · <a class="link" href="${esc(u)}" target="_blank" rel="noopener">Webb</a>`:'';
+
+// VÄDER – Open-Meteo (gratis, ingen nyckel). Hämtas när appen öppnas, sparas en timme.
+const WXP=[['Stockholm och Bålsta','Start',59.45,17.8],['Gävle–Hudiksvall','Längs E4',61.3,17.06],['Ljusdal och Edsbyn','Hälsingland',61.83,16.08],['Sveg','Sista större orten',62.03,14.36],['Lofsdalen','Framme',62.117,13.28]];
+const WKEYW='sabel-lofsdalen-vader';let WXD=lsGet(WKEYW,null),wxBusy=false;
+const WCODE=c=>c===0?'Klart':c===1?'Mest klart':c===2?'Halvklart':c===3?'Mulet':c===45||c===48?'Dimma':c>=51&&c<=57?'Duggregn':c===66||c===67?'Underkylt regn':c>=61&&c<=65?'Regn':c===71?'Lätt snö':c===73?'Snö':c===75?'Mycket snö':c===77?'Snökorn':c>=80&&c<=82?'Regnskurar':c===85?'Snöbyar':c===86?'Kraftiga snöbyar':c>=95?'Åska':'';
+const deg=v=>(v<0?'−':'')+Math.abs(Math.round(v))+'°';
+async function wxLoad(force){
+  if(wxBusy)return;if(!force&&WXD&&Date.now()-WXD.at<3600e3)return;wxBusy=true;
+  try{const q=WXP.map(p=>p[2]).join(','),o=WXP.map(p=>p[3]).join(',');
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${q}&longitude=${o}&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&current=temperature_2m,weather_code&timezone=Europe%2FStockholm&forecast_days=16`);
+    if(!r.ok)throw 0;let j=await r.json();if(!Array.isArray(j))j=[j];
+    WXD={at:Date.now(),p:j.map(x=>({now:x.current?{t:x.current.temperature_2m,c:x.current.weather_code}:null,d:x.daily}))};lsSet(WKEYW,WXD);
+    const h=location.hash.slice(1);if(h==='fjallet'||h==='resan')rerender()}
+  catch(e){}finally{wxBusy=false}}
+const wxDay=(pi,k)=>{const d=WXD&&WXD.p[pi]&&WXD.p[pi].d;if(!d)return null;const i=d.time.indexOf(k);if(i<0)return null;return{c:d.weather_code[i],hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],sn:d.snowfall_sum[i]}};
+const hhmm=t=>new Date(t).toTimeString().slice(0,5).replace(':','.');
+function wxFjallet(){
+  const fall=[['lör 19','−8°','Molnigt'],['sön 20','−11°','Klart'],['mån 21','−14°','Klart'],['tis 22','−9°','Lätt snö'],['ons 23','−6°','Snö'],['tor 24','−10°','Halvklart'],['fre 25','−12°','Klart']];
+  if(!WXD){$('wxFTag').hidden=false;$('wxFHead').textContent='';$('wxDays').innerHTML=fall.map(w=>`<div><span class="by">${w[0]}</span><b>${w[1]}</b><span class="by">${w[2]}</span></div>`).join('');$('wxFNote').textContent='Kunde inte hämta prognosen just nu. Visar exempel.';return}
+  $('wxFTag').hidden=true;const today=todayKey();const tripStart=S.dep>today?S.dep:today;
+  const trip=[];for(let d=new Date(tripStart+'T12:00');trip.length<7;d.setDate(d.getDate()+1)){const k=d.toISOString().slice(0,10);if(k>S.ret)break;trip.push(k)}
+  const haveTrip=trip.length&&wxDay(4,trip[0]);
+  let keys=haveTrip?trip.filter(k=>wxDay(4,k)):[];
+  if(!keys.length){keys=[];for(let d=new Date(today+'T12:00');keys.length<7;d.setDate(d.getDate()+1))keys.push(d.toISOString().slice(0,10))}
+  const now=WXD.p[4].now;
+  $('wxFHead').innerHTML=(now?`<b>Just nu: ${deg(now.t)}, ${WCODE(now.c).toLowerCase()}</b><br>`:'')+(haveTrip?'Prognos för vår vecka:':'De närmaste dagarna. Prognosen för julveckan dyker upp här ungefär två veckor innan.');
+  $('wxDays').innerHTML=keys.map(k=>{const w=wxDay(4,k);if(!w)return'';const f=fmt(k);return `<div><span class="by">${f.w} ${f.n.split(' ')[0]}</span><b>${deg(w.hi)}</b><span class="by">${deg(w.lo)} natt</span><span class="by">${WCODE(w.c)}${w.sn>=0.5?' · '+Math.round(w.sn)+' cm':''}</span></div>`}).join('');
+  $('wxFNote').textContent=`Prognos från Open-Meteo, hämtad kl ${hhmm(WXD.at)}. Uppdateras när appen öppnas.`;
+}
+function wxRoute(){
+  const fall=[['−1°, mulet'],['−3°, lätt snö'],['−8°, klart'],['−13°, klart'],['−10°, snöbyar']];
+  const day=stopDir==='upp'?S.dep:S.ret;const f=fmt(day);
+  if(!WXD){$('wxRTag').hidden=false;$('route').innerHTML=WXP.map((p,i)=>`<div class="stop"><span class="dot"></span><div><b>${p[0]}</b><span class="by">${p[1]}</span></div><span class="wx">${fall[i][0]}</span></div>`).join('');return}
+  $('wxRTag').hidden=true;const has=!!wxDay(0,day);
+  $('wxRNote').textContent=(has?`Prognos för resdagen ${f.w} ${f.n}.`:`Prognosen för ${f.w} ${f.n} kommer ungefär två veckor innan. Just nu visas vädret idag.`)+' Vägvalet görs på resdagen utifrån väder, väglag och Google Maps.';
+  const pts=stopDir==='upp'?WXP:WXP.slice().reverse();
+  $('route').innerHTML=pts.map(p=>{const i=WXP.indexOf(p);let txt='';if(has){const w=wxDay(i,day);txt=`${deg(w.lo)} till ${deg(w.hi)}, ${WCODE(w.c).toLowerCase()}${w.sn>=0.5?', '+Math.round(w.sn)+' cm snö':''}`}else{const n=WXD.p[i].now;txt=n?`${deg(n.t)}, ${WCODE(n.c).toLowerCase()}`:''}
+    const lab=stopDir==='upp'?p[1]:(p[0]==='Lofsdalen'?'Start':p[0]==='Stockholm och Bålsta'?'Framme':p[1]);
+    return `<div class="stop"><span class="dot"></span><div><b>${p[0]}</b><span class="by">${lab}</span></div><span class="wx">${txt}</span></div>`}).join('');
+}
 function fjallet(){
   seg('fjSeg',FJT,fjF,'fj');
   document.querySelectorAll('.fj').forEach(el=>el.hidden=el.dataset.fj!==fjF);
-  const W=[['lör 19','−8°','Molnigt'],['sön 20','−11°','Klart'],['mån 21','−14°','Klart'],['tis 22','−9°','Lätt snö'],['ons 23','−6°','Snö'],['tor 24','−10°','Halvklart'],['fre 25','−12°','Klart']];
-  $('wxDays').innerHTML=W.map(w=>`<div><span class="by">${w[0]}</span><b>${w[1]}</b><span class="by">${w[2]}</span></div>`).join('');
+  wxFjallet();wxLoad();
   $('skiLinks').innerHTML=SKILINKS.map(l=>`<li><span class="t"><span><a class="link" href="${l[2]}" target="_blank" rel="noopener">${l[0]}</a></span><span class="by">${l[1]}</span></span></li>`).join('');
   $('skiFacts').innerHTML=SKIFACTS.map(f=>`<li><span class="t"><span><b>${f[0]}</b></span><span class="by">${f[1]}</span></span></li>`).join('');
   $('evNote').textContent=`Senast kollat: ${EV_CHECKED}. Listan fylls på allt eftersom Lofsdalen publicerar programmet för julen.`;
@@ -922,7 +961,7 @@ $('reset').addEventListener('click',()=>{S=fresh();S.who=ME;save();P=freshP();sa
 const sc=$('scene');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 for(let i=0;i<26;i++){const f=document.createElement('span');f.className='flake';const z=2+rnd()*4;f.style.cssText=`left:${rnd()*100}%;width:${z}px;height:${z}px;animation-duration:${6+rnd()*8}s;animation-delay:${-rnd()*12}s`;sc.appendChild(f)}
 
-applyTs();
+applyTs();wxLoad();
 if(SYNC){
   $('reset').hidden=true;$('mapTag').hidden=true;
   $('carHelp').textContent='Det räcker att en i varje bil rapporterar. Knappen skickar telefonens GPS-position. Första gången frågar telefonen om appen får använda platsen – svara Tillåt.';
