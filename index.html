@@ -252,7 +252,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
         <p class="pnote" id="partyNote"></p>
       </div>
       <div class="card"><h2>Resan</h2><p style="margin:0" id="tripInfo"></p>
-        <button type="button" class="chip" id="partyPrev" style="margin-top:10px">Förhandsvisa avresedagen</button></div>
+</div>
       <div class="card"><h2 id="whoH">Vem är du?</h2><div id="who"></div><p class="note" id="myCar">Det du lägger till märks med ditt namn.</p></div>
       <div class="card"><h2>Läget just nu</h2><div class="stats" id="stats"></div></div>
       <div class="card"><h2>Ditt nästa kökspass</h2><div id="myTurn"></div></div>
@@ -553,8 +553,7 @@ let partyPreview=false;
 function party(){
   const t=new Date();const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   const on=k===S.dep||partyPreview;$('party').hidden=!on;const pd=new Date(S.dep+'T12:00');$('partyDay').textContent=['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'][pd.getDay()]+' '+pd.getDate()+' december';
-  $('partyNote').textContent=partyPreview&&k!==S.dep?'Förhandsvisning. Kortet visas automatiskt på Hem på avresedagen.':'Låten öppnas i Spotify. I den riktiga appen spelas den direkt i appen.';
-  $('partyPrev').textContent=partyPreview?'Dölj förhandsvisningen':'Förhandsvisa avresedagen';
+  $('partyNote').textContent='Låten öppnas i Spotify.';
   const fl=document.querySelector('.pflakes');if(on&&!fl.childElementCount){let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<22;i++){const f=document.createElement('span');const z=3+rn()*6;f.style.cssText=`left:${rn()*100}%;width:${z}px;height:${z}px;animation-duration:${5+rn()*6}s;animation-delay:${-rn()*8}s`;fl.appendChild(f)}}
 }
 function hem(){
@@ -955,7 +954,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form.vara');if(
 $('autoFair').addEventListener('click',()=>{let done=0;
   slots().forEach(([l,k])=>{if(crew(S[l][k]).length)return;const pick=S.names.slice().sort((a,b)=>load(a)-load(b)).slice(0,2);(S[l][k]??={}).c=pick;done++});
   save();mat();$('autoMsg').textContent=done?`${done} tomma pass fick två personer var, de som hade minst. Ändra fritt om någon vill byta.`:'Alla pass har redan någon som ansvarar.'});
-$('partyPrev').addEventListener('click',()=>{partyPreview=!partyPreview;party();if(partyPreview)$('party').scrollIntoView({block:'start'})});
+
 $('reset').addEventListener('click',()=>{S=fresh();S.who=ME;save();P=freshP();saveP();inst();$('resetMsg').textContent='Exempeldatan är återställd.'});
 
 const sc=$('scene');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
