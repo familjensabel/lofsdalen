@@ -261,6 +261,8 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
         <a class="pbtn" href="https://open.spotify.com/track/4IxxFoYgZJ7tGoklB6UCOr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Klicka här</a>
         <p class="pnote" id="partyNote"></p>
       </div>
+      <div class="card"><h2>Vårt boende</h2><p style="margin:0"><b>Stugan på Höglandet</b>, Lofsdalen · 9 bäddar, bastu och öppen spis<br>Incheckning lör 19 dec kl 15.00 · utcheckning lör 26 dec kl 09.00</p>
+        <p style="margin:8px 0 0"><a class="link" href="#fjallet" data-fj="Stugan">Mer om stugan</a> · <a class="link" href="https://www.stugknuten.com/sv/stuga/26507" target="_blank" rel="noopener">Stugans sida</a></p></div>
       <div class="card"><h2>Resan</h2><p style="margin:0" id="tripInfo"></p>
 </div>
       <div class="card"><h2 id="whoH">Vem är du?</h2><div id="who"></div><p class="note" id="myCar">Det du lägger till märks med ditt namn.</p></div>
@@ -347,6 +349,43 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
     <section class="view" id="v-fjallet">
       <div class="seg" id="fjSeg" style="margin:0 0 12px"></div>
 
+      <div class="fj" data-fj="Stugan">
+        <div class="card"><h2>Vår stuga på Höglandet</h2>
+          <p style="margin:0 0 10px">Timrad stuga på 126 m² nära Lofsdalens västra backar. Värdar: familjen Olsson.</p>
+          <div class="who" style="margin-bottom:6px"><a class="btn" href="https://www.stugknuten.com/sv/stuga/26507" target="_blank" rel="noopener">Stugans sida</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=H%C3%B6glandet%2C+Lofsdalen" target="_blank" rel="noopener">Hitta dit</a></div>
+          <p class="note" style="margin:0">Exakt adress finns i bokningsbekräftelsen. Kontakt med värden sker via knappen "Kontakta uthyraren" på stugans sida.</p></div>
+        <div class="card"><h2>Tider</h2>
+          <ul class="list">
+            <li><span class="t"><span><b>Incheckning lör 19 dec kl 15.00</b></span><span class="by">Ingen idé att vara framme mycket tidigare – passa på med en längre lunch på vägen.</span></span></li>
+            <li><span class="t"><span><b>Utcheckning lör 26 dec kl 09.00</b></span><span class="by">Tidigare än vanligt (10.00) eftersom vi har köpt städningen.</span></span></li>
+          </ul></div>
+        <div class="card"><h2>Sängar – 9 bäddar</h2>
+          <ul class="list">
+            <li><span class="t"><span>Sovrum 1 – dubbelsäng</span><span class="by">Har också tv med Chromecast</span></span></li>
+            <li><span class="t"><span>Sovrum 2 – dubbelsäng</span></span></li>
+            <li><span class="t"><span>Loftet – 4 sängar</span></span></li>
+            <li><span class="t"><span>Enkelsäng utanför loftrummet</span></span></li>
+          </ul></div>
+        <div class="card"><h2>I stugan</h2>
+          <ul class="list">
+            <li><span class="t"><span>Bastu</span></span></li>
+            <li><span class="t"><span>Öppen spis</span><span class="by">Ved ingår</span></span></li>
+            <li><span class="t"><span>Fullt utrustat kök</span><span class="by">Diskmaskin, kyl, frys och mikro</span></span></li>
+            <li><span class="t"><span>Torkskåp och skidförråd</span></span></li>
+            <li><span class="t"><span>Tvättmaskin</span><span class="by">Vid den lilla toaletten</span></span></li>
+            <li><span class="t"><span>Wifi via 4G</span><span class="by">Tv i vardagsrummet (kanal 1, 2, 4) med Chromecast</span></span></li>
+            <li><span class="t"><span>Laddare för elbil</span><span class="by">Betalas per kWh</span></span></li>
+            <li><span class="t"><span>Grill och utemöbler</span></span></li>
+          </ul></div>
+        <div class="card"><h2>Bra att veta</h2>
+          <ul class="list">
+            <li><span class="t"><span>Ca 300 m till skidspår</span><span class="by">Ansluter till pisten Stora stugsvängen</span></span></li>
+            <li><span class="t"><span>Ca 900 m till längdskidcentrum</span></span></li>
+            <li><span class="t"><span>Inga husdjur, ingen rökning inomhus</span></span></li>
+            <li><span class="t"><span>Lakan och handdukar nämns inte</span><span class="by">Kolla med värden – finns på den gemensamma packlistan</span></span></li>
+          </ul>
+          <p class="note" style="margin:8px 0 0">Uppgifter från stugans sida på Stugknuten.</p></div>
+      </div>
       <div class="fj" data-fj="Idag">
         <div class="card"><h2>Väder i Lofsdalen <span class="tag" id="wxFTag" hidden>exempel</span></h2>
           <p class="note" style="margin:0 0 8px" id="wxFHead"></p>
@@ -460,14 +499,14 @@ const fresh=()=>({});
 // KALKYLARKET: adressen till skriptet. Tom = prototyp med exempeldata som bara sparas i telefonen.
 const API='https://script.google.com/macros/s/AKfycbwbUAovzMfKt--VKE3K2--ETXPkHlMvCkDMwaC4iB_qb89aqJ-O8OaoJD3XitjdQ9Dz/exec';
 const SYNC=!!API;
-const emptyS=()=>({who:'',names:[],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',route:'hudik',meals:{},bf:{},shop:[],pack:[],kids:[],cars:[],stops:[],msgs:[],checks:[],tips:[],pidro:[],pidroHall:[]});
+const emptyS=()=>({who:'',names:[],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',route:'hudik',migr:[],meals:{},bf:{},shop:[],pack:[],kids:[],cars:[],stops:[],msgs:[],checks:[],tips:[],pidro:[],pidroHall:[]});
 const CKEY='sabel-lofsdalen-moln',QKEY='sabel-lofsdalen-ko',KODKEY='sabel-lofsdalen-kod';
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S;
 if(SYNC){S=Object.assign(emptyS(),lsGet(CKEY,{}))}
 else{S=lsGet(KEY,null)||fresh();if(!Array.isArray(S.pidro))S.pidro=fresh().pidro;if(!Array.isArray(S.pidroHall))S.pidroHall=[]}
-const CFGK=['names','dep','ret','depT','retT','route'],MAPS=['meals','bf'];
+const CFGK=['names','dep','ret','depT','retT','route','migr'],MAPS=['meals','bf'];
 const ARR={shop:-1,pack:-1,kids:-1,tips:-1,checks:-1,stops:1,msgs:1,pidro:1,pidroHall:1};
 let SNAP=new Map(lsGet(CKEY+'-snap',[])),Q=lsGet(QKEY,{}),SINCE=lsGet(CKEY+'-since',0),KOD=lsGet(KODKEY,''),loaded=SYNC&&S.names.length>0,lastOk=0,online=true;
 function ser(){const m=new Map();
@@ -515,9 +554,14 @@ async function pull(full){
     try{applyRow(x.c,x.i,j==null?null:JSON.parse(j))}catch(e){return}
     if(j==null)SNAP.delete(k);else SNAP.set(k,j);ch=true});
   Object.entries(Q).forEach(([k,o])=>{if(full){applyRow(o.col,o.id,o.del?null:JSON.parse(o.json));if(o.del)SNAP.delete(k);else SNAP.set(k,o.json)}});
-  S.who=ME;SINCE=r.nu;online=true;lastOk=Date.now();const first=!loaded;loaded=true;cache();syncNote();
+  S.who=ME;SINCE=r.nu;online=true;lastOk=Date.now();const first=!loaded;loaded=true;cache();if(S.names.length)migrate();syncNote();
   if(first){gate(false);show()}else if(ch)refresh();
   flush();return true}
+function migrate(){
+  if(!Array.isArray(S.migr))S.migr=[];if(S.migr.includes('stuga1'))return;
+  if(!S.retT)S.retT='09:00';S.pack??=[];
+  [['stuga-lakan','Lakan och handdukar – kolla med värden om det ingår'],['stuga-ladd','Laddkabel till elbilen (stugan har laddare, betalas per kWh)']].forEach(([id,t])=>{if(!S.pack.some(x=>x.id===id))S.pack.unshift({id,g:1,t,w:'',x:false,_t:Date.now()})});
+  S.migr.push('stuga1');save()}
 function syncNote(){const el=document.getElementById('syncNote');if(!el||!SYNC)return;const n=Object.keys(Q).length;
   const t=lastOk?new Date(lastOk).toTimeString().slice(0,5):'';
   el.textContent=online&&!n?(t?`Synkat med familjen kl ${t}.`:'Ansluter till familjens kalkylark…'):(online?`Skickar ${n} ändring${n===1?'':'ar'}…`:`Ingen kontakt med kalkylarket just nu. ${n?`${n} ändring${n===1?'':'ar'} skickas`:'Ändringar skickas'} när du har täckning igen.`);
@@ -758,7 +802,7 @@ const EV_CHECKED='4 december 2026';
 const EVENTS=[{t:'Liftarna öppnar för säsongen',when:'fre 11 dec.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Uppvallens fäbod – julmys',when:'tis 22–ons 23 dec och lör 26 dec kl 12–15. Fika, kolbulle och prylbod. Bastu med bäckbad förbokas.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Skidåkning med Loffe',when:'tis 22 dec kl 13.30 i Snölandet.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Julbord på Restaurang Hovärken',when:'tis 22 dec kl 17–21, 795 kr/person. Förbokas via howerken.se (dubbelkolla att 22 dec finns vid bokning).',u:'https://www.lofsdalen.com/sv/julbord-restaurang-howerken'},{t:'Loffes skattjakt',when:'ons 23 dec från kl 13.30. Förbokning kan krävas – sidan anger olika.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Fackeltåg i skidbacken',when:'ons 23 dec kl 16.00.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Kvällsskidåkning',when:'ons 23 dec kl 17.00–20.00.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Julbord på Restaurang Hovärken',when:'ons 23 dec kl 17–21, 795 kr/person. Barn 0–2 år gratis, 3–7 år 195 kr, 8–14 år 295 kr. Förbokas via howerken.se.',u:'https://www.lofsdalen.com/sv/julbord-restaurang-howerken'},{t:'Julpyssel med skidlärarna',when:'julafton 24 dec kl 10.30 i Snöleken. Förbokas.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Träffa tomten',when:'julafton 24 dec kl 11.30 i Snölandet.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Julbord på Hovärken på julafton',when:'24 dec kl 14.00 eller 18.00, 795 kr/person (barnpriser som ovan). Förbokas via howerken.se.',u:'https://www.lofsdalen.com/sv/julbord-restaurang-howerken'},{t:'Så bokar ni julbord på Hovärken',when:'Via howerken.se skickar man en förfrågan som restaurangen måste bekräfta innan bordet är bokat. Telefon 0680-77 54 54, bokningar@howerken.se.',u:'https://howerken.se'},{t:'Julbord på Lofsdalens Fjällhotell på julafton',when:'24 dec ca kl 14.00 – sittningen ca kl 18.00 är FULLBOKAD. 845 kr/person, barn 3–7 år 195 kr, 8–14 år 295 kr. Förbokas.',u:'https://lofsdalensfjallhotell.se/julbord'},{t:'Juldagen',when:'25 dec – sidan anger två olika program: marschallvandring upp till Hjärtat kl 15–17, eller Loffecupen, Pricka din tid och afterski. Dubbelkolla på plats.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Loffecupen',when:'annandag jul 26 dec kl 10.30 i Snölandet (vår hemresedag).',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Pricka din tid',when:'annandag jul 26 dec kl 13.00 i Loffebacken.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'},{t:'Loffes afterski',when:'annandag jul 26 dec kl 16.00 inomhus i Snöleken. Förbokas.',u:'https://www.lofsdalen.com/sv/fira-jul-och-nyar-i-fjallen'}];
 // SLUT HÄNDELSER
 let fjF='Idag';
-const FJT=['Idag','Händelser','Mat','Aktiviteter','Var är alla'];
+const FJT=['Stugan','Idag','Händelser','Mat','Aktiviteter','Var är alla'];
 const SKILINKS=[['Öppna liftar och nedfarter','Lofsdalens status- och webbkamerasida','https://www.lofsdalen.com/en/piste-weather-webcams'],['Snödjup','Snörapporten, mäts vid Lången Express','https://www.snorapporten.se/anlaggningar/29'],['Längdspår och skoterleder idag','Lofsdalsspår, dagens status','https://www.lofsdalsspar.se/dagens-status/'],['När spåren senast preparerades','Karta på längdspår.se','https://xn--lngdspr-5wao.se/'],['Pistkarta','Lofsdalens backar och liftar','https://www.lofsdalen.com/en/piste-map']];
 const SKIFACTS=[['Liftar på julafton','Kl 09–14'],['Kvällsskidåkning','Tisdagar under jul- och nyårsveckan, kl 09–20 nonstop i Lången, Toppen och Loffebacken'],['Vanliga öppettider','Kl 09–16 i Lången Express, Toppen Express, Loffeliften och Snölandet'],['Fakta','9 liftar, 25 nedfarter, 122 km längdspår, 150 km skoterleder']];
 const EVOLD=[['Julbord på Restaurang Hovärken','Julafton i två sittningar, kl 14 och kl 18. Förbokas.'],['Träffa tomten i Snölandet','Julafton förmiddag'],['Fackeltåg i skidbacken','Dagarna före jul, ca kl 16'],['Loffes skattjakt och skidåkning med Loffe','För barnen i Snölandet, förbokas'],['Loffecupen och Pricka din tid','Juldagen och annandagen'],['Marschallvandring upp till Hjärtat','Juldagen kl 15–17'],['Loffes afterski inomhus','I Snöleken, förbokas']];
@@ -896,6 +940,7 @@ function show(){
 }
 const rerender=()=>{let k=location.hash.slice(1);(R[k]||hem)()};
 
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-fj]');if(a){fjF=a.dataset.fj;if(location.hash==='#fjallet')fjallet()}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.pick){const[l,k,n]=d.pick.split('|');const m=(S[l][k]??={});let c=crew(m).slice();
@@ -979,6 +1024,7 @@ const sc=$('scene');let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/214748
 for(let i=0;i<26;i++){const f=document.createElement('span');f.className='flake';const z=2+rnd()*4;f.style.cssText=`left:${rnd()*100}%;width:${z}px;height:${z}px;animation-duration:${6+rnd()*8}s;animation-delay:${-rnd()*12}s`;sc.appendChild(f)}
 
 applyTs();wxLoad();
+if(!SYNC)migrate();
 if(SYNC){
   $('reset').hidden=true;$('mapTag').hidden=true;
   $('carHelp').textContent='Det räcker att en i varje bil rapporterar. Knappen skickar telefonens GPS-position. Första gången frågar telefonen om appen får använda platsen – svara Tillåt.';
