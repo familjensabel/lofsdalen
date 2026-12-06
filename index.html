@@ -178,6 +178,7 @@ main.ts1{zoom:1.15}main.ts2{zoom:1.3}
 .gbox input{min-height:52px;border-radius:12px;border:0;padding:8px 14px;font:700 20px Nunito,sans-serif;text-align:center}
 .gbox .btn{min-height:52px;font-size:18px}
 #gateMsg{color:var(--gold);font-weight:800;min-height:1.5em}
+.pill .px{border:0;background:none;color:inherit;font:800 18px/1 Nunito,sans-serif;padding:0 2px 0 8px;margin:-4px 0;min-height:28px;cursor:pointer;opacity:.7}
 nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
 .set{display:grid;gap:10px}
 .set label{display:grid;gap:4px;font-weight:700;font-size:14px}
@@ -583,10 +584,10 @@ function hem(){
 }
 function mat(){
   const opt=c=>`<option value="">Vem ansvarar?</option>${resp().map(p=>`<option${p===c?' selected':''}>${esc(p)}</option>`).join('')}`;
-  const row=(l,k,lbl)=>{const m=S[l][k]||{};const c=crew(m);const its=S.shop.filter(i=>i.f===l+':'+k);return `<div class="meal"><span class="ml">${lbl}</span><div class="crew${c.length?'':' empty'}">${['Alla',...S.names].map(n=>`<button type="button" class="mini${c.includes(n)?' on':''}" data-pick="${l}|${k}|${esc(n)}">${esc(n)}</button>`).join('')}</div><input data-what="${l}:${k}" value="${esc(m.d)}" placeholder="Vad serveras?"><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}</span>`).join('')}<form class="vara" data-vara="${l}:${k}"><input placeholder="Lägg till vara" aria-label="Lägg till vara" autocomplete="off"><button class="btn alt">+</button></form></div></div>`};
+  const row=(l,k,lbl)=>{const m=S[l][k]||{};const c=crew(m);const its=S.shop.filter(i=>i.f===l+':'+k);return `<div class="meal"><span class="ml">${lbl}</span><div class="crew${c.length?'':' empty'}">${['Alla',...S.names].map(n=>`<button type="button" class="mini${c.includes(n)?' on':''}" data-pick="${l}|${k}|${esc(n)}">${esc(n)}</button>`).join('')}</div><input data-what="${l}:${k}" value="${esc(m.d)}" placeholder="Vad serveras?"><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}<button type="button" class="px" data-del="shop:${i.id}" aria-label="Ta bort ${esc(i.t)}">×</button></span>`).join('')}<form class="vara" data-vara="${l}:${k}"><input placeholder="Lägg till vara" aria-label="Lägg till vara" autocomplete="off"><button class="btn alt">+</button></form></div></div>`};
   const ds=days();
   $('days').innerHTML=[...ds,S.ret].map(k=>{const f=fmt(k);return `<div class="day"><div class="date">${f.n}<small>${f.w}${k.endsWith('12-24')?' · julafton':''}${k===S.dep?' · avresa':''}${k===S.ret?' · hemresa':''}</small></div><div>${k!==S.dep?row('bf',k,'Frukost'):''}${ds.includes(k)?row('meals',k,'Middag'):''}${PROG.filter(e=>e.d===k).map(e=>`<p class="matchnote">⚽ <b>${esc(e.what)}</b> kl ${esc(e.t.replace(':','.'))}–${esc(e.slut.replace('ca ',''))}. ${esc(e.meal)}</p>`).join('')}</div></div>`}).join('');
-  $('gen').innerHTML=GEN.map(([v,n])=>{const its=S.shop.filter(i=>i.f===v);return `<div class="meal gen"><span class="ml">${n}</span><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}</span>`).join('')}<form class="vara" data-vara="${v}"><input placeholder="Lägg till vara" aria-label="Lägg till vara till ${n}" autocomplete="off"><button class="btn alt">+</button></form></div></div>`}).join('');
+  $('gen').innerHTML=GEN.map(([v,n])=>{const its=S.shop.filter(i=>i.f===v);return `<div class="meal gen"><span class="ml">${n}</span><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}<button type="button" class="px" data-del="shop:${i.id}" aria-label="Ta bort ${esc(i.t)}">×</button></span>`).join('')}<form class="vara" data-vara="${v}"><input placeholder="Lägg till vara" aria-label="Lägg till vara till ${n}" autocomplete="off"><button class="btn alt">+</button></form></div></div>`}).join('');
   const cnt=S.names.map(n=>[n,load(n)]);
   const mx=Math.max(1,...cnt.map(x=>x[1]));
   $('fair').innerHTML=cnt.map(([F,n])=>`<div class="bar"><span>${esc(F)}</span><span class="bt"><span style="width:${100*n/mx}%"></span></span><b>${n}</b></div>`).join('');
