@@ -83,6 +83,9 @@ select.empty{border-color:var(--red);color:var(--red)}
 .crew.empty{border-color:var(--red)}
 .mini{min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
 .mini.on{background:var(--pine2);border-color:var(--pine2);color:#fff}
+b.qty{font-weight:800;color:var(--pine2);margin-left:4px}
+.shoprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtyin{margin-top:6px;min-height:38px;width:110px;font:600 15px Nunito,sans-serif;padding:4px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 select.buy{margin-top:6px;min-height:38px;font-size:15px;padding:4px 10px;max-width:100%}
 .mi{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pill{font-size:15px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pine2) 14%,transparent)}
@@ -279,7 +282,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
       <div class="card"><h2>Inköpslista</h2>
         <div class="seg" id="shopSeg"></div>
         <ul class="list" id="shop"></ul>
-        <form class="add" id="shopForm"><input id="shopIn" placeholder="Lägg till vara, t.ex. glögg" autocomplete="off"><select id="shopCat" aria-label="Kategori"><option>Mat</option><option>Dryck</option><option>Jul</option><option>Övrigt</option></select><select id="shopBuy" aria-label="Köps av"></select><select id="shopFor" aria-label="Till kökspass"></select><button class="btn">Lägg till</button></form>
+        <form class="add" id="shopForm"><input id="shopIn" placeholder="Lägg till vara, t.ex. glögg" autocomplete="off"><input id="shopQty" placeholder="Antal, t.ex. 2 kg" autocomplete="off" aria-label="Antal" style="flex:0 1 150px"><select id="shopCat" aria-label="Kategori"><option>Mat</option><option>Dryck</option><option>Jul</option><option>Övrigt</option></select><select id="shopBuy" aria-label="Köps av"></select><select id="shopFor" aria-label="Till kökspass"></select><button class="btn">Lägg till</button></form>
       </div>
     </section>
 
@@ -584,10 +587,10 @@ function hem(){
 }
 function mat(){
   const opt=c=>`<option value="">Vem ansvarar?</option>${resp().map(p=>`<option${p===c?' selected':''}>${esc(p)}</option>`).join('')}`;
-  const row=(l,k,lbl)=>{const m=S[l][k]||{};const c=crew(m);const its=S.shop.filter(i=>i.f===l+':'+k);return `<div class="meal"><span class="ml">${lbl}</span><div class="crew${c.length?'':' empty'}">${['Alla',...S.names].map(n=>`<button type="button" class="mini${c.includes(n)?' on':''}" data-pick="${l}|${k}|${esc(n)}">${esc(n)}</button>`).join('')}</div><input data-what="${l}:${k}" value="${esc(m.d)}" placeholder="Vad serveras?"><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}<button type="button" class="px" data-del="shop:${i.id}" aria-label="Ta bort ${esc(i.t)}">×</button></span>`).join('')}<form class="vara" data-vara="${l}:${k}"><input placeholder="Lägg till vara" aria-label="Lägg till vara" autocomplete="off"><button class="btn alt">+</button></form></div></div>`};
+  const row=(l,k,lbl)=>{const m=S[l][k]||{};const c=crew(m);const its=S.shop.filter(i=>i.f===l+':'+k);return `<div class="meal"><span class="ml">${lbl}</span><div class="crew${c.length?'':' empty'}">${['Alla',...S.names].map(n=>`<button type="button" class="mini${c.includes(n)?' on':''}" data-pick="${l}|${k}|${esc(n)}">${esc(n)}</button>`).join('')}</div><input data-what="${l}:${k}" value="${esc(m.d)}" placeholder="Vad serveras?"><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.q?' ('+esc(i.q)+')':''}${i.buy?'':' · köpare saknas'}<button type="button" class="px" data-del="shop:${i.id}" aria-label="Ta bort ${esc(i.t)}">×</button></span>`).join('')}<form class="vara" data-vara="${l}:${k}"><input placeholder="Lägg till vara" aria-label="Lägg till vara" autocomplete="off"><button class="btn alt">+</button></form></div></div>`};
   const ds=days();
   $('days').innerHTML=[...ds,S.ret].map(k=>{const f=fmt(k);return `<div class="day"><div class="date">${f.n}<small>${f.w}${k.endsWith('12-24')?' · julafton':''}${k===S.dep?' · avresa':''}${k===S.ret?' · hemresa':''}</small></div><div>${k!==S.dep?row('bf',k,'Frukost'):''}${ds.includes(k)?row('meals',k,'Middag'):''}${PROG.filter(e=>e.d===k).map(e=>`<p class="matchnote">⚽ <b>${esc(e.what)}</b> kl ${esc(e.t.replace(':','.'))}–${esc(e.slut.replace('ca ',''))}. ${esc(e.meal)}</p>`).join('')}</div></div>`}).join('');
-  $('gen').innerHTML=GEN.map(([v,n])=>{const its=S.shop.filter(i=>i.f===v);return `<div class="meal gen"><span class="ml">${n}</span><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.buy?'':' · köpare saknas'}<button type="button" class="px" data-del="shop:${i.id}" aria-label="Ta bort ${esc(i.t)}">×</button></span>`).join('')}<form class="vara" data-vara="${v}"><input placeholder="Lägg till vara" aria-label="Lägg till vara till ${n}" autocomplete="off"><button class="btn alt">+</button></form></div></div>`}).join('');
+  $('gen').innerHTML=GEN.map(([v,n])=>{const its=S.shop.filter(i=>i.f===v);return `<div class="meal gen"><span class="ml">${n}</span><div class="mi">${its.map(i=>`<span class="pill${i.x?' ok':''}">${esc(i.t)}${i.q?' ('+esc(i.q)+')':''}${i.buy?'':' · köpare saknas'}<button type="button" class="px" data-del="shop:${i.id}" aria-label="Ta bort ${esc(i.t)}">×</button></span>`).join('')}<form class="vara" data-vara="${v}"><input placeholder="Lägg till vara" aria-label="Lägg till vara till ${n}" autocomplete="off"><button class="btn alt">+</button></form></div></div>`}).join('');
   const cnt=S.names.map(n=>[n,load(n)]);
   const mx=Math.max(1,...cnt.map(x=>x[1]));
   $('fair').innerHTML=cnt.map(([F,n])=>`<div class="bar"><span>${esc(F)}</span><span class="bt"><span style="width:${100*n/mx}%"></span></span><b>${n}</b></div>`).join('');
@@ -599,7 +602,7 @@ function handla(){
   $('shopBuy').innerHTML=buyOpts('');
   $('shopFor').innerHTML='<option value="">Till måltid (valfritt)</option>'+GEN.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+slots().map(([l,k])=>`<option value="${l}:${k}">${esc(slotName(l+':'+k))}</option>`).join('');
   const it=S.shop.filter(i=>shopF==='Alla'||(shopF==='Kvar'&&!i.x)||(shopF==='Köpt'&&i.x)||(shopF==='Mitt att köpa'&&!i.x&&isMine(i.buy)));
-  $('shop').innerHTML=it.length?it.map(i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="shop:${i.id}" aria-label="Bocka av">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}</span><span class="by">${esc(i.c)} · lagt till av ${esc(i.by)}${i.f?' · '+esc(slotName(i.f)):''}</span><select class="buy${i.buy?'':' empty'}" data-buy="${i.id}" aria-label="Köps av">${buyOpts(i.buy)}</select></span><button class="x" data-del="shop:${i.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li><span class="t note">Inget här. Snyggt jobbat!</span></li>';
+  $('shop').innerHTML=it.length?it.map(i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="shop:${i.id}" aria-label="Bocka av">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}${i.q?` <b class="qty">${esc(i.q)}</b>`:''}</span><span class="by">${esc(i.c)} · lagt till av ${esc(i.by)}${i.f?' · '+esc(slotName(i.f)):''}</span><span class="shoprow"><select class="buy${i.buy?'':' empty'}" data-buy="${i.id}" aria-label="Köps av">${buyOpts(i.buy)}</select><input class="qtyin" data-qty="${i.id}" value="${esc(i.q||'')}" placeholder="Antal" aria-label="Antal" autocomplete="off"></span></span><button class="x" data-del="shop:${i.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li><span class="t note">Inget här. Snyggt jobbat!</span></li>';
   const left=S.shop.filter(i=>!i.x);
   const cnt=fam().map(F=>[F,left.filter(i=>famKey(i.buy)===F).length]);const none=left.filter(i=>!i.buy).length;const mx=Math.max(1,none,...cnt.map(x=>x[1]));
   $('buyFair').innerHTML=cnt.map(([F,n])=>`<div class="bar"><span>${esc(F)}</span><span class="bt"><span style="width:${100*n/mx}%"></span></span><b>${n}</b></div>`).join('')+(none?`<div class="bar" style="color:var(--red)"><span>Ingen köpare än</span><span class="bt"><span style="width:${100*none/mx}%"></span></span><b>${none}</b></div>`:'');
@@ -912,6 +915,7 @@ document.addEventListener('change',e=>{
   if(d.kw){const i=S.kids.find(x=>x.id===d.kw);if(i){i.w=t.value;save();packa()}}
   else if(d.pw){const i=S.pack.find(x=>x.id===d.pw);if(i){i.w=t.value;save();packa()}}
   else if(d.buy){const i=S.shop.find(x=>x.id===d.buy);if(i){i.buy=t.value;save();handla()}}
+  else if(d.qty){const i=S.shop.find(x=>x.id===d.qty);if(i){i.q=t.value.trim();save();handla()}}
   else if(d.what){const[l,k]=d.what.split(':');(S[l][k]??={}).d=t.value.trim();save()}
   else if(d.resp){const[l,k]=d.resp.split(':');(S[l][k]??={}).c=t.value;save();mat()}
   else if(d.name!==undefined){const old=S.names[d.name];const v=t.value.trim()||old;S.names[d.name]=v;if(S.who===old)S.who=v;if(ME===old)setMe(v);S.cars.forEach(c=>c.m=c.m.map(x=>x===old?v:x));['meals','bf'].forEach(l=>Object.values(S[l]).forEach(m=>{if(Array.isArray(m.c))m.c=m.c.map(x=>x===old?v:x)}));save()}
@@ -932,7 +936,7 @@ $('pCancel').addEventListener('click',()=>{pEdit=null;$('pSA').value='';$('pSB')
 $('champPrev').addEventListener('click',()=>{champPreview=!champPreview;pidro();if(champPreview)window.scrollTo(0,0)});
 $('champCrown').addEventListener('click',()=>{const L=leadInfo();if(!L||L.tie||S.pidroHall.some(h=>h.y===2026))return;S.pidroHall.push({id:uid(),y:2026,t:L.top.n,r:`${vinst(L.top.v)} av ${L.top.sp} matcher, ${sgn(L.top.diff)} i poängskillnad`});save();pidro()});
 
-onAdd('shopForm',()=>{const v=$('shopIn').value.trim();if(!v)return;S.shop.unshift({id:uid(),t:v,c:$('shopCat').value,by:S.who,buy:$('shopBuy').value,f:$('shopFor').value,x:false});$('shopIn').value='';if(shopF==='Köpt')shopF='Kvar';save();handla()});
+onAdd('shopForm',()=>{const v=$('shopIn').value.trim();if(!v)return;S.shop.unshift({id:uid(),t:v,q:$('shopQty').value.trim(),c:$('shopCat').value,by:S.who,buy:$('shopBuy').value,f:$('shopFor').value,x:false});$('shopIn').value='';$('shopQty').value='';if(shopF==='Köpt')shopF='Kvar';save();handla()});
 onAdd('packForm',()=>{const v=$('packIn').value.trim();if(!v)return;if(packF==='Gemensamt'){S.pack.unshift({id:uid(),g:1,t:v,w:$('packWho').value,x:false});save()}else if(packF==='Barnen'){S.kids.unshift({id:uid(),t:v,w:$('packWho').value,x:false});save()}else{myPriv().unshift({id:uid(),t:v,x:false});saveP()}$('packIn').value='';packa()});
 $('packSugg').textContent='Lägg till förslag för en fjällvecka';
 $('packSugg').addEventListener('click',()=>{if(packF==='Barnen'){const h=new Set(S.kids.map(i=>i.t.toLowerCase()));const add=KSUGG.filter(t=>!h.has(t.toLowerCase()));add.forEach(t=>S.kids.push({id:uid(),t,w:'',x:false}));save();packa();$('packMsg').textContent=add.length?`${add.length} förslag lades till. Ta bort det ni inte behöver.`:'Alla förslag finns redan.';return}
