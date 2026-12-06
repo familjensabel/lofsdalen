@@ -83,6 +83,12 @@ select.empty{border-color:var(--red);color:var(--red)}
 .crew.empty{border-color:var(--red)}
 .mini{min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
 .mini.on{background:var(--pine2);border-color:var(--pine2);color:#fff}
+.gsubs{display:grid;gap:6px;margin-top:8px}
+.gsub{display:flex;align-items:center;gap:8px;padding:4px 0 4px 10px;border-left:3px solid var(--line)}
+.gsub>span{flex:1;font-size:15px}
+.gsub .qtyin{margin-top:0;width:96px}
+.gsub .x{min-height:36px}
+.gsub.ok>span{text-decoration:line-through;opacity:.6}
 b.qty{font-weight:800;color:var(--pine2);margin-left:4px}
 .shoprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .qtyin{margin-top:6px;min-height:38px;width:110px;font:600 15px Nunito,sans-serif;padding:4px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -602,7 +608,12 @@ function handla(){
   $('shopBuy').innerHTML=buyOpts('');
   $('shopFor').innerHTML='<option value="">Till måltid (valfritt)</option>'+GEN.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+slots().map(([l,k])=>`<option value="${l}:${k}">${esc(slotName(l+':'+k))}</option>`).join('');
   const it=S.shop.filter(i=>shopF==='Alla'||(shopF==='Kvar'&&!i.x)||(shopF==='Köpt'&&i.x)||(shopF==='Mitt att köpa'&&!i.x&&isMine(i.buy)));
-  $('shop').innerHTML=it.length?it.map(i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="shop:${i.id}" aria-label="Bocka av">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}${i.q?` <b class="qty">${esc(i.q)}</b>`:''}</span><span class="by">${esc(i.c)} · lagt till av ${esc(i.by)}${i.f?' · '+esc(slotName(i.f)):''}</span><span class="shoprow"><select class="buy${i.buy?'':' empty'}" data-buy="${i.id}" aria-label="Köps av">${buyOpts(i.buy)}</select><input class="qtyin" data-qty="${i.id}" value="${esc(i.q||'')}" placeholder="Antal" aria-label="Antal" autocomplete="off"></span></span><button class="x" data-del="shop:${i.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li><span class="t note">Inget här. Snyggt jobbat!</span></li>';
+  const one=i=>`<li class="${i.x?'done':''}"><button class="tick" data-tog="shop:${i.id}" aria-label="Bocka av">${i.x?'✓':''}</button><span class="t"><span>${esc(i.t)}${i.q?` <b class="qty">${esc(i.q)}</b>`:''}</span><span class="by">${esc(i.c)} · lagt till av ${esc(i.by)}${i.f?' · '+esc(slotName(i.f)):''}</span><span class="shoprow"><select class="buy${i.buy?'':' empty'}" data-buy="${i.id}" aria-label="Köps av">${buyOpts(i.buy)}</select><input class="qtyin" data-qty="${i.id}" value="${esc(i.q||'')}" placeholder="Antal" aria-label="Antal" autocomplete="off"></span></span><button class="x" data-del="shop:${i.id}" aria-label="Ta bort">×</button></li>`;
+  const grp=[],gm={};it.forEach(i=>{const k=i.t.trim().toLowerCase();if(gm[k])gm[k].push(i);else{gm[k]=[i];grp.push(gm[k])}});
+  const many=g=>{const ids=g.map(i=>i.id).join(',');const allX=g.every(i=>i.x);const b0=g[0].buy;const same=g.every(i=>i.buy===b0);const who=[...new Set(g.map(i=>i.by))].join(', ');
+    return `<li class="${allX?'done':''}"><button class="tick" data-gtog="${ids}" aria-label="Bocka av alla">${allX?'✓':''}</button><span class="t"><span>${esc(g[0].t)} <span class="tag">${g.length} måltider</span></span><span class="by">${esc(g[0].c)} · lagt till av ${esc(who)}${same?'':' · olika köpare'}</span><select class="buy${same&&b0?'':' empty'}" data-gbuy="${ids}" aria-label="Köps av för alla">${buyOpts(same?b0:'')}</select>
+      <span class="gsubs">${g.map(i=>`<span class="gsub${i.x?' ok':''}"><span>${esc(i.f?slotName(i.f):'Ingen måltid')}</span><input class="qtyin" data-qty="${i.id}" value="${esc(i.q||'')}" placeholder="Antal" aria-label="Antal"><button type="button" class="x" data-del="shop:${i.id}" aria-label="Ta bort från ${esc(i.f?slotName(i.f):'listan')}">×</button></span>`).join('')}</span></span></li>`};
+  $('shop').innerHTML=it.length?grp.map(g=>g.length>1?many(g):one(g[0])).join(''):'<li><span class="t note">Inget här. Snyggt jobbat!</span></li>';
   const left=S.shop.filter(i=>!i.x);
   const cnt=fam().map(F=>[F,left.filter(i=>famKey(i.buy)===F).length]);const none=left.filter(i=>!i.buy).length;const mx=Math.max(1,none,...cnt.map(x=>x[1]));
   $('buyFair').innerHTML=cnt.map(([F,n])=>`<div class="bar"><span>${esc(F)}</span><span class="bt"><span style="width:${100*n/mx}%"></span></span><b>${n}</b></div>`).join('')+(none?`<div class="bar" style="color:var(--red)"><span>Ingen köpare än</span><span class="bt"><span style="width:${100*none/mx}%"></span></span><b>${none}</b></div>`:'');
@@ -907,6 +918,7 @@ document.addEventListener('click',e=>{
   else if(d.pl){S.checks=[{who:S.who,p:d.pl,at:now()},...S.checks.filter(c=>c.who!==S.who)];save();fjallet()}
   else if(d.tog&&d.tog.startsWith('priv:')){const i=myPriv().find(x=>x.id===d.tog.slice(5));if(i){i.x=!i.x;saveP();packa()}}
   else if(d.del&&d.del.startsWith('priv:')){P=P.filter(x=>x.id!==d.del.slice(5));saveP();packa()}
+  else if(d.gtog){const g=S.shop.filter(x=>d.gtog.split(',').includes(x.id));const v=!g.every(x=>x.x);g.forEach(x=>x.x=v);save();rerender()}
   else if(d.tog){const[l,id]=d.tog.split(':');const i=S[l].find(x=>x.id===id);if(i){i.x=!i.x;save();rerender()}}
   else if(d.del){const[l,id]=d.del.split(':');S[l]=S[l].filter(x=>x.id!==id);save();rerender()}
 });
@@ -915,6 +927,7 @@ document.addEventListener('change',e=>{
   if(d.kw){const i=S.kids.find(x=>x.id===d.kw);if(i){i.w=t.value;save();packa()}}
   else if(d.pw){const i=S.pack.find(x=>x.id===d.pw);if(i){i.w=t.value;save();packa()}}
   else if(d.buy){const i=S.shop.find(x=>x.id===d.buy);if(i){i.buy=t.value;save();handla()}}
+  else if(d.gbuy){S.shop.filter(x=>d.gbuy.split(',').includes(x.id)).forEach(x=>x.buy=t.value);save();handla()}
   else if(d.qty){const i=S.shop.find(x=>x.id===d.qty);if(i){i.q=t.value.trim();save();handla()}}
   else if(d.what){const[l,k]=d.what.split(':');(S[l][k]??={}).d=t.value.trim();save()}
   else if(d.resp){const[l,k]=d.resp.split(':');(S[l][k]??={}).c=t.value;save();mat()}
