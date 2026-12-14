@@ -135,6 +135,7 @@ ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin:4px 0}
 .sga{display:flex;gap:10px;align-items:center;flex:none}
 details.own{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 details.own summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ph{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:10px;margin:6px 0 10px}
 .stopm{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:7px;background:var(--gold);color:#10231d;font-weight:800;border:1.5px solid var(--ink)}
 .cm0,.b0{fill:#b3202c;background:#b3202c}.cm1,.b1{fill:#1c5a45;background:#1c5a45}.cm2,.b2{fill:#c98a00;background:#c98a00}
 .badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;margin-right:6px}
@@ -264,7 +265,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
         <a class="pbtn" href="https://open.spotify.com/track/4IxxFoYgZJ7tGoklB6UCOr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Klicka här</a>
         <p class="pnote" id="partyNote"></p>
       </div>
-      <div class="card"><h2>Vårt boende</h2><p style="margin:0"><b>Stugan på Höglandet</b> · Harrvägen 4, Lofsdalen<br>9 bäddar, bastu och öppen spis<br>Incheckning lör 19 dec kl 15.00 · utcheckning lör 26 dec kl 09.00</p>
+      <div class="card"><h2>Vårt boende</h2><p style="margin:0"><b>Stugan på Höglandet</b> · Harrvägen 4, Lofsdalen<br>9 bäddar, bastu och öppen spis<br>Incheckning lör 19 dec kl 16.00 · utcheckning lör 26 dec kl 09.00</p>
         <p style="margin:8px 0 0"><a class="link" href="#fjallet" data-fj="Stugan">Mer om stugan</a> · <a class="link" href="https://www.stugknuten.com/sv/stuga/26507" target="_blank" rel="noopener">Stugans sida</a></p></div>
       <div class="card"><h2>Resan</h2><p style="margin:0" id="tripInfo"></p>
 </div>
@@ -367,10 +368,68 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
           <p style="margin:0 0 10px">Timrad stuga på 126 m² nära Lofsdalens västra backar. Värdar: familjen Olsson.</p>
           <div class="who" style="margin-bottom:6px"><a class="btn" href="https://www.stugknuten.com/sv/stuga/26507" target="_blank" rel="noopener">Stugans sida</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Harrv%C3%A4gen+4%2C+Lofsdalen" target="_blank" rel="noopener">Hitta dit</a></div>
           <p style="margin:0 0 6px"><b>Adress:</b> Harrvägen 4, Höglandet, Lofsdalen</p><p class="note" style="margin:0">Kontakt med värden sker via knappen "Kontakta uthyraren" på stugans sida.</p></div>
+        <div class="card"><h2>Från stugvärdarna</h2>
+          <p class="note" style="margin:0 0 4px">Praktisk info från värdarnas välkomstbrev. Tryck på en rubrik för att läsa.</p>
+          <details class="own"><summary>Hitta dit sista biten</summary>
+            <p>Harrvägen är svår att hitta i GPS – sök på <b>Höglandet Harrvägen 4</b>.</p>
+            <p>1. Kör genom Lofsdalen med ICA på höger sida. Efter ytterligare ca 400 m: sväng <b>höger</b> vid skyltarna mot Höglandet.</p>
+            <img class="ph" src="stuga/vag1-skyltar.jpg" alt="Skyltar mot Hovärken, Höglandet, Spårcentral" loading="lazy">
+            <p>2. Kör ca 3 km uppför tills skylten mot Höglandet – sväng <b>höger</b>.</p>
+            <img class="ph" src="stuga/vag2-hoglandet.jpg" alt="Skylt Höglandet" loading="lazy">
+            <p>3. Kör rakt ner ca 600 m till en Y-korsning – sväng <b>höger</b>. Där syns gatuskylten Harrvägen, åt höger igen.</p>
+            <img class="ph" src="stuga/vag3-harrvagen.jpg" alt="Y-korsningen mot Harrvägen" loading="lazy">
+            <p>4. Första huset på höger sida är Harrvägen 4. Välkomna!</p>
+            <img class="ph" src="stuga/vag4-stugan.jpg" alt="Stugan på Harrvägen 4" loading="lazy">
+          </details>
+          <details class="own"><summary>Dörr, nycklar och lås</summary>
+            <p>Dörren har kodlås. <b>Koden står inte här</b> eftersom appen är öppen på nätet – Stefan skickar den i familjechatten.</p>
+            <p>Lås upp: tryck * kod * och vänta några sekunder. Lås: tryck *. Inför natten låser man inifrån med vredet.</p>
+            <img class="ph" src="stuga/las.jpg" alt="Kodlåset" loading="lazy" style="max-width:90px">
+            <img class="ph" src="stuga/vred.jpg" alt="Vredet på insidan" loading="lazy">
+            <p>Nyckel till garaget ligger i skålen i hallen. Nyckeln till sopcontainrarna finns också i stugan. <b>Lägg tillbaka båda vid avresa!</b></p>
+          </details>
+          <details class="own"><summary>Ankomst och avresa</summary>
+            <p>Ankomst från kl 16.00. Avresa senast kl 10.00 – <b>kl 09.00 om städning är bokad</b> (som för oss).</p>
+            <p>Med bokad städning gör vi själva detta före avresa:</p>
+            <ul><li>Töm kyl och frys</li><li>Diska, töm diskmaskin och diskställ</li><li>Ställ allt på plats i lådor och skåp</li><li>Torka ur skåpet under diskbänken och släng soporna</li><li>Töm braskaminen på aska och rengör glasluckorna (inte med dammsugare)</li></ul>
+          </details>
+          <details class="own"><summary>Vinter, kamin och golv</summary>
+            <ul><li>Uppfarten är skottad när vi kommer och plogas av entreprenör (vid ca 7 cm). <b>Vi skottar själva trappan och framför garaget.</b></li>
+              <li>Ved finns i garaget.</li>
+              <li>Askhinken: ställ ut den igen med locket på. Ställ den aldrig inomhus utom när kaminen rensas. <b>Låt inte barnen rensa aska.</b></li>
+              <li>Kaminen blir varm ovanpå – lägg inget där, det smälter. Ingen dammsugare i kaminen.</li>
+              <li>Håll koll på levande ljus och värmeljus.</li>
+              <li><b>Inga pjäxor eller skor på trägolven</b> – de är mjuka och tål inte väta.</li></ul>
+          </details>
+          <details class="own"><summary>Det här ska vi ta med</summary>
+            <ul><li>Lakan (kan hyras hos Lofsdalens Hustillsyn)</li><li>Handdukar</li><li>Diskmedel för diskmaskin och handdisk</li><li>Disktrasa och kökshandduk</li><li>Toalettpapper och hushållspapper</li></ul>
+          </details>
+          <details class="own"><summary>Sopor</summary>
+            <ul><li>Matavfall sorteras separat. Papperspåsar ligger under diskbänken – fler finns på ICA i byn.</li>
+              <li>Hushålls- och matavfall: låsta containrar vid infarten till Höglandet. Nyckeln finns i stugan.</li>
+              <li>Papper, plast och metall slängs nere i byn bakom ICA.</li>
+              <li>Pantburkar kan skänkas till Lofsdalsspår, som sköter skoter- och skidspåren.</li>
+              <li><b>Glöm inte lägga tillbaka sopnyckeln i stugan före avfärd!</b></li></ul>
+          </details>
+          <details class="own"><summary>Grillkåta, skidled och skidhyra</summary>
+            <p>Efter korsningen ner mot Harrvägen finns en grillkåta som alla i området får använda.</p>
+            <img class="ph" src="stuga/grillkata.jpg" alt="Grillkåtan" loading="lazy">
+            <p>Från grillkåtan går en skidled till pisten Stora Stugsvängen.</p>
+            <img class="ph" src="stuga/skidled.jpg" alt="Karta: skidleden från stugan" loading="lazy">
+            <p>Skiduthyrning: Karins Sportbod, mitt över ICA.</p>
+          </details>
+          <details class="own"><summary>Wifi och tv</summary>
+            <p>Wifi-koden står i stugpärmen i stugan. Chromecast finns till båda tv-apparaterna.</p>
+          </details>
+          <details class="own"><summary>Om något händer i stugan</summary>
+            <p>Hör av er till stugvärden <b>Lofsdalens Hustillsyn</b>, <a class="link" href="tel:+46702215026">070-221 50 26</a>. Det finns även ett kort i städskåpet. Värdarnas egna nummer finns i välkomstbrevet hos Stefan.</p>
+            <p>Städar man själv: dammsugare i skåpet i köket, städkemikalier under diskbänken, golvmopp på lilla toaletten, städlista i städgarderoben.</p>
+          </details>
+        </div>
         <div class="card"><h2>Tider</h2>
           <ul class="list">
-            <li><span class="t"><span><b>Incheckning lör 19 dec kl 15.00</b></span><span class="by">Ingen idé att vara framme mycket tidigare – passa på med en längre lunch på vägen.</span></span></li>
-            <li><span class="t"><span><b>Utcheckning lör 26 dec kl 09.00</b></span><span class="by">Tidigare än vanligt (10.00) eftersom vi har köpt städningen.</span></span></li>
+            <li><span class="t"><span><b>Incheckning lör 19 dec kl 16.00</b></span><span class="by">Enligt värdarnas välkomstbrev. Ingen idé att vara framme tidigare – passa på med en längre lunch på vägen.</span></span></li>
+            <li><span class="t"><span><b>Utcheckning lör 26 dec kl 09.00</b></span><span class="by">Tidigare än vanligt (10.00) eftersom vi har köpt städningen. Se listan under Från stugvärdarna → Ankomst och avresa.</span></span></li>
           </ul></div>
         <div class="card"><h2>Sängar – 9 bäddar</h2>
           <ul class="list">
@@ -386,7 +445,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
             <li><span class="t"><span>Fullt utrustat kök</span><span class="by">Diskmaskin, kyl, frys och mikro</span></span></li>
             <li><span class="t"><span>Torkskåp och skidförråd</span></span></li>
             <li><span class="t"><span>Tvättmaskin</span><span class="by">Vid den lilla toaletten</span></span></li>
-            <li><span class="t"><span>Wifi via 4G</span><span class="by">Tv i vardagsrummet (kanal 1, 2, 4) med Chromecast</span></span></li>
+            <li><span class="t"><span>Wifi via 4G</span><span class="by">Koden står i stugpärmen. Tv i vardagsrummet (kanal 1, 2, 4) med Chromecast</span></span></li>
             <li><span class="t"><span>Laddare för elbil</span><span class="by">Betalas per kWh</span></span></li>
             <li><span class="t"><span>Grill och utemöbler</span></span></li>
           </ul></div>
@@ -395,7 +454,7 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
             <li><span class="t"><span>Ca 300 m till skidspår</span><span class="by">Ansluter till pisten Stora stugsvängen</span></span></li>
             <li><span class="t"><span>Ca 900 m till längdskidcentrum</span></span></li>
             <li><span class="t"><span>Inga husdjur, ingen rökning inomhus</span></span></li>
-            <li><span class="t"><span>Lakan och handdukar nämns inte</span><span class="by">Kolla med värden – finns på den gemensamma packlistan</span></span></li>
+            <li><span class="t"><span>Lakan och handdukar ingår inte</span><span class="by">Ta med egna – lakan kan hyras hos Lofsdalens Hustillsyn</span></span></li>
           </ul>
           <p class="note" style="margin:8px 0 0">Uppgifter från stugans sida på Stugknuten.</p></div>
       </div>
@@ -571,10 +630,17 @@ async function pull(full){
   if(first){gate(false);show()}else if(ch)refresh();
   flush();return true}
 function migrate(){
-  if(!Array.isArray(S.migr))S.migr=[];if(S.migr.includes('stuga1'))return;
-  if(!S.retT)S.retT='09:00';S.pack??=[];
-  [['stuga-lakan','Lakan och handdukar – kolla med värden om det ingår'],['stuga-ladd','Laddkabel till elbilen (stugan har laddare, betalas per kWh)']].forEach(([id,t])=>{if(!S.pack.some(x=>x.id===id))S.pack.unshift({id,g:1,t,w:'',x:false,_t:Date.now()})});
-  S.migr.push('stuga1');save()}
+  if(!Array.isArray(S.migr))S.migr=[];S.pack??=[];let ch=false;
+  const seed=l=>l.forEach(([id,t])=>{if(!S.pack.some(x=>x.id===id))S.pack.unshift({id,g:1,t,w:'',x:false,_t:Date.now()})});
+  if(!S.migr.includes('stuga1')){
+    if(!S.retT)S.retT='09:00';
+    seed([['stuga-lakan','Lakan och handdukar – kolla med värden om det ingår'],['stuga-ladd','Laddkabel till elbilen (stugan har laddare, betalas per kWh)']]);
+    S.migr.push('stuga1');ch=true}
+  if(!S.migr.includes('stuga2')){
+    const l=S.pack.find(x=>x.id==='stuga-lakan');if(l&&l.t.startsWith('Lakan och handdukar – kolla')){l.t='Lakan till alla bäddar – ingår inte (kan hyras hos Lofsdalens Hustillsyn)';l._t=Date.now()}
+    seed([['stuga-hand','Handdukar – ingår inte i stugan'],['stuga-diskmedel','Diskmedel till diskmaskin och handdisk'],['stuga-trasa','Disktrasa och kökshandduk'],['stuga-papper','Toalettpapper och hushållspapper']]);
+    S.migr.push('stuga2');ch=true}
+  if(ch)save()}
 function syncNote(){const el=document.getElementById('syncNote');if(!el||!SYNC)return;const n=Object.keys(Q).length;
   const t=lastOk?new Date(lastOk).toTimeString().slice(0,5):'';
   el.textContent=online&&!n?(t?`Synkat med familjen kl ${t}.`:'Ansluter till familjens kalkylark…'):(online?`Skickar ${n} ändring${n===1?'':'ar'}…`:`Ingen kontakt med kalkylarket just nu. ${n?`${n} ändring${n===1?'':'ar'} skickas`:'Ändringar skickas'} när du har täckning igen.`);
