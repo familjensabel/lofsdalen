@@ -525,15 +525,16 @@ nav a.on{color:var(--gold);background:rgba(255,255,255,.08)}
         <p class="pnote" id="champNote"></p>
       </div>
       <div class="card"><h2>Jul-Pidro-mästerskapet 2026</h2>
-        <p class="note" style="margin:0 0 8px">Vi spelar så många matcher vi hinner. En vinst ger 2 tabellpoäng. Står två lag lika avgör poängskillnaden (summan av spelpoängen).</p>
+        <p class="note" style="margin:0 0 8px" id="pIntro">Vi spelar så många matcher vi hinner. En vinst ger 2 tabellpoäng. Står två lag lika avgör poängskillnaden (summan av spelpoängen).</p>
         <table class="ptab" id="ptab"></table>
-        <button type="button" class="chip" id="champPrev" style="margin-top:12px">Förhandsvisa mästarkortet</button></div>
-      <div class="card"><h2>Nästa match</h2><div id="pNext"></div></div>
+        <div class="who" style="margin-top:12px;flex-wrap:wrap;gap:8px"><button type="button" class="chip" id="pFinBtn">Seriespelet är klart – dags för final</button><button type="button" class="chip" id="champPrev">Förhandsvisa mästarkortet</button></div></div>
+      <div class="card"><h2 id="pNextH">Nästa match</h2><div id="pNext"></div></div>
       <div class="card"><h2 id="pFormH">Lägg in matchresultat</h2>
         <form class="pform" id="pForm">
           <div class="prow"><select id="pA" aria-label="Lag 1"></select><button type="button" class="chip sign" data-sign="pSA" aria-label="Byt till minus eller plus">±</button><input id="pSA" type="number" placeholder="Poäng" aria-label="Poäng lag 1"></div>
           <div class="prow"><select id="pB" aria-label="Lag 2"></select><button type="button" class="chip sign" data-sign="pSB" aria-label="Byt till minus eller plus">±</button><input id="pSB" type="number" placeholder="Poäng" aria-label="Poäng lag 2"></div>
           <input id="pNote" placeholder="Kommentar (valfritt), t.ex. Pidro på sista given!" autocomplete="off">
+          <label id="pFinWrap" hidden style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="pFinChk" style="width:22px;height:22px"> Det här är finalen</label>
           <div class="who"><button class="btn">Spara resultat</button><button type="button" class="chip" id="pCancel" hidden>Avbryt ändringen</button></div>
           <p class="note" id="pMsg" style="margin:0">Hamnade ett lag på minus? Skriv poängen och tryck på ± bredvid.</p>
         </form></div>
@@ -571,14 +572,14 @@ const fresh=()=>({});
 // KALKYLARKET: adressen till skriptet. Tom = prototyp med exempeldata som bara sparas i telefonen.
 const API='https://script.google.com/macros/s/AKfycbwbUAovzMfKt--VKE3K2--ETXPkHlMvCkDMwaC4iB_qb89aqJ-O8OaoJD3XitjdQ9Dz/exec';
 const SYNC=!!API;
-const emptyS=()=>({who:'',names:[],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',route:'hudik',migr:[],meals:{},bf:{},shop:[],pack:[],kids:[],cars:[],stops:[],msgs:[],checks:[],tips:[],pidro:[],pidroHall:[]});
+const emptyS=()=>({who:'',names:[],dep:'2026-12-19',ret:'2026-12-26',depT:'',retT:'',route:'hudik',migr:[],pfin:'',meals:{},bf:{},shop:[],pack:[],kids:[],cars:[],stops:[],msgs:[],checks:[],tips:[],pidro:[],pidroHall:[]});
 const CKEY='sabel-lofsdalen-moln',QKEY='sabel-lofsdalen-ko',KODKEY='sabel-lofsdalen-kod';
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S;
 if(SYNC){S=Object.assign(emptyS(),lsGet(CKEY,{}))}
 else{S=lsGet(KEY,null)||fresh();if(!Array.isArray(S.pidro))S.pidro=fresh().pidro;if(!Array.isArray(S.pidroHall))S.pidroHall=[]}
-const CFGK=['names','dep','ret','depT','retT','route','migr'],MAPS=['meals','bf'];
+const CFGK=['names','dep','ret','depT','retT','route','migr','pfin'],MAPS=['meals','bf'];
 const ARR={shop:-1,pack:-1,kids:-1,tips:-1,checks:-1,stops:1,msgs:1,pidro:1,pidroHall:1};
 let SNAP=new Map(lsGet(CKEY+'-snap',[])),Q=lsGet(QKEY,{}),SINCE=lsGet(CKEY+'-since',0),KOD=lsGet(KODKEY,''),loaded=SYNC&&S.names.length>0,lastOk=0,online=true;
 function ser(){const m=new Map();
@@ -712,7 +713,7 @@ function hem(){
   $('nextMeal').innerHTML=`<p class="note" style="margin:0">${f.w} ${f.n}</p><ul class="list">${k!==S.dep?line('Frukost',S.bf[k]):''}${k!==S.ret?line('Middag',S.meals[k]):''}</ul>`;
   const tkey=todayKey();const up=PROG.filter(e=>e.d>=tkey).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
   $('progHem').innerHTML=up.length?up.slice(0,2).map(e=>{const f=fmt(e.d);return `<div class="prog"><b>${e.d===tkey?'Idag':f.w+' '+f.n}: ${esc(e.what)}</b><br><span class="note">kl ${esc(e.t.replace(':','.'))}–${esc(e.slut.replace('ca ',''))}. ${esc(e.info)}</span></div>`}).join(''):'<p class="note" style="margin:0">Inget mer på programmet.</p>';
-  const L=leadInfo();$('pidroHem').innerHTML=L?`<p style="margin:0">${L.tie?`Delad ledning: <b>${esc(L.T[0].n)}</b> och <b>${esc(L.T[1].n)}</b>`:`<b>${esc(L.top.n)}</b> leder med ${L.top.tp} poäng`} efter ${S.pidro.length} ${S.pidro.length===1?'match':'matcher'}. <a class="link" href="#pidro">Se tabellen</a></p>`:'<p class="note" style="margin:0">Inga matcher spelade än. <a class="link" href="#pidro">Till mästerskapet</a></p>';
+  const L=leadInfo();const PT=pTable();if(L&&L.fin)$('pidroHem').innerHTML=`<p style="margin:0">🏆 <b>${esc(L.w)}</b> är Jul-Pidro-mästare 2026! ${esc(finTxt(L))} <a class="link" href="#pidro">Se allt</a></p>`;else if(S.pfin)$('pidroHem').innerHTML=`<p style="margin:0">Seriespelet är klart. <b>Final:</b> ${esc(PT[0].n)} mot ${esc(PT[1].n)}. <a class="link" href="#pidro">Se sluttabellen</a></p>`;else $('pidroHem').innerHTML=L?`<p style="margin:0">${L.tie?`Delad ledning: <b>${esc(L.T[0].n)}</b> och <b>${esc(L.T[1].n)}</b>`:`<b>${esc(L.top.n)}</b> leder med ${L.top.tp} poäng`} efter ${S.pidro.length} ${S.pidro.length===1?'match':'matcher'}. <a class="link" href="#pidro">Se tabellen</a></p>`:'<p class="note" style="margin:0">Inga matcher spelade än. <a class="link" href="#pidro">Till mästerskapet</a></p>';
   const mine=sl.filter(([l,k2])=>k2>=tk&&isMine(S[l][k2]?.c));
   $('myTurn').innerHTML=mine.length?`<h3>${mine[0][0]==='bf'?'Frukost':'Middag'} ${fmt(mine[0][1]).w} ${fmt(mine[0][1]).n}</h3><p class="note" style="margin:0">${esc(S[mine[0][0]][mine[0][1]].d||'Vad det blir är inte bestämt än')} · du har ${mine.length} pass totalt</p>`:'<p class="note" style="margin:0">Du har inga kökspass än. <a class="link" href="#mat">Ta ett pass</a></p>';
 }
@@ -959,16 +960,21 @@ const progLi=e=>{const f=fmt(e.d);return `<li><span class="t"><span><b>${esc(e.w
 let pEdit=null,champPreview=false;
 const teams=()=>fam();
 const pTable=()=>{const T=teams().map(n=>({n,sp:0,v:0,f:0,pf:0,pa:0}));const g=n=>T.find(x=>x.n===n);
-  S.pidro.forEach(m=>{const A=g(m.a),B=g(m.b);if(!A||!B)return;A.sp++;B.sp++;A.pf+=m.pa;A.pa+=m.pb;B.pf+=m.pb;B.pa+=m.pa;if(m.pa>m.pb){A.v++;B.f++}else if(m.pb>m.pa){B.v++;A.f++}});
+  S.pidro.forEach(m=>{if(m.fin)return;const A=g(m.a),B=g(m.b);if(!A||!B)return;A.sp++;B.sp++;A.pf+=m.pa;A.pa+=m.pb;B.pf+=m.pb;B.pa+=m.pa;if(m.pa>m.pb){A.v++;B.f++}else if(m.pb>m.pa){B.v++;A.f++}});
   T.forEach(x=>{x.tp=2*x.v;x.diff=x.pf-x.pa});
   return T.sort((a,b)=>b.tp-a.tp||b.diff-a.diff||b.v-a.v)};
-const leadInfo=()=>{const T=pTable();if(!S.pidro.length)return null;const tie=T[1]&&T[0].tp===T[1].tp&&T[0].diff===T[1].diff;return{T,top:T[0],tie}};
+const finM=()=>S.pidro.find(m=>m.fin);
+const leadInfo=()=>{const T=pTable();const F=finM();if(F){const w=F.pa>F.pb?F.a:F.b,l=w===F.a?F.b:F.a;return{T,top:T.find(x=>x.n===w)||{n:w},fin:F,w,l,tie:false}}if(!S.pidro.length)return null;const tie=T[1]&&T[0].tp===T[1].tp&&T[0].diff===T[1].diff;return{T,top:T[0],tie}};
+const finTxt=L=>{const F=L.fin;const ws=F.a===L.w?F.pa:F.pb,ls=F.a===L.w?F.pb:F.pa;return `Vann finalen mot ${L.l} med ${scP(ws)}–${scP(ls)}.`};
 const sgn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
 const scP=n=>n<0?'(−'+Math.abs(n)+')':String(n);
 const vinst=n=>n===1?'1 vinst':n+' vinster';
 const byDate=()=>S.pidro.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''));
 function pNext(){
   const T=teams();if(T.length<3)return '';
+  if(S.pfin){const F=finM();if(F){const L=leadInfo();return `<h3 style="margin:0 0 4px">🏆 ${esc(L.w)} är Jul-Pidro-mästare 2026!</h3><p class="note" style="margin:0">${esc(finTxt(L))}</p>`}
+    const P=pTable();const tie2=P[2]&&P[1].tp===P[2].tp&&P[1].diff===P[2].diff;
+    return `<h3 style="margin:0 0 4px">Final: ${esc(P[0].n)} mot ${esc(P[1].n)}</h3><p class="note" style="margin:0 0 8px">Ettan och tvåan i sluttabellen möts. Vinnaren blir Jul-Pidro-mästare 2026.${tie2?` Obs: ${esc(P[1].n)} och ${esc(P[2].n)} står helt lika om andraplatsen – bestäm själva vem som går till final.`:''}</p><button type="button" class="chip" data-pnext="${esc(P[0].n)}|${esc(P[1].n)}|fin">Fyll i finalen</button>`}
   const meet=(x,y)=>S.pidro.filter(m=>(m.a===x&&m.b===y)||(m.a===y&&m.b===x)).length;
   const last=S.pidro[S.pidro.length-1];
   let a,b,why;
@@ -981,26 +987,32 @@ function pNext(){
 }
 function champ(){
   const L=leadInfo();const k=todayKey();const end=new Date(S.ret+'T12:00');end.setDate(end.getDate()-1);
-  const last=end.toISOString().slice(0,10);const on=!!L&&(k>=last||champPreview);
+  const last=end.toISOString().slice(0,10);const on=!!L&&(!!(L&&L.fin)||(!S.pfin&&k>=last)||champPreview);
   $('champ').hidden=!on;$('champPrev').textContent=champPreview?'Dölj förhandsvisningen':'Förhandsvisa mästarkortet';
   if(!on)return;
   if(L.tie){$('champName').textContent='Det står lika!';$('champTxt').textContent=`${L.T[0].n} och ${L.T[1].n} har lika många poäng och samma poängskillnad. Spela en avgörande match!`;$('champCrown').hidden=true}
+  else if(L.fin){$('champName').textContent=L.w;$('champTxt').textContent=`${finTxt(L)} Grattis!`;const done=S.pidroHall.some(h=>h.y===2026);$('champCrown').hidden=done}
   else{$('champName').textContent=L.top.n;$('champTxt').textContent=`${vinst(L.top.v)} av ${L.top.sp} matcher och ${sgn(L.top.diff)} i poängskillnad. Grattis!`;
     const done=S.pidroHall.some(h=>h.y===2026);$('champCrown').hidden=done}
-  $('champNote').textContent=champPreview&&k<last?'Förhandsvisning med ställningen just nu. Kortet visas automatiskt sista kvällen i Lofsdalen.':(S.pidroHall.some(h=>h.y===2026)?'Mästarna står på hyllan.':'');
+  $('champNote').textContent=L.fin?(S.pidroHall.some(h=>h.y===2026)?'Mästarna står på hyllan.':''):S.pfin&&champPreview?'Förhandsvisning: så här ser det ut om ettan vinner finalen. Kortet visas automatiskt när finalen är inlagd.':champPreview&&k<last?'Förhandsvisning med ställningen just nu. Kortet visas automatiskt sista kvällen i Lofsdalen.':(S.pidroHall.some(h=>h.y===2026)?'Mästarna står på hyllan.':'');
   const fl=$('champFlakes');if(!fl.childElementCount){let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<22;i++){const f=document.createElement('span');const z=3+rn()*6;f.style.cssText=`left:${rn()*100}%;width:${z}px;height:${z}px;animation-duration:${5+rn()*6}s;animation-delay:${-rn()*8}s`;fl.appendChild(f)}}
 }
 function pidro(){
   champ();
-  const T=pTable();const lead=S.pidro.length?T[0].n:'';
-  $('ptab').innerHTML=`<tr><th></th><th>Lag</th><th>Sp</th><th>V</th><th>F</th><th>+/−</th><th>Poäng</th></tr>`+T.map((x,i)=>`<tr class="${x.n===lead?'lead':''}"><td class="pl">${i+1}</td><td><b>${esc(x.n)}</b>${x.n===lead?' ⭐':''}${x.n.split(' & ').includes(S.who)?' <span class="tag">ditt lag</span>':''}</td><td>${x.sp}</td><td>${x.v}</td><td>${x.f}</td><td>${sgn(x.diff)}</td><td class="tp">${x.tp}</td></tr>`).join('');
+  const T=pTable();const lead=S.pidro.some(m=>!m.fin)?T[0].n:'';
+  const ns=S.pidro.filter(m=>!m.fin).length;
+  $('pIntro').textContent=S.pfin?`Sluttabell efter seriespelet (${ns} ${ns===1?'match':'matcher'}). Ettan och tvåan spelar final om mästartiteln.`:'Vi spelar så många matcher vi hinner. En vinst ger 2 tabellpoäng. Står två lag lika avgör poängskillnaden (summan av spelpoängen).';
+  $('pFinBtn').textContent=S.pfin?'Ångra – seriespelet pågår fortfarande':'Seriespelet är klart – dags för final';$('pFinBtn').hidden=!!finM()||(!S.pfin&&!ns);
+  $('pNextH').textContent=S.pfin?(finM()?'Finalen':'Finalen'):'Nästa match';
+  $('pFinWrap').hidden=!S.pfin||(!!finM()&&!(pEdit&&S.pidro.find(x=>x.id===pEdit&&x.fin)));if($('pFinWrap').hidden)$('pFinChk').checked=false;
+  $('ptab').innerHTML=`<tr><th></th><th>Lag</th><th>Sp</th><th>V</th><th>F</th><th>+/−</th><th>Poäng</th></tr>`+T.map((x,i)=>`<tr class="${x.n===lead?'lead':''}"><td class="pl">${i+1}</td><td><b>${esc(x.n)}</b>${x.n===lead?' ⭐':''}${S.pfin&&i<2?' <span class="tag">finallag</span>':''}${x.n.split(' & ').includes(S.who)?' <span class="tag">ditt lag</span>':''}</td><td>${x.sp}</td><td>${x.v}</td><td>${x.f}</td><td>${sgn(x.diff)}</td><td class="tp">${x.tp}</td></tr>`).join('');
   $('pNext').innerHTML=pNext();
   const opts=(sel,ph)=>`<option value="">${ph}</option>`+teams().map(t=>`<option${t===sel?' selected':''}>${esc(t)}</option>`).join('');
   const a=$('pA').value,b=$('pB').value;$('pA').innerHTML=opts(a,'Lag 1');$('pB').innerHTML=opts(b,'Lag 2');
   $('pFormH').textContent=pEdit?'Ändra matchresultat':'Lägg in matchresultat';$('pCancel').hidden=!pEdit;
-  $('pList').innerHTML=S.pidro.length?byDate().map(m=>{const f=fmt(m.d);const w=m.pa>m.pb?m.a:m.pb>m.pa?m.b:'';return `<li><span class="t"><span><b${m.a===w?'':' style="font-weight:600"'}>${esc(m.a)}</b> ${scP(m.pa)}–${scP(m.pb)} <b${m.b===w?'':' style="font-weight:600"'}>${esc(m.b)}</b></span><span class="by">${f.w} ${f.n} · inlagt av ${esc(m.by)}${m.note?' · '+esc(m.note):''}</span></span><button type="button" class="chip" style="min-height:36px;padding:4px 10px" data-pedit="${m.id}">Ändra</button><button class="x" data-del="pidro:${m.id}" aria-label="Ta bort">×</button></li>`}).join(''):'<li class="note">Inga matcher spelade än. Lägg in den första ovanför.</li>';
+  $('pList').innerHTML=S.pidro.length?byDate().map(m=>{const f=fmt(m.d);const w=m.pa>m.pb?m.a:m.pb>m.pa?m.b:'';return `<li><span class="t"><span><b${m.a===w?'':' style="font-weight:600"'}>${esc(m.a)}</b> ${scP(m.pa)}–${scP(m.pb)} <b${m.b===w?'':' style="font-weight:600"'}>${esc(m.b)}</b></span><span class="by">${m.fin?'🏆 FINAL · ':''}${f.w} ${f.n} · inlagt av ${esc(m.by)}${m.note?' · '+esc(m.note):''}</span></span><button type="button" class="chip" style="min-height:36px;padding:4px 10px" data-pedit="${m.id}">Ändra</button><button class="x" data-del="pidro:${m.id}" aria-label="Ta bort">×</button></li>`}).join(''):'<li class="note">Inga matcher spelade än. Lägg in den första ovanför.</li>';
   const P=teams();const pairs=[[P[0],P[1]],[P[0],P[2]],[P[1],P[2]]];
-  $('pH2H').innerHTML=pairs.map(([x,y])=>{let wx=0,wy=0;S.pidro.forEach(m=>{if(m.a===x&&m.b===y){m.pa>m.pb?wx++:m.pb>m.pa&&wy++}else if(m.a===y&&m.b===x){m.pa>m.pb?wy++:m.pb>m.pa&&wx++}});return `<div class="h2h"><span>${esc(x)}</span><b>${wx}–${wy}</b><span>${esc(y)}</span></div>`}).join('');
+  $('pH2H').innerHTML=pairs.map(([x,y])=>{let wx=0,wy=0;S.pidro.forEach(m=>{if(m.fin)return;if(m.a===x&&m.b===y){m.pa>m.pb?wx++:m.pb>m.pa&&wy++}else if(m.a===y&&m.b===x){m.pa>m.pb?wy++:m.pb>m.pa&&wx++}});return `<div class="h2h"><span>${esc(x)}</span><b>${wx}–${wy}</b><span>${esc(y)}</span></div>`}).join('');
   $('pHall').innerHTML=S.pidroHall.length?S.pidroHall.slice().sort((a,b)=>b.y-a.y).map(h=>`<li><span class="t"><span><b>🏆 ${h.y}: ${esc(h.t)}</b></span><span class="by">${esc(h.r)}</span></span><button class="x" data-del="pidroHall:${h.id}" aria-label="Ta bort">×</button></li>`).join(''):'<li class="note">Hyllan är tom. Årets mästare blir de första som får stå här.</li>';
 }
 
@@ -1042,8 +1054,8 @@ document.addEventListener('click',e=>{
   else if(d.fj){fjF=d.fj;fjallet()}
   else if(d.ts){tsz=TS.indexOf(d.ts);try{localStorage.setItem(TSKEY,tsz)}catch(e){}applyTs();inst()}
   else if(d.sign){const i=$(d.sign);const v=parseInt(i.value,10);if(isNaN(v)){$('pMsg').textContent='Skriv poängen först och tryck sedan på ± för att göra den till minus.'}else{i.value=-v}}
-  else if(d.pnext){const[a,b]=d.pnext.split('|');pidro();$('pA').value=a;$('pB').value=b;$('pSA').value='';$('pSB').value='';$('pForm').scrollIntoView({block:'center'})}
-  else if(d.pedit){const m=S.pidro.find(x=>x.id===d.pedit);if(m){pEdit=m.id;pidro();$('pA').value=m.a;$('pB').value=m.b;$('pSA').value=m.pa;$('pSB').value=m.pb;$('pNote').value=m.note||'';$('pMsg').textContent='Ändra och tryck Spara resultat.';$('pForm').scrollIntoView({block:'center'})}}
+  else if(d.pnext){const[a,b,fx]=d.pnext.split('|');pidro();$('pA').value=a;$('pB').value=b;$('pFinChk').checked=fx==='fin';$('pSA').value='';$('pSB').value='';$('pForm').scrollIntoView({block:'center'})}
+  else if(d.pedit){const m=S.pidro.find(x=>x.id===d.pedit);if(m){pEdit=m.id;pidro();$('pFinChk').checked=!!m.fin;$('pA').value=m.a;$('pB').value=m.b;$('pSA').value=m.pa;$('pSB').value=m.pb;$('pNote').value=m.note||'';$('pMsg').textContent='Ändra och tryck Spara resultat.';$('pForm').scrollIntoView({block:'center'})}}
   else if(d.pl){S.checks=[{who:S.who,p:d.pl,at:now()},...S.checks.filter(c=>c.who!==S.who)];save();fjallet()}
   else if(d.tog&&d.tog.startsWith('priv:')){const i=myPriv().find(x=>x.id===d.tog.slice(5));if(i){i.x=!i.x;saveP();packa()}}
   else if(d.del&&d.del.startsWith('priv:')){P=P.filter(x=>x.id!==d.del.slice(5));saveP();packa()}
@@ -1071,12 +1083,13 @@ onAdd('pForm',()=>{const a=$('pA').value,b=$('pB').value,sa=$('pSA').value.trim(
   if(!a||!b){msg.textContent='Välj båda lagen.';return}if(a===b){msg.textContent='Ett lag kan inte spela mot sig självt. Välj två olika lag.';return}
   const pa=parseInt(sa,10),pb=parseInt(sb,10);if(isNaN(pa)||isNaN(pb)){msg.textContent='Skriv in poängen för båda lagen.';return}
   if(pa===pb){msg.textContent='Det står lika. Skriv in slutställningen när någon har vunnit.';return}
-  const note=$('pNote').value.trim();
-  if(pEdit){const m=S.pidro.find(x=>x.id===pEdit);if(m)Object.assign(m,{a,b,pa,pb,note})}else S.pidro.push({id:uid(),a,b,pa,pb,note,by:S.who,d:todayKey()});
-  const w=pa>pb?a:b;pEdit=null;save();$('pSA').value='';$('pSB').value='';$('pNote').value='';$('pA').value='';$('pB').value='';pidro();msg.style.color='';msg.textContent=`Sparat! Grattis ${w}.`});
-$('pCancel').addEventListener('click',()=>{pEdit=null;$('pSA').value='';$('pSB').value='';$('pNote').value='';$('pMsg').textContent='';pidro()});
+  const note=$('pNote').value.trim();const fin=!$('pFinWrap').hidden&&$('pFinChk').checked;
+  if(pEdit){const m=S.pidro.find(x=>x.id===pEdit);if(m){Object.assign(m,{a,b,pa,pb,note});if(fin)m.fin=true;else delete m.fin}}else{const o={id:uid(),a,b,pa,pb,note,by:S.who,d:todayKey()};if(fin)o.fin=true;S.pidro.push(o)}
+  const w=pa>pb?a:b;$('pFinChk').checked=false;pEdit=null;save();$('pSA').value='';$('pSB').value='';$('pNote').value='';$('pA').value='';$('pB').value='';pidro();msg.style.color='';msg.textContent=fin?`Sparat! ${w} är Jul-Pidro-mästare 2026!`:`Sparat! Grattis ${w}.`;if(fin)window.scrollTo(0,0)});
+$('pCancel').addEventListener('click',()=>{pEdit=null;$('pFinChk').checked=false;$('pSA').value='';$('pSB').value='';$('pNote').value='';$('pMsg').textContent='';pidro()});
 $('champPrev').addEventListener('click',()=>{champPreview=!champPreview;pidro();if(champPreview)window.scrollTo(0,0)});
-$('champCrown').addEventListener('click',()=>{const L=leadInfo();if(!L||L.tie||S.pidroHall.some(h=>h.y===2026))return;S.pidroHall.push({id:uid(),y:2026,t:L.top.n,r:`${vinst(L.top.v)} av ${L.top.sp} matcher, ${sgn(L.top.diff)} i poängskillnad`});save();pidro()});
+$('champCrown').addEventListener('click',()=>{const L=leadInfo();if(!L||L.tie||S.pidroHall.some(h=>h.y===2026))return;S.pidroHall.push({id:uid(),y:2026,t:L.fin?L.w:L.top.n,r:L.fin?finTxt(L):`${vinst(L.top.v)} av ${L.top.sp} matcher, ${sgn(L.top.diff)} i poängskillnad`});save();pidro()});
+$('pFinBtn').addEventListener('click',()=>{if(finM())return;if(!S.pfin&&!confirm('Är seriespelet klart? Tabellen blir då sluttabell och ettan och tvåan spelar final.'))return;S.pfin=S.pfin?'':todayKey();save();pidro()});
 
 onAdd('shopForm',()=>{const v=$('shopIn').value.trim();if(!v)return;S.shop.unshift({id:uid(),t:v,q:$('shopQty').value.trim(),v:$('shopWhere').value,c:$('shopCat').value,by:S.who,buy:$('shopBuy').value,f:$('shopFor').value,x:false});$('shopIn').value='';$('shopQty').value='';if(shopF==='Köpt')shopF='Kvar';save();handla()});
 onAdd('packForm',()=>{const v=$('packIn').value.trim();if(!v)return;if(packF==='Gemensamt'){S.pack.unshift({id:uid(),g:1,t:v,w:$('packWho').value,x:false});save()}else if(packF==='Barnen'){S.kids.unshift({id:uid(),t:v,w:$('packWho').value,x:false});save()}else{myPriv().unshift({id:uid(),t:v,x:false});saveP()}$('packIn').value='';packa()});
